@@ -30,6 +30,9 @@ def pick(rows, theme, n, allow_armed=False):
     sel = [r for r in rows if theme in (r['themes'] or '').split('|')]
     if not allow_armed:      # owner rule / video 01: "shots fired" tone = drop (L_kgDYsWv_s)
         sel = [r for r in sel if 'gun' not in (r['themes'] or '').split('|')]
+    sel = [r for r in sel if r.get('channel_type') not in ('compiler', 'media', 'junk')
+           and not C.is_compiler(r.get('channel') or '')
+           and not C.COMPILATION_TITLE.search(r.get('title') or '')]
     sel.sort(key=lambda r: -r['score'])
     out, seen_ch, seen_state = [], set(), Counter()
     for r in sel:                       # diversity: per channel 1, per state max 2

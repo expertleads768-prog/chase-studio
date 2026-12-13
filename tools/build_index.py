@@ -175,8 +175,13 @@ def main():
     # HARD rule: compiler / TV news / junk channel ki clip library mein nahi,
     # aur sirf approved (use=yes) sources ki clips index mein aati hain
     def _ok(v):
-        s = src.get((v.get('channel') or '').strip().lower())
-        if s and (s.get('use') != 'yes'):
+        name = (v.get('channel') or '').strip().lower()
+        s = src.get(name)
+        if s is None:
+            return False                     # source record nahi = provenance nahi
+        if s.get('use') != 'yes':
+            return False
+        if C.is_compiler(v.get('channel') or ''):
             return False
         return (v.get('channel_type') or '') not in ('compiler', 'media', 'junk')
 

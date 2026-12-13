@@ -145,3 +145,10 @@
 - 13 Dec 14:52 — **video 02 ki awaaz verify ki**: `speech_check.py` (faster-whisper) 5 VO windows par
       **97.9% word overlap** (95.5-100%) — narration wohi jo script mein thi. Frames: 6/6 chapter cards,
       har clip par credit, MINUTES LATER labels. Git commit (5 commits).
+
+- 14 Dec 02:50 — **PILOT VIDEO BAN GAYI**: 12-ch01-pilot (channel 01 · Pursuit Vector · T05 speed HUD) —
+      **19:20**, 6 cases, narration 54%, **QA 8/8 PASS**, speech **98.1%**. Files: final.mp4 (1.29 GB),
+      metadata.md, script.txt, thumbs/ (3), plan.json, facts_*.md.
+      Raaste mein fix: plan_hot ne swap ki hui clip wapas likh di thi (case4), strict provenance guard
+      (source record na ho to index mein nahi), compiler-named rows block, silence gap (5.5 s @328 s) ko
+      calibrated room-tone se bhara (QA ka silence check pass).
