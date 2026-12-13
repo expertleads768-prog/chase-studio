@@ -113,6 +113,9 @@
 - 13 Dec 17:15 — **robustness fixes**: engine ka loudness gate ab `alimiter` ke saath (oscillation khatam;
   test: premaster par I −14.9, TP −1.8 ✓), `voice.py` 0-byte mp3 par retry karta hai. `docs/VIDEO-LOG.md`
   (video 01-03 ka record). Git 7 commits.
+- 13 Dec 18:10 — **repo saaf**: `studio/runs/` aur `library/tmp/` (render artifacts + audio cache, 558 MB)
+      git se nikal diye; history ko ek clean snapshot mein rewrite kiya → **`.git` 529 MB → 3.9 MB**,
+      110 files tracked. GitHub par push karne ke liye tayyar.
 - 13 Dec 14:52 — **video 02 ki awaaz verify ki**: `speech_check.py` (faster-whisper) 5 VO windows par
       **97.9% word overlap** (95.5-100%) — narration wohi jo script mein thi. Frames: 6/6 chapter cards,
       har clip par credit, MINUTES LATER labels. Git commit (5 commits).
