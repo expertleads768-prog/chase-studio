@@ -308,9 +308,11 @@ def main():
 
     if a.cmd == 'make':
         fn = STYLES.get(a.style) or STYLES['01-hero-left']
-        try:
-            im = fn(base, a.text, a.second and second or a.sub, a.sub) if fn in (s11_split2,) else fn(base, a.text, a.sub)
-        except TypeError:
+        if fn is s11_split2:
+            im = fn(base, a.text, second)
+        elif fn is s12_vs:
+            im = fn(base, a.text, second)
+        else:
             im = fn(base, a.text, a.sub)
         if a.arrow_at:
             from PIL import ImageDraw as _ID
