@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chlib as C
 
 W, H = 1920, 1080
+NO_ARROW = False
 WHITE = (245, 245, 242)
 AMBER = (255, 176, 0)
 RED = (227, 30, 36)
@@ -86,6 +87,8 @@ def fit(s, f, d, maxw, start, floor=64):
 
 
 def arrow(d, hx, hy, side='right', L=300, HW=92, TW=34, colour=RED):
+    if NO_ARROW:
+        return
     s = -1.0 if side == 'right' else 1.0
     pts = [(hx, hy), (hx + s * L * .45, hy - HW), (hx + s * L * .45, hy - TW),
            (hx + s * L, hy - TW), (hx + s * L, hy + TW), (hx + s * L * .45, hy + TW),
@@ -133,32 +136,37 @@ def s03_top_line(base, t, sub):
 
 def s04_pill(base, t, sub):
     Image, ImageDraw, *_ = _pil()
-    im = base.copy()
+    im = grad(base, 'bottom', 380, 170)
     d = ImageDraw.Draw(im, 'RGBA')
-    f, sz = fit(t, None, d, 1400, 190)
+    f = fit(t, None, d, 1500, 170, floor=90)[0]
+    sz = f.size
     tw = d.textlength(t, font=f)
-    pad = 46
-    x0, y0 = (W - tw) / 2 - pad, 760
-    d.rounded_rectangle([x0, y0, x0 + tw + pad * 2, y0 + sz + pad * 1.2], radius=18, fill=RED + (235,))
-    text(d, (W / 2, y0 + pad * .5), t, f, WHITE, 6, anchor='ma')
+    pad = 40
+    y0 = H - 90 - sz - pad
+    x0 = (W - tw) / 2 - pad
+    d.rounded_rectangle([x0, y0, x0 + tw + pad * 2, y0 + sz + pad * 1.4], radius=16, fill=RED + (238,))
+    text(d, (W / 2, y0 + pad * .7), t, f, WHITE, 5, anchor='ma')
     if sub:
-        text(d, (W / 2, y0 - 70), sub, font('black', 64), WHITE, 8, anchor='ma')
-    arrow(d, 1560, 300, 'right')
+        text(d, (W / 2, y0 - 96), sub.upper(), font('black', 64), WHITE, 8, anchor='ma')
     return im
 
 
 def s05_number(base, t, sub):
     Image, ImageDraw, *_ = _pil()
-    im = grad(base, 'bottom', 520)
+    im = grad(base, 'top', 300, 200)
     d = ImageDraw.Draw(im, 'RGBA')
-    num = (sub or '').strip()
-    big = re.sub(r'[^0-9]', '', num) or '130'
-    label = re.sub(r'[0-9]', '', num).strip() or t
-    d.rectangle([70, H - 600, 70 + 470, H - 120], fill=AMBER)
-    fb = fit(big, None, d, 400, 360, floor=200)[0]
-    text(d, (100, H - 580), big, fb, BLACK, 4)
-    text(d, (86, H - 108), label[:14], font('black', 82), WHITE, 8)
-    arrow(d, 1500, 330, 'right')
+    num = re.sub(r'[^0-9]', '', sub or '') or '130'
+    unit = re.sub(r'[^A-Za-z ]', '', sub or '').strip() or 'MPH'
+    fnum = fit(num, None, d, 400, 340, floor=180)[0]
+    tw = d.textlength(num, font=fnum)
+    th = 340
+    x0, y0 = 70, H - th - 190
+    d.rectangle([x0, y0, x0 + tw + 90, y0 + th + 20], fill=AMBER)
+    d.text((x0 + 45, y0 + 6), num, font=fnum, fill=BLACK)
+    d.text((x0 + 44, y0 + th - 40), unit.upper()[:10], font=font('black', 58), fill=BLACK)
+    f, sz = fit(t, None, d, 1200, 150, floor=70)[0], 150
+    text(d, (W - 70, 60), t, f, WHITE, 10, anchor='ra')
+    arrow(d, 1560, 520, 'right')
     return im
 
 
@@ -284,6 +292,8 @@ def main():
     ap.add_argument('--sub', default='')
     ap.add_argument('--out', default='')
     ap.add_argument('--second', default='')
+    ap.add_argument('--no-arrow', action='store_true', help='style ka default arrow hatao')
+    ap.add_argument('--arrow-at', default='', help='x,y (0-1) par arrow khud lagao')
     a = ap.parse_args()
 
     if a.cmd == 'list':
@@ -291,6 +301,8 @@ def main():
             print(' ', k)
         return 0
 
+    global NO_ARROW
+    NO_ARROW = a.no_arrow or bool(a.arrow_at)
     base = load(a.frame)
     second = load(a.second) if a.second else None
 
@@ -300,6 +312,11 @@ def main():
             im = fn(base, a.text, a.second and second or a.sub, a.sub) if fn in (s11_split2,) else fn(base, a.text, a.sub)
         except TypeError:
             im = fn(base, a.text, a.sub)
+        if a.arrow_at:
+            from PIL import ImageDraw as _ID
+            NO_ARROW = False
+            hx, hy = [float(v) for v in a.arrow_at.split(',')]
+            arrow(_ID.Draw(im, 'RGBA'), int(W * hx), int(H * hy), 'right' if hx > .5 else 'left')
         out = a.out or ('thumb_' + a.style + '.jpg')
         im.save(out, quality=92)
         print('wrote', out)
