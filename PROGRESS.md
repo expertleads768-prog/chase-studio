@@ -116,6 +116,11 @@
 - 13 Dec 18:10 — **repo saaf**: `studio/runs/` aur `library/tmp/` (render artifacts + audio cache, 558 MB)
       git se nikal diye; history ko ek clean snapshot mein rewrite kiya → **`.git` 529 MB → 3.9 MB**,
       110 files tracked. GitHub par push karne ke liye tayyar.
+- 13 Dec 21:00 — **VIDEO 04 RENDERED**: `11-spike` · 18:11 · 6 spike-strip cases · T01 · QA 8/8 · speech 97.3%.
+      Saath: render timing breakdown (preflight 99s, segments 196s, **master 752s**, qa 73s = 1141s).
+- 13 Dec 21:15 — **master optimised**: loudness retries ab audio-only (`-vn`) + ek final mux; preview par
+      master 15.6s. GPU verified: NVENC 10x realtime vs CPU 3.5x. D: (HDD 5 MB/s) vs C: (SSD 580 MB/s) —
+      renders `--out C:\chase-work\...` par. `--fast` flag (preflight + blackdetect skip) added.
 - 13 Dec 14:52 — **video 02 ki awaaz verify ki**: `speech_check.py` (faster-whisper) 5 VO windows par
       **97.9% word overlap** (95.5-100%) — narration wohi jo script mein thi. Frames: 6/6 chapter cards,
       har clip par credit, MINUTES LATER labels. Git commit (5 commits).

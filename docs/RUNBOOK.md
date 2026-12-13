@@ -61,13 +61,16 @@ James (ai33), speed **1.2**, blocks mein split, `manifest.json` (word timings).
 
 ## 5. Build
 ```bash
-python studio/build.py "D:\YT videos\Police Chase\videos\02-<theme>" --template T01 --plan-only
-python studio/build.py ... --template T01 --still 120        # 1 frame dekho
-python studio/build.py ... --template T01                    # 90 s preview
-python studio/build.py ... --template T01 --full             # owner OK ke baad
+# render SSD par karo (D: 5400rpm HDD hai — contention mein 5 MB/s), final baad mein copy
+python studio/build.py <project> --template T01 --plan-only
+python studio/build.py <project> --template T01 --still 120 --out "C:\chase-work\<slug>"
+python studio/build.py <project> --template T01 --out "C:\chase-work\<slug>"                # 90 s preview
+python studio/build.py <project> --template T01 --full --out "C:\chase-work\<slug>"         # owner OK ke baad
+# jaldi chahiye (preflight + final blackdetect skip): --fast
 ```
 - NVENC only (`gpu_strict = true`), 1080p30, yuv420p, AAC 48k 192k.
-- Loudness: 2-pass loudnorm → **I -14 LUFS, TP -1.5, LRA 9**.
+- Loudness: master stage audio-only retries + ek mux → **I -14 LUFS, TP -1.5**.
+- Render se pehle `Get-Process ffmpeg` dekho: koi doosra project render kar raha ho to tumhara 3-5x slow hoga.
 
 ## 6. QA (do hisse)
 | Check | Hadd |
