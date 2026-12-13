@@ -1,0 +1,16 @@
+{
+ "baseline_median_views": 2600.0,
+ "lift": {
+  "gun": 0.95,
+  "night": 0.97,
+  "motorcycle": 1.09,
+  "pit": 1.44,
+  "crash": 1.23,
+  "stolen": 1.02,
+  "city": 1.16,
+  "highway": 1.16,
+  "rural": 4.95
+ },
+ "corpus": 7060,
+ "built": "2026-12-13"
+}

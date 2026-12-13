@@ -1,0 +1,14 @@
+{
+ "library/index.csv": "9b33f11c4fa7f06e80d23a3bbe61c903e8053ab8832f0077637d45b96e02fe1b",
+ "library/sources.csv": "0c3b53c6c71063f6b77c8e9c51d592ef4d9940aa04f61adb9758298ab4b8dd51",
+ "library/coverage-report.csv": "feb4dfc3d3b6932baf551f799856f85e56d2e32a63632c26175de37ba1fbb804",
+ "library/competitor_videos.csv": "9a81dda9520182d2427e0277e715a89734bc40a87a7847385f1fcd68ba2041bb",
+ "niche/COMPETITORS.md": "1015cb552bd65336393d4c9b7717a8a158411e171753d6d8b381fec0e7e74709",
+ "niche/PLAYBOOK.md": "d3eab446080a99587f4a6e6bdd7e5df28ed49b30b97f2ed2a7eae3420df3dfa6",
+ "niche/theme-lift.json": "f12d3e3bde760351a78ba5ff61988fd2ac4523c64ffde78569ea09a0c21e79fa",
+ "docs/LEARNINGS.md": "a8591de96f69c056fc929209dfba446b70ef634d18bb8fe3ecaf826eb6a42574",
+ "docs/PARITY.md": "7b29a75f8b4fac842f89fc4fa32df30211ade0b4e749c5599d7917928b0901c7",
+ "docs/RUNBOOK.md": "984f8aaa6e0637e6c3c4763aa30a182529333cb2e709c03960ad7454b4c0f7ea",
+ "docs/THEME-LIFT.md": "953c3262e011cb4a758bc8ebbc234da8647b55f8bb6e69cb76210395317383c7",
+ "docs/USTAD-INVENTORY.md": "cb1f2b8094e4e5a8b5666c0e44cd744a4e6d87881f1af41a69fde03665bcc129"
+}

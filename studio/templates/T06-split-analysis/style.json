@@ -1,0 +1,373 @@
+{
+  "schema": 1,
+  "id": "T06",
+  "name": "split-analysis",
+  "label": "Split analysis",
+  "anchor": "right rail",
+  "look": "Footage inset in the left 1440 px, permanent charcoal ANALYSIS rail on the right holding the case card and labels.",
+  "best_for": "Tactical explainers where each case needs a visible decision note beside the footage.",
+  "needs": "Script cues and clips; a short case takeaway (the chapter title) for the rail.",
+  "type_scale": 0.889,
+  "palette": {
+    "charcoal": "#171A1F",
+    "white": "#F5F5F2",
+    "amber": "#FFB000",
+    "ink": "#0B0C0E",
+    "paper": "#EDEAE3",
+    "steel": "#3A3F47"
+  },
+  "fonts": {
+    "heading": "Arial Bold",
+    "body": "Arial",
+    "fallback_heading": "Arial Bold",
+    "fallback_body": "Arial"
+  },
+  "frame": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "mode": "side-panel",
+    "letterbox": {
+      "bar_height": 0,
+      "bg": "#000000"
+    },
+    "side_panel": {
+      "width": 480,
+      "bg": "charcoal",
+      "bg_opacity": 0.98,
+      "border_width": 0,
+      "border_color": "amber",
+      "bar_side": "left",
+      "bar_width": 2,
+      "bar_color": "amber",
+      "pad_x": 26,
+      "pad_y": 40,
+      "title": "ANALYSIS",
+      "title_size": 24,
+      "title_color": "amber",
+      "title_font": "Arial Bold",
+      "title_uppercase": true
+    },
+    "bottom_strip": {
+      "height": 0,
+      "bg": "charcoal",
+      "bg_opacity": 1.0,
+      "line_color": "amber",
+      "line_width": 2,
+      "ticks": true,
+      "tick_color": "#3A3F47"
+    }
+  },
+  "grade": {
+    "gamma": 1.0,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0
+  },
+  "chapter_card": {
+    "x": 1464,
+    "y": 120,
+    "width": 432,
+    "height": 280,
+    "bg": "charcoal",
+    "bg_opacity": 0.0,
+    "radius": 0,
+    "border_width": 0,
+    "border_color": "amber",
+    "bar": {
+      "side": "none",
+      "width": 0,
+      "color": "amber"
+    },
+    "pad_x": 0,
+    "pad_y": 0,
+    "gap": 8,
+    "align": "left",
+    "valign": "top",
+    "animate": "fade",
+    "anim_in_s": 0.3,
+    "anim_out_s": 0.3,
+    "duration_s": 4.2,
+    "kicker": {
+      "color": "amber",
+      "size": 44,
+      "font": "Arial Bold",
+      "prefix": "CASE ",
+      "uppercase": false,
+      "block": false,
+      "block_color": "amber",
+      "block_text_color": "charcoal",
+      "block_pad": 10,
+      "shadow": {
+        "enabled": false,
+        "offset": 2,
+        "color": "#000000",
+        "opacity": 0.55
+      }
+    },
+    "detail": {
+      "color": "white",
+      "size": 24,
+      "font": "Arial",
+      "wrap": 34,
+      "uppercase": false,
+      "shadow": {
+        "enabled": false,
+        "offset": 2,
+        "color": "#000000",
+        "opacity": 0.55
+      }
+    }
+  },
+  "credit_plate": {
+    "enabled": true,
+    "x": 36,
+    "y": 780,
+    "font_size": 28,
+    "font": "Arial",
+    "bold": false,
+    "color": "white",
+    "bg": "charcoal",
+    "bg_opacity": 0.6,
+    "pad_x": 10,
+    "pad_y": 6,
+    "radius": 0,
+    "border_width": 0,
+    "border_color": "charcoal",
+    "uppercase": false,
+    "shadow": {
+      "enabled": false,
+      "offset": 2,
+      "color": "#000000",
+      "opacity": 0.55
+    },
+    "prefix": "Source: ",
+    "suffix": " · Case {n}"
+  },
+  "labels": {
+    "later": {
+      "x": 1464,
+      "y": 700,
+      "font_size": 28,
+      "bold": true,
+      "font": "Arial Bold",
+      "color": "amber",
+      "bg": "charcoal",
+      "bg_opacity": 0.0,
+      "pad_x": 0,
+      "pad_y": 0,
+      "radius": 0,
+      "border_width": 0,
+      "border_color": "charcoal",
+      "uppercase": false,
+      "animate": "fade",
+      "anim_in_s": 0.25,
+      "anim_out_s": 0.25,
+      "shadow": {
+        "enabled": false,
+        "offset": 2,
+        "color": "#000000",
+        "opacity": 0.55
+      },
+      "text": "MINUTES LATER",
+      "duration_s": 3.0
+    },
+    "next": {
+      "x": 1464,
+      "y": 700,
+      "font_size": 28,
+      "bold": true,
+      "font": "Arial Bold",
+      "color": "amber",
+      "bg": "charcoal",
+      "bg_opacity": 0.0,
+      "pad_x": 0,
+      "pad_y": 0,
+      "radius": 0,
+      "border_width": 0,
+      "border_color": "charcoal",
+      "uppercase": false,
+      "animate": "fade",
+      "anim_in_s": 0.25,
+      "anim_out_s": 0.25,
+      "shadow": {
+        "enabled": false,
+        "offset": 2,
+        "color": "#000000",
+        "opacity": 0.55
+      },
+      "text": "MINUTES LATER",
+      "duration_s": 3.0
+    },
+    "replay": {
+      "x": 48,
+      "y": 140,
+      "font_size": 26,
+      "bold": true,
+      "font": "Arial Bold",
+      "color": "white",
+      "bg": "charcoal",
+      "bg_opacity": 0.6,
+      "pad_x": 14,
+      "pad_y": 10,
+      "radius": 0,
+      "border_width": 0,
+      "border_color": "charcoal",
+      "uppercase": false,
+      "animate": "cut",
+      "anim_in_s": 0.25,
+      "anim_out_s": 0.25,
+      "shadow": {
+        "enabled": false,
+        "offset": 2,
+        "color": "#000000",
+        "opacity": 0.55
+      },
+      "text": "MINUTES LATER",
+      "duration_s": 3.0
+    },
+    "reported": {
+      "x": 48,
+      "y": 140,
+      "font_size": 26,
+      "bold": true,
+      "font": "Arial Bold",
+      "color": "white",
+      "bg": "charcoal",
+      "bg_opacity": 0.6,
+      "pad_x": 14,
+      "pad_y": 10,
+      "radius": 0,
+      "border_width": 0,
+      "border_color": "charcoal",
+      "uppercase": false,
+      "animate": "cut",
+      "anim_in_s": 0.25,
+      "anim_out_s": 0.25,
+      "shadow": {
+        "enabled": false,
+        "offset": 2,
+        "color": "#000000",
+        "opacity": 0.55
+      },
+      "text": "MINUTES LATER",
+      "duration_s": 3.0
+    }
+  },
+  "transition": {
+    "type": "wipe",
+    "duration_s": 8.0,
+    "blur_sigma": 2.0,
+    "saturation": 0.9,
+    "brightness": 0.75,
+    "dip_color": "charcoal",
+    "dip_s": 0.4,
+    "flash_s": 0.25,
+    "wipe_s": 0.5,
+    "label": "next"
+  },
+  "hook": {
+    "enabled": true,
+    "grade": {
+      "gamma": 1.2,
+      "contrast": 1.04,
+      "brightness": 0.0,
+      "saturation": 1.0
+    },
+    "overlay": {
+      "enabled": false,
+      "text": "",
+      "x": 48,
+      "y": 140,
+      "size": 30,
+      "color": "white",
+      "animate": "fade"
+    }
+  },
+  "end_screen": {
+    "layout": "full-bleed",
+    "montage_clip_s": 2.5,
+    "end_screen_s": 10.0,
+    "panel": {
+      "enabled": false,
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "bg": "charcoal",
+      "bg_opacity": 0.88,
+      "border_width": 0,
+      "border_color": "amber",
+      "bar_side": "left",
+      "bar_width": 0,
+      "bar_color": "amber",
+      "pad_x": 32,
+      "pad_y": 24,
+      "title": "",
+      "title_size": 44,
+      "title_color": "amber",
+      "title_font": "Arial Bold",
+      "title_uppercase": true,
+      "subtitle_size": 24,
+      "subtitle_color": "white",
+      "subtitle_font": "Arial"
+    },
+    "title": {
+      "enabled": false,
+      "x": 0,
+      "y": 0,
+      "size": 40,
+      "color": "white",
+      "font": "Arial Bold",
+      "text": "",
+      "uppercase": true
+    }
+  },
+  "gauge": {
+    "enabled": false,
+    "require_verified": true,
+    "x": 1540,
+    "y": 728,
+    "width": 300,
+    "height": 124,
+    "unit": "mph",
+    "label": "Reported peak",
+    "data_file": "data/gauge.json",
+    "bg_opacity": 0.82,
+    "border_color": "amber",
+    "value_color": "amber",
+    "text_color": "white"
+  },
+  "minimap": {
+    "enabled": false,
+    "require_verified": true,
+    "x": 1500,
+    "y": 700,
+    "width": 380,
+    "height": 280,
+    "data_file": "data/map.json",
+    "border_color": "amber",
+    "attribution_size": 14
+  },
+  "audio": {
+    "duck_db": -12.0,
+    "source_median_lufs": -20.0,
+    "sfx_below_voice_db": -14.0,
+    "source_compressor": {
+      "threshold_db": -24.0,
+      "ratio": 4.0,
+      "attack_ms": 5.0,
+      "release_ms": 150.0,
+      "limiter_db": -6.0
+    },
+    "master": {
+      "integrated_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "captions": {
+    "enabled": false,
+    "locked_reason": "Owner + CHANNEL_MASTER: no burned-in captions. The engine refuses to enable this."
+  }
+}

@@ -1,0 +1,18 @@
+# Chase Studio licence worker — wrangler config
+# Deploy: `wrangler deploy` (pehle README.md ke 5 steps)
+name = "chase-license"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# `wrangler kv namespace create LIC` ka id yahan paste karo
+[[kv_namespaces]]
+binding = "LIC"
+id = "REPLACE_WITH_KV_ID"
+
+# `wrangler r2 bucket create chase-library`
+[[r2_buckets]]
+binding = "LIB"
+bucket_name = "chase-library"
+
+# ADMIN_TOKEN secret se aata hai: `wrangler secret put ADMIN_TOKEN`
+# (yahan na likho — ye file git mein jati hai)

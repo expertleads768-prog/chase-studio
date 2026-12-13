@@ -1,0 +1,118 @@
+# CHASE-STUDIO — build progress (agent ke liye state file)
+
+> Owner so raha hai. Har 50 min par khud check karna: is file ko parho, jo `[ ]` bacha hai woh karo,
+> phir yahan tick lagao + "kya hua" likho. Kabhi sawal poochne ke liye rukna nahi.
+
+**Repo:** `D:\Main Pipeline\Claude\chase-studio` · **Videos:** `D:\YT videos\Police Chase\videos\`
+**Reference:** ustad ka `D:\YT videos\Judge\court-studio` (inventory: `docs/USTAD-INVENTORY.md`)
+**Muqabla:** `docs/PARITY.md` (40 knobs — 24 ✅, 5 🟡, 5 ❌, 6 ➖)
+
+## Phases
+- [x] **P0 Structure** — repo, folders, .gitignore, PROGRESS, CLAUDE.md, README
+- [x] **P1 Base library** — 6 channels → 3,543 videos (100% dates)
+- [x] **P2 Discovery** — ego-browser 100 queries (50 states × 2) → 1,279 channels
+- [x] **P3 Verify sources** — 1,279 → **422 use=yes** (295 agency + 127 FOIA)
+- [x] **P4 Backfill** — `backfill.py` (resumable, raw cache); chal raha hai (`library/backfill.log`)
+- [x] **P5 Tags** — state/terrain/event/day-night/themes (chlib regex)
+- [x] **P6 Theme lift** — competitor 7,060 videos, **within-channel** lift → `docs/THEME-LIFT.md`
+- [x] **P7 Analog** — token-IDF match, har row par `analog_title/channel/views/match`
+- [x] **P8 Score + tier** — quantile A/B/C/D (views 40 + lift 20 + events 15 + dur 10 + type 10 + analog 5)
+- [x] **P9 index.csv** — 26 columns
+- [x] **P10 find_clip.py** — stats/themes/search/suggest/show/use (+ `hot.py` alag)
+- [x] **P11 plan_compile.py** — theme → 5-8 clips → plan.json + EDIT-BRIEF.md (22 min → ~1,760 words)
+- [x] **P12 Templates** — T01-T12 + studio/build.py + engine.py + docs/TEMPLATES.md
+      (12 real GPU stills; T01 = video 01 look, pixel diff ~1.5/255; 90 s preview QA -14.7 LUFS)
+- [x] **P13 Docs** — CLAUDE/README/RUNBOOK/PLAYBOOK/COMPETITORS/SETUP/SCRIPT-GUIDE/TITLES-SEO/UPDATES/TEST-ON-NEW-PC
+- [x] **P14 Tools** — hot, fetch (--section + NVENC), voice (ai33 James 1.2 + edge + cache),
+      thumb (frames/sheet/make), qa (8 checks), desk (RSS), update (one command),
+      new_template (S-series), pack_library (manifest)
+- [x] **P15 License server** — worker code (`license-server/src/index.js`, 17 routes/ops) + local test
+      **19/19 PASS** + `wrangler.toml`. Sirf `wrangler deploy` baqi (owner ka Cloudflare login)
+- [x] **P16 Desk site** — `tools/desk_site.py` → `desk/site/index.html` (search + top A/B + naye uploads,
+      69 KB, vanilla JS, offline chalta hai)
+- [x] **P17 2nd backfill pass** — 423 sources → 25,913 videos (392 channels ok, 31 failed "no videos tab")
+- [x] **P18 Final index + coverage + pack** — 6,861 usable clips, A70/B417/C1575/D4799, coverage 366 channels, `.files.json`
+
+## Log
+- 13 Dec 00:10 — 6 channels backfill: 3,543 videos (2,779 chase+4-60min), 100% upload dates.
+- 13 Dec 00:20 — ego-browser pilot: 8 queries → 87 channels (agencies + noise).
+- 13 Dec 00:25 — 50-state run (100 queries) background.
+- 13 Dec 00:30 — repo `D:\Main Pipeline\Claude\chase-studio` bana, library move, PROGRESS.md.
+- 13 Dec 00:31 — chlib + verify_sources + build_index (tiers A29/B169/C645/D1937 on 2,780 rows).
+- 13 Dec 00:34 — find_clip + plan_compile test (5 clips, 22 min, ~1,760 words, 5 channels).
+- 13 Dec 00:52 — hot.py: video 01 ke case 3 ka window khud nikala (1:00-4:47 = handbook 01:05-04:35).
+- 13 Dec 00:56 — fetch.py NVENC cut test (12 s), voice.py edge test (5.2 s).
+- 13 Dec 01:00 — thumb.py frames/sheet/make (1920x1080, arrow text se upar clamp).
+- 13 Dec 01:05 — P12 DONE: template engine + 12 templates (subagent, real GPU stills + 90 s preview).
+- 13 Dec 01:08 — qa.py: video 01 par 8/8 PASS (19.80 min, 53% narration, -14.7 LUFS, 0 black/freeze).
+- 13 Dec 01:12 — docs (SETUP/UPDATES/TEST-ON-NEW-PC/SCRIPT-GUIDE/TITLES-SEO), license client, PARITY.md.
+- 13 Dec 01:15 — desk.py (RSS scan), new_template.py, pack_library.py. Backfill jaari (log dekho).
+- 13 Dec 01:14 — **BACKFILL DONE**: 23,910 videos (7,576 chase), 346 channels ok, 21 failed (no videos tab), 51.4 min.
+- 13 Dec 01:16 — verify_sources: 1,286 channels discovered, **423 use=yes** (295 agency + 128 FOIA).
+- 13 Dec 01:17 — backfill pass 2 (baqi 77 sources) + project_pack.py (plan→project_plan+script skeleton).
+- 13 Dec 01:18 — **PASS 2 DONE**: 25,913 videos, 7,993 chase (392 channels).
+- 13 Dec 01:20 — **final index**: 6,861 usable clips, A70/B417/C1575/D4799, A+B=487, analog 6,860/6,861.
+- 13 Dec 01:22 — coverage-report (366 channels) + `.files.json`; find_clip/plan_compile final data par verified.
+- 13 Dec 01:24 — plan ready: `videos/04-pit-six` (6 clips, 23 min, 1,840 words) + `videos/03-rural` (5 clips, 22 min).
+- 13 Dec 01:32 — P16: desk_site.py → `desk/site/index.html` (DOM check: 120 top + 60 recent rows, stats sahi).
+- 13 Dec 01:38 — P15: licence worker code + `node test/local-test.mjs` → **19/19 PASS**; wrangler.toml + smoke tests.
+- 13 Dec 01:42 — desk.py speed: chase-prefilter (8 channels 100s → 10s); `--all` flag purana behaviour.
+- 13 Dec 01:44 — 3 plans ready (03-rural, 04-pit-six, 05-crash). Baqi sirf owner actions: deploy, approvals.
+- 13 Dec 01:52 — template_previews.py: 12/12 `preview.jpg` (real 23 s stills) — template folder contract poora.
+- 13 Dec 01:54 — PARITY: **29 ✅ / 2 🟡 / 3 ❌ / 6 ➖**. Baqi: #8 phrase search (transcripts nahi),
+      #13 R2 delta sync (deploy ke baad), #33 beats / #34 research / #38 thumbnail-gpt (chase ko zaroorat nahi).
+- 13 Dec 02:05 — **clip_facts.py**: trooper report se date/agency/charges + speed ka context + credit block
+      (video 01 case 1 par test: "27-51-201 Speeding-1 to 15 mph over the limit" sahi pakda).
+- 13 Dec 02:12 — **clip_check.py**: 2×2 sheet + warnings + tick list; test par blue publisher banner dikh gaya
+      (bilkul wohi cheez jo v3 mein cut ki gayi thi) — yani tool apna kaam karta hai.
+- 13 Dec 02:15 — PARITY ab **29 ✅ / 3 🟡 / 2 ❌ / 6 ➖**; RUNBOOK mein clip_check + clip_facts steps add.
+- 13 Dec 02:52 — **desk scan (round 1)**: 398 channels RSS → 4,449 entries → 1,026 last-30-days → 650 naye
+      → **+82 chase rows** (208 s). Shorts filter add (zero-duration shorts hataye).
+- 13 Dec 02:58 — duration floor 180s → **120s** (FOIA per-incident clips 1-2 min bhi hoti hain):
+      **7,159 usable**, A73/B436 (A+B **509**), 123 channels, 36 states.
+- 13 Dec 03:00 — coverage + desk site + `.files.json` refresh (index 2.8 MB).
+- 13 Dec 03:45 — **dedupe.py**: pehle Jaccard 0.72 ne 1,270 rows ko galat merge kiya (same channel ki
+      alag incidents). Fix: exact/near-exact title + duration ±3-5% + **same channel skip** → 3 asli cross-channel
+      duplicates (State Boyzzz / StateBoyzzz Uncut, Police Pursuits / Arkansas State Police).
+- 13 Dec 03:50 — **compiler leak pakda**: `PoliceChaseZone` (263 videos, 82x same title) galti se foia tha
+      kyunke regex `police chase zone` bina-space naam par match nahi karta tha. `is_compiler()` + squashed
+      match add; build_index ab compiler/media/junk channels ki clips **hata deta hai** (251 clips gaye).
+- 13 Dec 03:55 — library: **6,908 usable**, A72/B416 (**488**), 121 channels, 36 states; index 28 columns.
+- 13 Dec 04:35 — **audit.py** (6 rule checks) + audit pass; 2 aur leak mile:
+      (a) `PoliceChaseZone` compiler (263 videos) — squashed naam fix; (b) **`Police Сhase` homoglyph**
+      (Cyrillic С) copy channel — 1,696 videos backfill, 478 chase clips index mein; `has_homoglyph()` +
+      index ab sirf use=yes. (c) 22 compilation-title clips nikle.
+- 13 Dec 04:45 — **AUDIT CLEAN (6/6)**; library **6,405 usable** (A66/B384 = **450**), 119 channels.
+      `update.py` mein dedupe + audit jud gaye. Report: `docs/AUDIT.md`.
+- 13 Dec 05:25 — **acceptance test khud chalaya (20 checks, 0 fail)**: env (nvenc, ass, yt-dlp, node, edge-tts),
+      hot (1:00-4:47), voice, thumb, NVENC cut, build T01+T06, **qa 8/8**, desk 3.6s, audit CLEAN, plan_compile,
+      clip_check. Report: `docs/TEST-RESULT.md`.
+- 13 Dec 06:15 — **plan_precheck.py**: plan ke 6 clips ki facts quality. `04-pit-six` mein 4 clips ✅ (date+agency+
+      location+report), 2 ⚠️ (LRHNCash + Bodycam Raw Wisconsin — description khaali) → badal suggested
+      (NM Bodycam A81 294K, Pursuit 101 A81 268K). Har plan ke saath `plan_check.md` banti hai.
+- 13 Dec 06:30 — `04-pit-six` ke liye 6 clips ka `facts_<id>.md` (trooper reports se) bana diya;
+      `plan_compile` ab clips ke saath themes bhi likhta hai; desk scan (+2 rows), index/site refresh.
+- 13 Dec 07:00 — **video 02 production shuru**: 2 kamzor clips swap (NM Bodycam JTfhJgTbJTw, Pursuit 101 gUJlBK0jRuQ),
+      `plan_hot.py` se 6 windows, narration likhi (`narration_final.txt`, 33 blocks, 1,681 words),
+      **ai33 James voice 543.7s (9.06 min) bana**.
+- 13 Dec 13:30 — downloads: 3 clips (case1/2/6) subah, case3 1.1 GB @8.6 MB/s (`web_embedded` client se,
+      bot-check ke baad), case4 367 MB, case5 jaari.
+      **Sabak:** `--download-sections` unreliable hai (32 s deta hai) → full download + NVENC cut; aur
+      YouTube bot-check par `--extractor-args youtube:player_client=web_embedded` kaam karta hai.
+      Naye tool: `get_clips.py` (download+cut, resumable), `plan_hot.py`.
+- 13 Dec 14:20 — **VIDEO 02 RENDERED**: `04-pit-six` · 18:08 · 6 cases · T03 news desk · 34 VO blocks ·
+      51% narration · **QA 8/8 PASS** (−14.8 LUFS, TP −1.6, 0 black/freeze/silence).
+      Deliverables: `final.mp4`, `metadata.md` (5 titles + 6 credit blocks + chapters + tags), `script.txt`,
+      `thumbs/T1-T3.jpg`. Saath: `project_pack` mein `--narration` / `--minutes` + final segment fix;
+      630 doubled channel names saaf; index 6,405 (audit CLEAN).
+- 13 Dec 17:00 — **VIDEO 03 RENDERED**: `09-stolen` · 18:14 · 6 stolen-vehicle cases · **T05 speed HUD** ·
+      46 VO blocks · 51% narration · **QA 8/8** (−14.2 LUFS, TP −1.4) · **speech 98.0%**.
+      Sabak: loudness gate fail hua (engine -15.2 par ruka) → do-pass loudnorm + alimiter se fix;
+      ai33 timeout se ek 0-byte mp3 bana tha → `voice.py` cache purge.
+      Deliverables: `final.mp4`, `metadata.md` (chapters + 6 credit blocks), `script.txt`, `thumbs/T1-T3`.
+- 13 Dec 17:15 — **robustness fixes**: engine ka loudness gate ab `alimiter` ke saath (oscillation khatam;
+  test: premaster par I −14.9, TP −1.8 ✓), `voice.py` 0-byte mp3 par retry karta hai. `docs/VIDEO-LOG.md`
+  (video 01-03 ka record). Git 7 commits.
+- 13 Dec 14:52 — **video 02 ki awaaz verify ki**: `speech_check.py` (faster-whisper) 5 VO windows par
+      **97.9% word overlap** (95.5-100%) — narration wohi jo script mein thi. Frames: 6/6 chapter cards,
+      har clip par credit, MINUTES LATER labels. Git commit (5 commits).

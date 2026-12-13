@@ -1,0 +1,29 @@
+# keys / local config — kabhi git mein nahi
+config.env
+.env
+*.key.json
+
+# footage / downloads
+library/raw/
+*.mp4
+*.mkv
+*.part
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# per-student ledger (used clips) — apni copy mein rehna chahiye
+# library/used.json
+
+# render artifacts (bade hote hain, disk par rehte hain)
+studio/runs/
+
+# temp downloads / audio cache
+library/tmp/
+library/facts/
