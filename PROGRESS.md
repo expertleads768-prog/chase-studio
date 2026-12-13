@@ -124,6 +124,15 @@
 - 13 Dec 22:25 — 11-spike ka re-render (master fix verify) **rok diya**: machine par 9 ffmpeg (NFL/Bodycam/
       Twitch/Judge) chal rahe thay, 10/17 segments ke baad. Video 04 ka final pehle se maujood + QA 8/8.
       Master fix ka proof: 90 s preview par master **15.6 s** (pehle ~750 s). Agla render machine khali hone par.
+- 13 Dec 23:10 — **thumbnail system**: `thumb_styles.py` — 12 chase layouts (hero-left/right, top-line, pill,
+      number, band, outline, stack, circle, badge, split2, vs) + `--arrow-at` / `--no-arrow`.
+      Gallery `docs/thumb-styles/` (12 jpg), har video ke `thumbs/v2/` mein 3 variants.
+      gpt-image-2 proxy test: chalta hai (1536x1024 high) magar **text-to-image** hai — frame retouch nahi karta.
+- 13 Dec 23:35 — **10-channel Phase 0 (part 1)**: `channels.json` + `tools/channels.py` (10 channels: lane,
+      template, voice, thumb style, supply). Supply audit: 5 active (46.7 / 17.3 / 14.7 / 8.8 / 7.7 hafte),
+      1 limited (5.3), **4 blocked** (helicopter 1.7, wrongway 2.8, multi 2.5, night 2.0).
+- 13 Dec 23:45 — 10 × `niche/channels/<id>/STYLE.md` (competitor brief) + **10 voice samples** (ai33)
+      `docs/voice-samples/` — sab voices kaam karti hain.
 - 13 Dec 14:52 — **video 02 ki awaaz verify ki**: `speech_check.py` (faster-whisper) 5 VO windows par
       **97.9% word overlap** (95.5-100%) — narration wohi jo script mein thi. Frames: 6/6 chapter cards,
       har clip par credit, MINUTES LATER labels. Git commit (5 commits).

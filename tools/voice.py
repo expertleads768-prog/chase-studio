@@ -154,15 +154,18 @@ def main():
     ap.add_argument('--test', default='')
     ap.add_argument('--edge', action='store_true')
     ap.add_argument('--force', action='store_true')
+    ap.add_argument('--voice', default='', help='ai33 voice id (default config CHASE_VOICE)')
+    ap.add_argument('--speed', default='', help='speed (default config CHASE_SPEED)')
+    ap.add_argument('--out', default='', help='--test ke liye output path')
     a = ap.parse_args()
 
     c = cfg()
-    voice = c.get('CHASE_VOICE', DEFAULT_VOICE)
-    speed = c.get('CHASE_SPEED', DEFAULT_SPEED)
+    voice = a.voice or c.get('CHASE_VOICE', DEFAULT_VOICE)
+    speed = a.speed or c.get('CHASE_SPEED', DEFAULT_SPEED)
 
     if a.test:
         os.makedirs(os.path.join(C.LIB, 'tmp'), exist_ok=True)
-        out = os.path.join(C.LIB, 'tmp', 'voice_test.mp3')
+        out = a.out or os.path.join(C.LIB, 'tmp', 'voice_test.mp3')
         w = (edge_tts if a.edge else (lambda t, o: ai33_tts(t, o, voice, speed)))(a.test, out)
         print(f'ok: {out} ({dur_of(out)}s, {len(w)} word timings)')
         return 0
