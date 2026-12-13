@@ -248,6 +248,34 @@ def main():
             'used': 0,
         })
 
+    # channel-hint tags: channel ka naam hi bata deta hai (air support / helicopter channels)
+    CHANNEL_HINT = {'helicopter': re.compile(r'helicopter|air support|air unit|aviation|flir', re.I)}
+    n_hint = 0
+    for r in rows:
+        for tag, rx in CHANNEL_HINT.items():
+            if rx.search(r.get('channel') or ''):
+                have = set((r['themes'] or '').split('|'))
+                if tag not in have:
+                    r['themes'] = '|'.join(sorted(have | {tag}))
+                    n_hint += 1
+    if n_hint:
+        print(f'channel-hint tags: {n_hint} rows')
+
+    # description tags (enrich.py) — un-tagged clips ko lane mein laao
+    dtags = {r['video_id']: r['tags'] for r in C.load_csv(os.path.join(C.LIB, 'desc_tags.csv')) if r.get('tags')}
+    if dtags:
+        n_add = 0
+        for r in rows:
+            extra = dtags.get(r['video_id'])
+            if not extra:
+                continue
+            have = set((r['themes'] or '').split('|'))
+            add = set(extra.split('|'))
+            if not add <= have:
+                r['themes'] = '|'.join(sorted(have | add))
+                n_add += 1
+        print(f'description tags: {n_add} rows ko naye themes mile')
+
     # quantile tiers (ustad ke distribution jaisa: A ~1%, B ~6%, C ~23%, D baqi)
     scores = sorted(r['score'] for r in rows)
     n = len(scores)

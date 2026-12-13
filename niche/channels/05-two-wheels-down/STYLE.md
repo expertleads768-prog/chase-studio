@@ -1,6 +1,6 @@
 # 05 · Two Wheels Down — channel style brief
 
-**Handle (suggested):** `@twowheelsdown`  ·  **Status:** active — motorcycle / dirt bike
+**Handle (suggested):** `@twowheelsdown`  ·  **Status:** active — 12 hafte
 **Lane (library themes):** motorcycle  ·  **Template:** `T11`  ·  **Voice:** Chris
 **Thumbnail style:** `01-hero-left`  ·  **Length:** 16.0 min
 
@@ -22,4 +22,4 @@
 - `gun` clips sirf bina gore/respectful framing
 
 ## Supply
-53 A/B clips ≈ 8.8 hafte (1 video/hafta @ 6 clips)
+74 A/B clips ≈ 12.3 hafte (1 video/hafta @ 6 clips)

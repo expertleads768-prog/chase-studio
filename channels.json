@@ -13,7 +13,7 @@
   "thumb": "05-number",
   "minutes": 18.5,
   "status": "active",
-  "note": "PIT + highway endings"
+  "note": "65 hafte supply"
  },
  {
   "id": "02",
@@ -29,7 +29,7 @@
   "thumb": "04-pill",
   "minutes": 18.5,
   "status": "active",
-  "note": "dirt / off-road / field chases"
+  "note": "20 hafte"
  },
  {
   "id": "03",
@@ -43,8 +43,8 @@
   "voice_id": "JBFqnCBsd6RMkjVDRZzb",
   "thumb": "05-number",
   "minutes": 17.0,
-  "status": "limited",
-  "note": "spike strips / TVI (5 hafte supply)"
+  "status": "active",
+  "note": "6.5 hafte (limited)"
  },
  {
   "id": "04",
@@ -59,7 +59,7 @@
   "thumb": "06-band",
   "minutes": 17.0,
   "status": "active",
-  "note": "stolen vehicles"
+  "note": "21 hafte"
  },
  {
   "id": "05",
@@ -74,7 +74,7 @@
   "thumb": "01-hero-left",
   "minutes": 16.0,
   "status": "active",
-  "note": "motorcycle / dirt bike"
+  "note": "12 hafte"
  },
  {
   "id": "06",
@@ -90,7 +90,7 @@
   "thumb": "03-top-line",
   "minutes": 16.0,
   "status": "blocked",
-  "note": "supply kam (10 A/B) — library barhao"
+  "note": "air-support content kam (12 A/B) — aviation channels chahiye"
  },
  {
   "id": "07",
@@ -105,7 +105,7 @@
   "thumb": "09-circle",
   "minutes": 16.0,
   "status": "blocked",
-  "note": "supply kam (17 A/B)"
+  "note": "wrong-way 20 A/B (3.3 hafte)"
  },
  {
   "id": "08",
@@ -121,7 +121,7 @@
   "thumb": "02-hero-right",
   "minutes": 17.0,
   "status": "blocked",
-  "note": "supply kam (15 A/B)"
+  "note": "multi/city 17 A/B (2.8 hafte)"
  },
  {
   "id": "09",
@@ -137,7 +137,7 @@
   "thumb": "08-stack-left",
   "minutes": 16.0,
   "status": "active",
-  "note": "foot bailouts (gun = sirf bina gore)"
+  "note": "9 hafte"
  },
  {
   "id": "10",
@@ -153,6 +153,6 @@
   "thumb": "07-outline",
   "minutes": 17.0,
   "status": "blocked",
-  "note": "supply kam (12 A/B)"
+  "note": "night 14 A/B (2.3 hafte)"
  }
 ]

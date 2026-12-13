@@ -1,118 +1,179 @@
 channel,type,state,videos,chase_videos,chase_pct,with_date,total_views,avg_views
-Natural State Transparency Natural State Transparency,foia,,2252,1787,79,2252,73380900,32584
+Natural State Transparency,foia,,2252,1787,79,2252,73380900,32584
 Police Pursuits,foia,,1548,1453,94,1547,197102600,127327
 LRHNCash,foia,AR,1354,994,73,1354,70141130,51802
+Hot Pursuits,foia,,620,566,91,620,3452108,5567
 Police Сhase,unknown,,1696,491,29,1696,275045,162
+Police Chases HQ,foia,,425,413,97,425,15421515,36285
+911 Police Chase,foia,,465,394,85,465,18765433,40355
+Police Chase Clips,foia,,337,325,96,337,143051,424
+Car Chase,foia,,610,322,53,610,7298504,11964
 State Boyzzz,foia,GA,371,317,85,371,111719000,301129
-PoliceChaseZone,compiler,,263,252,96,263,80563000,306323
-Texas Department of Public Safety Texas Department of Public Safety,agency,TX,665,188,28,665,17658502,26554
+PoliceChaseZone,,,263,252,96,263,80563000,306323
+Police Chase Network,compiler,,1370,228,17,1370,2388457,1743
+Texas Department of Public Safety,agency,TX,666,188,28,665,17658502,26514
 Police Dashcam,foia,,204,183,90,204,1948273,9550
-Police Transparency Police Transparency,foia,,294,151,51,294,8531428,29018
+Police Transparency,foia,,295,151,51,294,8531428,28920
 Arkansas Chases,foia,AR,144,141,98,144,4553300,31620
-Police Chase Videos (Police Pursuits) Police Chase Videos (Police Pursuits),foia,,140,138,99,140,186397,1331
-Pursuit 101 Pursuit 101,foia,,117,115,98,117,8351200,71377
-Northwest Georgia Scanner Northwest Georgia Scanner,foia,GA,332,99,30,332,1097181,3304
-Nevada State Police Nevada State Police,agency,NV,163,80,49,163,539831,3311
-Columbus Police Body Camera Columbus Police Body Camera,foia,,819,80,10,819,106083700,129528
-Ohio Bodycam Ohio Bodycam,foia,OH,182,71,39,182,10738309,59001
-NM Bodycam NM Bodycam,foia,,198,67,34,198,57427000,290035
-Florida Cop Cam,foia,FL,1050,66,6,1050,54438400,51846
-Arkansas State Police Videos Arkansas State Police Videos,agency,AR,73,60,82,73,392359,5374
+Police Chase Videos (Police Pursuits),foia,,140,138,99,140,186397,1331
+Pursuit 101,foia,,117,115,98,117,8351200,71377
+Northwest Georgia Scanner,foia,GA,332,99,30,332,1097181,3304
+Pursuit Cam,foia,,138,97,70,138,29219700,211736
+Dashcam Russia,foia,,158,88,56,158,653361,4135
+Police Pursuit,foia,,93,84,90,93,12137,130
+Nevada State Police,agency,NV,163,80,49,163,539831,3311
+Columbus Police Body Camera,foia,,820,80,10,819,106083700,129370
+RAW - Police US,foia,,77,75,97,77,448744,5827
+Ohio Bodycam,foia,OH,182,71,39,182,10738309,59001
+NM Bodycam,foia,,199,67,34,198,57427000,288577
+Florida Cop Cam,unknown,FL,1050,66,6,1050,54438400,51846
+Police Bodycam RAW,foia,,261,65,25,261,86259,330
+Police Chase Dashcam,foia,,67,65,97,67,1251618,18680
+Arkansas State Police Videos,agency,AR,73,60,82,73,392359,5374
 MO Chases,foia,MO,78,59,76,78,8015100,102757
-Mass State Police Mass State Police,agency,,237,59,25,237,2613970,11029
-Sirens Uncut Sirens Uncut,foia,,229,55,24,229,501392,2189
-Washington State Patrol Washington State Patrol,agency,WA,300,54,18,300,8091298,26970
-Bodycam Raw Wisconsin Bodycam Raw Wisconsin,foia,WI,198,54,27,198,15970900,80661
-California Bodycam California Bodycam,foia,CA,924,53,6,923,161302000,174569
-Florida State Body Cam Florida State Body Cam,foia,FL,1041,52,5,1041,17085347,16412
-Indiana State Police Information Channel Indiana State Police Information Channel,agency,IN,861,51,6,861,9988313,11600
-Georgia Department of Public Safety Georgia Department of Public Safety,agency,GA,169,50,30,169,1516922,8975
-Crescent City California Police Videos Crescent City California Police Videos,foia,CA,78,34,44,78,394500,5057
+Mass State Police,agency,,238,59,25,237,2613970,10983
+California Pursuits,foia,CA,61,59,97,61,319284,5234
+Sirens Uncut,foia,,229,55,24,229,501392,2189
+Washington State Patrol,agency,WA,300,54,18,300,8091298,26970
+Bodycam Raw Wisconsin,foia,WI,198,54,27,198,15970900,80661
+California Bodycam,foia,CA,924,53,6,923,161302000,174569
+Florida State Body Cam,foia,FL,1041,52,5,1041,17085347,16412
+Indiana State Police Information Channel,agency,IN,861,51,6,861,9988313,11600
+Georgia Department of Public Safety,agency,GA,169,50,30,169,1516922,8975
+911 CHASE,foia,,50,49,98,50,12673400,253468
+King County Sheriff Air Support,agency,,253,49,19,253,2938578,11614
+Redline Chases,foia,,56,47,84,56,45789,817
+Sheriff Lamb,agency,,422,43,10,422,260039300,616206
+Atlanta Police Department,agency,,956,38,4,955,7190478,7521
+Crescent City California Police Videos,foia,CA,78,34,44,78,394500,5057
 Blue Enforcer,foia,,95,31,33,95,12774900,134472
-Utah Department of Public Safety Utah Department of Public Safety,agency,UT,425,29,7,425,23808051,56018
-Kentucky State Police Kentucky State Police,agency,KY,115,28,24,115,82198,714
-Florida Body Cam Arrest Videos Florida Body Cam Arrest Videos,foia,FL,302,25,8,302,5231521,17322
-Illinois State Police Illinois State Police,agency,IL,182,23,13,182,3099620,17030
-Vermont State Police Vermont State Police,agency,VT,66,23,35,66,2722478,41249
-New York State Police New York State Police,agency,NY,121,21,17,121,1100058,9091
-Vortex Police Pursuits Vortex Police Pursuits,foia,,21,21,100,21,59,2
-Show Me State Body Cam Show Me State Body Cam,foia,,52,20,38,52,38612,742
-Alaska State Troopers - Official Alaska State Troopers - Official,agency,AK,300,19,6,300,985816,3286
-Arizona Department of Public Safety Arizona Department of Public Safety,agency,AZ,115,19,17,115,8386149,72923
-Colorado State Patrol Colorado State Patrol,agency,CO,219,19,9,219,8609999,39315
-Maryland OAG Independent Investigations Division,agency,MD,83,19,23,83,8400700,101213
-Massachusetts State Police Museum & Learning Ctr Massachusetts State Police Museum & Learning Ctr,agency,MA,68,17,25,68,74534,1096
-New Hampshire State Police New Hampshire State Police,agency,NH,57,17,30,57,229459,4025
-SC Department of Public Safety SC Department of Public Safety,agency,,263,17,6,263,27400791,104185
-Oklahoma Highway Patrol Oklahoma Highway Patrol,agency,OK,60,15,25,60,205810,3430
-Washington State Bodycam Washington State Bodycam,foia,WA,327,14,4,327,6776708,20723
-Connecticut State Police Connecticut State Police,agency,CT,82,13,16,82,1174922,14328
-Utah Highway Patrol Utah Highway Patrol,agency,UT,72,13,18,72,1133473,15742
-Michigan State Police Michigan State Police,agency,MI,141,12,9,141,3337831,23672
-South Dakota Highway Patrol South Dakota Highway Patrol,agency,SD,25,12,48,25,189457,7578
-Indiana state bodycam Indiana state bodycam,foia,IN,52,12,23,52,9254,177
-Iowa Dashcam Diaries Iowa Dashcam Diaries,foia,IA,30,12,40,30,7176,239
-Utah Bodycam Utah Bodycam,foia,UT,44,12,27,44,9322,211
-Pinal County Sheriff's Office Pinal County Sheriff's Office,agency,,449,11,2,449,166079949,369888
-Arkansas State Police,agency,AR,52,10,19,52,209635,4031
+Utah Department of Public Safety,agency,UT,426,29,7,425,23808051,55887
+Police Chases,foia,,36,29,81,36,17532,487
+Kentucky State Police,agency,KY,115,28,24,115,82198,714
+Chase Masters,foia,,634,26,4,634,21174585,33398
+End of Pursuit,foia,,33,26,79,33,8401,254
+Florida Body Cam Arrest Videos,foia,FL,302,25,8,302,5231521,17322
+High Speed Pursuit,foia,,24,24,100,24,258884,10786
+SanDiegoPolicePursuits,foia,,36,24,67,36,3038749,84409
+Illinois State Police,agency,IL,183,23,13,182,3099620,16937
+Vermont State Police,agency,VT,66,23,35,66,2722478,41249
+Dashcam Pursuit X,foia,,23,23,100,23,42837,1862
+New York State Police,agency,NY,122,21,17,121,1100058,9016
+Vortex Police Pursuits,foia,,21,21,100,21,59,2
+Dash Cam Owners Australia,foia,,935,21,2,935,428343300,458121
+LEO CHASE ARCHIVES,compiler,,23,21,91,23,164,7
+KarmaChase,foia,,27,21,78,27,289,10
+Show Me State Body Cam,foia,,52,20,38,52,38612,742
+Alaska State Troopers - Official,agency,AK,300,19,6,300,985816,3286
+Arizona Department of Public Safety,agency,AZ,115,19,17,115,8386149,72923
+Colorado State Patrol,agency,CO,220,19,9,219,8609999,39136
+Maryland OAG Independent Investigations Division,unknown,MD,83,19,23,83,8400700,101213
+Raw Police Pursuits,foia,,55,18,33,55,208751,3795
+Massachusetts State Police Museum & Learning Ctr,agency,MA,68,17,25,68,74534,1096
+New Hampshire State Police,agency,NH,57,17,30,57,229459,4025
+SC Department of Public Safety,agency,,263,17,6,263,27400791,104185
+Police Chase Archive,compiler,,21,17,81,21,208,9
+Police Chase Footage,foia,,23,17,74,23,25437,1105
+Police US - Dashcam,foia,,28,17,61,28,7335,261
+Helicopter High speed pursuits,foia,,23,16,70,23,1791,77
+Police Car Chase,foia,,16,16,100,16,3850,240
+Oklahoma Highway Patrol,agency,OK,60,15,25,60,205810,3430
+Motorcycle Police Chases,foia,,18,15,83,18,3163,175
+Washington State Bodycam,foia,WA,327,14,4,327,6776708,20723
+CopChase,foia,,16,14,88,16,55,3
+World Dash Cam,foia,,16,14,88,16,6273,392
+Connecticut State Police,agency,CT,82,13,16,82,1174922,14328
+Utah Highway Patrol,agency,UT,72,13,18,72,1133473,15742
+Michigan State Police,agency,MI,141,12,9,141,3337831,23672
+South Dakota Highway Patrol,agency,SD,25,12,48,25,189457,7578
+Indiana state bodycam,foia,IN,52,12,23,52,9254,177
+Iowa Dashcam Diaries,foia,IA,30,12,40,30,7176,239
+Utah Bodycam,foia,UT,44,12,27,44,9322,211
+Bodycam Pursuit,foia,,23,12,52,23,237878,10342
+Raw Cop Cams,foia,,44,12,27,44,404960,9203
+Arkansas State Police,agency,AR,54,11,20,54,210031,3889
+Pinal County Sheriff's Office,agency,,450,11,2,449,166079949,369066
+RAW Police Pursuits,foia,,20,11,55,20,321751,16087
 channel_UC52cNxoLB79SUz0fZMoSfqA,,,10,10,100,10,0,0
+Dashcam Police Chases,compiler,,10,10,100,10,17,1
+Police Chase footage,foia,,15,10,67,15,1868,124
+REDLINE PURSUIT,foia,,10,10,100,10,52,5
+Wild Police Pursuit,foia,,11,10,91,11,590,53
+Los Angeles County Sheriff's Department,agency,,642,9,1,641,8797767,13703
 Sparks Police,agency,,107,9,8,107,743017,6944
-NJSP - New Jersey State Police NJSP - New Jersey State Police,agency,NJ,71,8,11,71,518303,7300
+High Speed Police Chases,foia,,9,9,100,9,139,15
+Pursuit World,foia,,11,9,82,11,169,15
+NJSP - New Jersey State Police,agency,NJ,71,8,11,71,518303,7300
 PoliceActivity Archive,compiler,,21,8,38,21,5952000,283428
-King County Sheriff's Office (Washington State) King County Sheriff's Office (Washington State),agency,,219,8,4,219,288760,1318
-Delaware State Police Delaware State Police,agency,DE,41,7,17,41,152946,3730
-Phoenix Police Department Phoenix Police Department,agency,,999,7,1,999,18501755,18520
+King County Sheriff's Office (Washington State),agency,,219,8,4,219,288760,1318
+Hot pursuit videos®️,foia,,17,8,47,17,2726,160
+Delaware State Police,agency,DE,41,7,17,41,152946,3730
+Phoenix Police Department,agency,,1000,7,1,999,18501755,18501
 Cop's Eye View,foia,,19,7,37,19,110,5
 Officer Cam Reality,foia,,94,7,7,94,13475,143
 Ohio State BodyCam,foia,OH,14,7,50,14,13324,951
-California Highway Patrol California Highway Patrol,agency,CA,191,6,3,191,8753539,45830
-New Mexico State Police New Mexico State Police,agency,NM,213,6,3,213,1677993,7877
+Blue Line Uncut,foia,,10,7,70,10,55,5
+Chase Line,foia,,7,7,100,7,227,32
+Code3 Pursuit Files,foia,,7,7,100,7,36,5
+California Highway Patrol,agency,CA,192,6,3,191,8753539,45591
+New Mexico State Police,agency,NM,214,6,3,213,1677993,7841
 Westminster Police Department,agency,,57,6,11,57,109556,1922
-MN Pursuits MN Pursuits,foia,,6,6,100,6,340300,56716
-Nevada Dash Cams Nevada Dash Cams,foia,NV,10,6,60,10,534,53
-Missouri State Highway Patrol Missouri State Highway Patrol,agency,MO,98,5,5,98,928994,9479
-statetrooperG540 statetrooperG540,agency,,8,5,62,8,101400,12675
-Traveling Trooper Traveling Trooper,agency,,29,5,17,29,3363,115
-Wyoming Highway Patrol Wyoming Highway Patrol,agency,WY,37,5,14,37,272260,7358
+MN Pursuits,foia,,6,6,100,6,340300,56716
+Nevada Dash Cams,foia,NV,10,6,60,10,534,53
+Police Pursuit Files,foia,,35,6,17,35,51875,1482
+StanSheriff,agency,,202,6,3,202,3211402,15898
+Missouri State Highway Patrol,agency,MO,98,5,5,98,928994,9479
+statetrooperG540,agency,,8,5,62,8,101400,12675
+Traveling Trooper,agency,,29,5,17,29,3363,115
+Wyoming Highway Patrol,agency,WY,37,5,14,37,272260,7358
 Code 3 Bodycam,foia,,10,5,50,10,6173,617
 Legal Truth Channel,foia,,115,5,4,115,1366,11
-Patrol Uncut Patrol Uncut,foia,,24,5,21,24,2870,119
-StateBoyzzz Uncut StateBoyzzz Uncut,foia,,5,5,100,5,1605,321
+Patrol Uncut,foia,,24,5,21,24,2870,119
+StateBoyzzz Uncut,foia,,5,5,100,5,1605,321
 World Verdict,foia,,9,5,56,9,214,23
-"Clark County Sheriff's Office, Washington State Clark County Sheriff's Office, Washington State",agency,WA,27,5,19,27,232643,8616
-Rhode Island State Police Rhode Island State Police,agency,RI,30,5,17,30,813008,27100
+"Clark County Sheriff's Office, Washington State",agency,WA,27,5,19,27,232643,8616
+Rhode Island State Police,agency,RI,30,5,17,30,813008,27100
 channel_UCB-SvrJKqArjPkwymZyGVpw,,,5,5,100,5,0,0
-D M (Highway patrol car the pango guy) D M (Highway patrol car the pango guy),agency,,614,4,1,614,2327810,3791
-Fargo Police Department Fargo Police Department,agency,,272,4,1,272,1002691,3686
-FHP Pursuit Latino. FHP Pursuit Latino.,foia,,5,4,80,5,28,5
-New Jersey Body Cam New Jersey Body Cam,foia,NJ,15,4,27,15,94684,6312
-Patrol Pursuits Patrol Pursuits,foia,,5,4,80,5,2326,465
-Oregon State Police Oregon State Police,agency,OR,85,4,5,85,481799,5668
+Highway Pursuit Files,foia,,5,5,100,5,25,5
+Interstate Pursuit Force,foia,,14,5,36,14,1128,80
+Police Chase Action,foia,,5,5,100,5,23,4
+D M (Highway patrol car the pango guy),agency,,614,4,1,614,2327810,3791
+Fargo Police Department,agency,,272,4,1,272,1002691,3686
+FHP Pursuit Latino.,foia,,5,4,80,5,28,5
+New Jersey Body Cam,foia,NJ,15,4,27,15,94684,6312
+Patrol Pursuits,foia,,5,4,80,5,2326,465
+Oregon State Police,agency,OR,85,4,5,85,481799,5668
 channel_UC9TVT4tgeTh_EItpJhf9IXw,,,4,4,100,4,0,0
 channel_UCager4c99nqQAmdiB7WMZhQ,,,4,4,100,4,0,0
 channel_UCRumtv_65Q2Oc5bHQ8iio1A,,,4,4,100,4,0,0
-Idaho State Police Idaho State Police,agency,ID,60,3,5,60,147696,2461
-Maine State Police Maine State Police,agency,ME,25,3,12,25,162245,6489
-Arizona Police Bodycam Arizona Police Bodycam,foia,AZ,13,3,23,13,143997,11076
-Central IL Bodycam Central IL Bodycam,foia,,16,3,19,16,1614000,100875
+Hot Pursuit,foia,,4,4,100,4,10,2
+Baltimore County Police Department,agency,,697,4,1,697,1706988,2449
+police chase,foia,,8,4,50,8,351,43
+Idaho State Police,agency,ID,60,3,5,60,147696,2461
+Maine State Police,agency,ME,25,3,12,25,162245,6489
+Arizona Police Bodycam,foia,AZ,13,3,23,13,143997,11076
+Central IL Bodycam,foia,,16,3,19,16,1614000,100875
 Cops On Patrol,foia,,94,3,3,94,17384200,184938
-GspBodyCam GspBodyCam,foia,,4,3,75,4,68,17
-Police Pursuit Files Police Pursuit Files,foia,,21,3,14,21,41868,1993
-Pursuit Pursuit,foia,,30,3,10,30,1260479,42015
-TLK - FHP Pursuit TLK - FHP Pursuit,foia,,4,3,75,4,131,32
-Join Virginia State Police Join Virginia State Police,agency,VA,16,3,19,16,4899998,306249
+GspBodyCam,foia,,4,3,75,4,68,17
+Pursuit,foia,,30,3,10,30,1260479,42015
+TLK - FHP Pursuit,foia,,4,3,75,4,131,32
+Join Virginia State Police,agency,VA,16,3,19,16,4899998,306249
 channel_UCazRf1jcMNZEL1MS5i_rWQQ,,,3,3,100,3,4693372,1564457
 _IowaDashCamDiaries,,,3,3,100,3,0,0
 _LRHNCash,,,3,3,100,3,830,276
+Dashcam China,foia,,15,3,20,15,1804000,120266
+Highway Chase Unit,foia,,5,3,60,5,45,9
+Police Pursuit Archive,foia,,11,3,27,11,630,57
+Police Pursuit Videos - Police Chase,foia,,4,3,75,4,5200,1300
 "Burbank Police Department | Burbank, California",agency,CA,69,2,3,69,406247,5887
 Eureka Police,agency,,27,2,7,27,10218247,378453
 Norman Police,agency,,72,2,3,72,334990,4652
 911tv,foia,,54,2,4,54,45819,848
 Behind The Badge,foia,,7,2,29,7,19642,2806
 Bodycam C4,foia,,29,2,7,29,21020000,724827
-Police Chase Viral Police Chase Viral,compiler,,5,2,40,5,3548,709
+Police Chase Viral,compiler,,5,2,40,5,3548,709
 Police Unseen,foia,,17,2,12,17,2758,162
-Pursuit Breakdown Pursuit Breakdown,foia,,2,2,100,2,184,92
+Pursuit Breakdown,foia,,2,2,100,2,184,92
 Quad City Crime Archive,foia,,2,2,100,2,308000,154000
 channel_UCaLuwGSVCXepCWlOqC4DDmg,,,2,2,100,2,0,0
 channel_UCBNJrRc__sYL0htoKoNKMzQ,,,2,2,100,2,0,0
@@ -124,37 +185,45 @@ channel_UCTRtJe3b8FoBmuoVzw4y5VA,,,2,2,100,2,0,0
 channel_UCUeNV22zrF19Sv0hpgYtocw,,,2,2,100,2,0,0
 channel_UCZm6f66Ox3efRGnE6wXV46A,,,2,2,100,2,0,0
 _CaliforniaHighwayPatrolTV,,,2,2,100,2,0,0
-Alabama state police Alabama state police,agency,AL,3,1,33,3,92,30
-Alaska State Troopers Full Episodes Alaska State Troopers Full Episodes,agency,AK,1,1,100,1,3300,3300
-Arkansas State Police Arkansas State Police,agency,AR,2,1,50,2,396,198
-Florida Highway Patrol Florida Highway Patrol,agency,FL,4,1,25,4,2008,502
-Indiana State Police Lions Law Camp - Anderson Indiana State Police Lions Law Camp - Anderson,agency,IN,6,1,17,6,420,70
-Kansas City Police Historical Society Kansas City Police Historical Society,agency,KS,20,1,5,20,1960,98
-Kentucky State Police - Post 4 Kentucky State Police - Post 4,agency,KY,6,1,17,6,612,102
-Kentucky State Police Foundation Kentucky State Police Foundation,agency,KY,13,1,8,13,2099,161
-Losarp | California Highway Patrol Losarp | California Highway Patrol,agency,CA,1,1,100,1,515,515
-MSP MEDIA -State Police- MSP MEDIA -State Police-,agency,,3,1,33,3,278,92
+Dashcam Police Chase,compiler,,3,2,67,3,63,21
+Motorcycle VS Cops POLICE CHASE,foia,,4,2,50,4,227,56
+Nexora Pursuit,foia,,2,2,100,2,9,4
+Police Pursuit Cam,foia,,14,2,14,14,625,44
+Police Pursuit Hindi,foia,,2,2,100,2,3,1
+South River Police Department,agency,,9,2,22,9,22390,2487
+Corrupted Dashcam,foia,,16,2,12,16,30974,1935
+Pursuit Perfect System,foia,,628,2,0,628,24512309,39032
+PursuitCams,foia,,9,2,22,9,12118,1346
+Alabama state police,agency,AL,3,1,33,3,92,30
+Alaska State Troopers Full Episodes,agency,AK,1,1,100,1,3300,3300
+Florida Highway Patrol,agency,FL,4,1,25,4,2008,502
+Indiana State Police Lions Law Camp - Anderson,agency,IN,6,1,17,6,420,70
+Kansas City Police Historical Society,agency,KS,20,1,5,20,1960,98
+Kentucky State Police - Post 4,agency,KY,6,1,17,6,612,102
+Kentucky State Police Foundation,agency,KY,13,1,8,13,2099,161
+Losarp | California Highway Patrol,agency,CA,1,1,100,1,515,515
+MSP MEDIA -State Police-,agency,,3,1,33,3,278,92
 Nevada County Sheriff's Office,agency,NV,14,1,7,14,94586,6756
-Nevada Highway Patrol Fivereborn Clan Nevada Highway Patrol Fivereborn Clan,agency,NV,1,1,100,1,78,78
-TrooperMSHP TrooperMSHP,agency,,1,1,100,1,36000,36000
-U.S STATE TROOPER U.S STATE TROOPER,agency,,5,1,20,5,423,84
+Nevada Highway Patrol Fivereborn Clan,agency,NV,1,1,100,1,78,78
+Pennsylvania State Police,agency,PA,28,1,4,27,509000,18178
+TrooperMSHP,agency,,1,1,100,1,36000,36000
+U.S STATE TROOPER,agency,,5,1,20,5,423,84
 Bodycam Declassified,foia,,58,1,2,58,25365200,437331
 Car Chase Channel ABC,media,,1,1,100,0,0,0
-Code3inPursuit Code3inPursuit,foia,,2,1,50,2,1998,999
+Code3inPursuit,foia,,2,1,50,2,1998,999
 Crazy Crime Cam,foia,,8,1,12,8,1815,226
 FL Bodycam,foia,,6,1,17,6,418969,69828
-Georgia State PI Transparency Georgia State PI Transparency,foia,GA,26,1,4,26,94811,3646
+Georgia State PI Transparency,foia,GA,26,1,4,26,94811,3646
 Kansas BodyCam,foia,KS,54,1,2,54,10163,188
-NYS Bodycam NYS Bodycam,foia,,2,1,50,2,1696,848
+NYS Bodycam,foia,,2,1,50,2,1696,848
 Only Interrogations,foia,,143,1,1,143,3986086,27874
 True Crime Unfiltered Footage,foia,,28,1,4,28,2983700,106560
-VALLEY POLICE STATE OF ALABAMA body cam VALLEY POLICE STATE OF ALABAMA body cam,foia,AL,1,1,100,1,31,31
+VALLEY POLICE STATE OF ALABAMA body cam,foia,AL,1,1,100,1,31,31
 WorldwideBodycam,foia,,2,1,50,2,2210,1105
-Pennsylvania State Police Pennsylvania State Police,agency,PA,27,1,4,27,509000,18851
-Virginia State Police #77 Fan Club Virginia State Police #77 Fan Club,agency,VA,1,1,100,1,35,35
-Wisconsin State Patrol Documentaries Wisconsin State Patrol Documentaries,agency,WI,4,1,25,4,2759,689
-Beam Dashcam Beam Dashcam,foia,,1,1,100,1,100,100
-Southern Oregon Scanner LLC ™ Southern Oregon Scanner LLC ™,foia,OR,10,1,10,10,20549,2054
+Virginia State Police #77 Fan Club,agency,VA,1,1,100,1,35,35
+Wisconsin State Patrol Documentaries,agency,WI,4,1,25,4,2759,689
+Beam Dashcam,foia,,1,1,100,1,100,100
+Southern Oregon Scanner LLC ™,foia,OR,10,1,10,10,20549,2054
 channel_UC2p8LZF6z_Z90lsbU954wMA,,,1,1,100,1,0,0
 channel_UCJgQBK-0dhTYayolB-swPzA,,,1,1,100,1,1037,1037
 channel_UCoeSYnnPKATQPHe_AJW6ZAg,,,1,1,100,1,0,0
@@ -167,38 +236,48 @@ _TheSCDPS,,,1,1,100,1,0,0
 _TLKFHPPursuit,,,1,1,100,1,0,0
 _VermontStatePolice,,,1,1,100,1,0,0
 _wspgovandmedia,,,1,1,100,1,33,33
-AHP - Alabama Highway Patrol AHP - Alabama Highway Patrol,agency,AL,1,0,0,1,37,37
-Alaska State Troopers Alaska State Troopers,agency,AK,5,0,0,5,124,24
-Alaska State Troopers Official Community Alaska State Troopers Official Community,agency,AK,5,0,0,5,1045,209
-Alaska-State-Trooper Alaska-State-Trooper,agency,,1,0,0,1,1100,1100
-"Albany, New York Police Department Albany, New York Police Department",agency,NY,31,0,0,31,25192,812
+Chase Sheriff,agency,,10,1,10,10,4298,429
+Marshal No Commentary,agency,,2942,1,0,2942,153393368,52139
+COPSCAM - Criminal Chase,foia,,15,1,7,15,8022700,534846
+Highway Chase Dashcam,foia,,7,1,14,7,98,14
+Moto pursuit,foia,,1,1,100,1,405,405
+Police Body & Dash Cam,foia,,25,1,4,25,314524,12580
+Police Chase Videos,foia,,2,1,50,2,397,198
+Police Dash Cam,foia,,2,1,50,2,118,59
+Police Pursuit Daily,foia,,7,1,14,7,66,9
+Pursuit Archive,foia,,25,1,4,25,64,2
+Pursuit Files,foia,,2,1,50,2,2,1
+ChaseCam,foia,,1,1,100,1,5,5
+Code Pursuit,foia,,1,1,100,1,7,7
+AHP - Alabama Highway Patrol,agency,AL,1,0,0,1,37,37
+Alaska State Troopers,agency,AK,5,0,0,5,124,24
+Alaska State Troopers Official Community,agency,AK,5,0,0,5,1045,209
+Alaska-State-Trooper,agency,,1,0,0,1,1100,1100
+"Albany, New York Police Department",agency,NY,31,0,0,31,25192,812
 AnaheimPD,agency,,1,0,0,0,0,0
 Apache Junction Police Department,agency,,1,0,0,0,0,0
-Arizona Highway Patrol Association Arizona Highway Patrol Association,agency,AZ,47,0,0,47,13971,297
-ASU Police Department ASU Police Department,agency,,19,0,0,19,4154,218
-Atlanta Police Department,agency,,1,0,0,0,0,0
+Arizona Highway Patrol Association,agency,AZ,47,0,0,47,13971,297
+ASU Police Department,agency,,19,0,0,19,4154,218
 Aurora Police,agency,,1,0,0,0,0,0
-AZDPS Highway Patrol AZDPS Highway Patrol,agency,,1,0,0,1,35,35
+AZDPS Highway Patrol,agency,,1,0,0,1,35,35
 Berkeley County Sheriff's Office,agency,,1,0,0,0,0,0
 Buena Park PD,agency,,3,0,0,3,37793,12597
 Buffalo Police Department,agency,,1,0,0,0,0,0
-Cal State Fullerton Police Department Cal State Fullerton Police Department,agency,,50,0,0,50,5761,115
-California Highway Patrol,agency,CA,1,0,0,0,0,0
-California Highway Patrol (CRP2) California Highway Patrol (CRP2),agency,CA,4,0,0,4,749,187
+Cal State Fullerton Police Department,agency,,50,0,0,50,5761,115
+California Highway Patrol (CRP2),agency,CA,4,0,0,4,749,187
 Carmel PD,agency,,1,0,0,0,0,0
 Charles County Sheriff's Office,agency,,1,0,0,0,0,0
 Charlotte-Mecklenburg Police,agency,,1,0,0,0,0,0
-Chicago Police,agency,,1,0,0,0,0,0
+Chicago Police,unknown,,1,0,0,0,0,0
 City of Chandler Police Department,agency,,1,0,0,0,0,0
 City of El Centro,agency,,1,0,0,0,0,0
 "City of Mesquite, Texas",agency,TX,1,0,0,0,0,0
-Colorado State Patrol,agency,CO,1,0,0,0,0,0
-Colorado State Patrol Family Foundation Colorado State Patrol Family Foundation,agency,CO,2,0,0,2,294,147
+Colorado State Patrol Family Foundation,agency,CO,2,0,0,2,294,147
 Columbus Division of Police,agency,,1,0,0,0,0,0
-Connecticut state police dispatch Connecticut state police dispatch,agency,CT,2,0,0,2,181,90
-cpm New Mexico State Police cpm New Mexico State Police,agency,NM,5,0,0,5,33,6
+Connecticut state police dispatch,agency,CT,2,0,0,2,181,90
+cpm New Mexico State Police,agency,NM,5,0,0,5,33,6
 Dayton Police Department,agency,,1,0,0,0,0,0
-Delaware State Police RP Delaware State Police RP,agency,DE,2,0,0,2,94,47
+Delaware State Police RP,agency,DE,2,0,0,2,94,47
 Delegado da Cunha,agency,,1,0,0,0,0,0
 Denver Police,agency,,1,0,0,0,0,0
 Detroit Police Department,agency,,1,0,0,0,0,0
@@ -206,92 +285,84 @@ Downey Police Department,agency,,18,0,0,18,26704,1483
 Durham Constabulary,agency,,1,0,0,0,0,0
 El Paso Police Department,agency,,1,0,0,0,0,0
 Flagler County Sheriff's Office,agency,,1,0,0,0,0,0
-Florida state police Florida state police,agency,FL,2,0,0,2,59,29
+Florida state police,agency,FL,2,0,0,2,59,29
 Fresno Police Department,agency,,1,0,0,0,0,0
-FSRP | Florida Highway Patrol FSRP | Florida Highway Patrol,agency,FL,6,0,0,6,1049,174
+FSRP | Florida Highway Patrol,agency,FL,6,0,0,6,1049,174
 Fullerton_PD,agency,,17,0,0,17,522211,30718
-Georgia State Patrol Georgia State Patrol,agency,GA,2,0,0,2,72,36
-Georgia State Patrol Pics Georgia State Patrol Pics,agency,GA,2,0,0,2,64,32
-Georgia state trooper police Georgia state trooper police,agency,GA,4,0,0,4,120,30
-GVCR - Wisconsin State Patrol GVCR - Wisconsin State Patrol,agency,WI,3,0,0,3,1014,338
-Hawaii Police Department Hawaii Police Department,agency,HI,54,0,0,54,76940,1424
+Georgia State Patrol,agency,GA,2,0,0,2,72,36
+Georgia State Patrol Pics,agency,GA,2,0,0,2,64,32
+Georgia state trooper police,agency,GA,4,0,0,4,120,30
+GVCR - Wisconsin State Patrol,agency,WI,3,0,0,3,1014,338
+Hawaii Police Department,agency,HI,54,0,0,54,76940,1424
 Hayward PD,agency,,54,0,0,54,170079,3149
 Henderson Police Department,agency,,1,0,0,0,0,0
-Highway Patrol AU Highway Patrol AU,agency,,2,0,0,2,65300,32650
+Highway Patrol AU,agency,,2,0,0,2,65300,32650
 Houston Police,agency,,1,0,0,0,0,0
-Idaho State Police Alcohol Beverage Control Idaho State Police Alcohol Beverage Control,agency,ID,11,0,0,11,27809,2528
-Idaho State Police Training Idaho State Police Training,agency,ID,9,0,0,9,892,99
-Illinois State Police,agency,IL,1,0,0,0,0,0
-Illinois State Police - CHCRP Illinois State Police - CHCRP,agency,IL,1,0,0,1,101,101
-Illinois State Police Evidence RBLX Illinois State Police Evidence RBLX,agency,IL,1,0,0,1,9,9
-Illinois State Police Heritage Foundation Illinois State Police Heritage Foundation,agency,IL,1,0,0,1,2900,2900
-Illinois State Police Merit Board Illinois State Police Merit Board,agency,IL,1,0,0,1,43000,43000
-Illinois State Police Website Videos Illinois State Police Website Videos,agency,IL,17,0,0,17,246,14
-Illinois State Police | NFRP Illinois State Police | NFRP,agency,IL,1,0,0,1,92,92
-Illinois State University Police Department Illinois State University Police Department,agency,IL,8,0,0,8,1928,241
-Indiana State Police Alliance Indiana State Police Alliance,agency,IN,1,0,0,1,313,313
-Indiana State Police Indiana State Police,agency,IN,2,0,0,2,29,14
-Iowa Department of Public Safety Iowa Department of Public Safety,agency,IA,67,0,0,67,59006,880
-Iowa State Patrol Iowa State Patrol,agency,IA,18,0,0,18,18092,1005
+Idaho State Police Alcohol Beverage Control,agency,ID,11,0,0,11,27809,2528
+Idaho State Police Training,agency,ID,9,0,0,9,892,99
+Illinois State Police - CHCRP,agency,IL,1,0,0,1,101,101
+Illinois State Police Evidence RBLX,agency,IL,1,0,0,1,9,9
+Illinois State Police Heritage Foundation,agency,IL,1,0,0,1,2900,2900
+Illinois State Police Merit Board,agency,IL,1,0,0,1,43000,43000
+Illinois State Police Website Videos,agency,IL,17,0,0,17,246,14
+Illinois State Police | NFRP,agency,IL,1,0,0,1,92,92
+Illinois State University Police Department,agency,IL,8,0,0,8,1928,241
+Indiana State Police Alliance,agency,IN,1,0,0,1,313,313
+Indiana State Police,agency,IN,2,0,0,2,29,14
+Iowa Department of Public Safety,agency,IA,67,0,0,67,59006,880
+Iowa State Patrol,agency,IA,18,0,0,18,18092,1005
 IRCSheriff,agency,,1,0,0,0,0,0
 Jackson County Sheriff - Oregon,agency,OR,1,0,0,0,0,0
 JAXSHERIFF,agency,,1,0,0,0,0,0
 Jefferson County Sheriff's Office,agency,,10,0,0,10,4841,484
-Join Iowa DPS Join Iowa DPS,agency,IA,16,0,0,16,1082023,67626
-Join NMSP (New Mexico State Police) Join NMSP (New Mexico State Police),agency,,34,0,0,34,80713,2373
-Kansas Highway Patrol Kansas Highway Patrol,agency,KS,3,0,0,3,1966,655
+Join Iowa DPS,agency,IA,16,0,0,16,1082023,67626
+Join NMSP (New Mexico State Police),agency,,34,0,0,34,80713,2373
+Kansas Highway Patrol,agency,KS,3,0,0,3,1966,655
 Laramie County Sheriff’s Office,agency,,53,0,0,53,153715,2900
 Las Vegas Metropolitan Police,agency,,1,0,0,0,0,0
 Lexington Police Department (Kentucky),agency,,1,0,0,0,0,0
 Liberty County Sheriff's Office,agency,,4,0,0,4,757,189
 "Long Beach Police Department, CA",agency,,1,0,0,0,0,0
-Los Angeles County Sheriff's Department,agency,,1,0,0,0,0,0
 Los Angeles Police Department,agency,,1,0,0,0,0,0
-Louisiana State Police Commission Louisiana State Police Commission,agency,LA,1,0,0,1,240,240
+Louisiana State Police Commission,agency,LA,1,0,0,1,240,240
 Loveland Police Department,agency,,1,0,0,0,0,0
 Mason County Sheriff's Office,agency,,1,0,0,0,0,0
-Mass State Police,agency,,1,0,0,0,0,0
 Metropolitan Police,agency,,1,0,0,0,0,0
 Miami Police Department,agency,,1,0,0,0,0,0
-Michigan State Police - MSRP Michigan State Police - MSRP,agency,MI,2,0,0,2,246,123
+Michigan State Police - MSRP,agency,MI,2,0,0,2,246,123
 MilwaukeePolice,agency,,1,0,0,0,0,0
-Mississippi Highway Patrol Mississippi Highway Patrol,agency,MS,4,0,0,4,11251,2812
-Missouri Department of Public Safety Missouri Department of Public Safety,agency,MO,36,0,0,36,44109,1225
+Mississippi Highway Patrol,agency,MS,4,0,0,4,11251,2812
+Missouri Department of Public Safety,agency,MO,36,0,0,36,44109,1225
 Monroe County Sheriff's Office,agency,,1,0,0,0,0,0
-MSRP | Maryland State Police MSRP | Maryland State Police,agency,MD,2,0,0,2,280,140
-Nebraska State Patrol Nebraska State Patrol,agency,NE,1,0,0,1,46,46
-Nevada Highway Patrol LV:RP Nevada Highway Patrol LV:RP,agency,NV,2,0,0,2,28,14
-Nevada Highway Patrol Southern Command Nevada Highway Patrol Southern Command,agency,NV,4,0,0,4,397,99
-New Jersey State Police New Jersey State Police,agency,NJ,4,0,0,4,3173,793
-New Mexico State Police,agency,NM,1,0,0,0,0,0
-New Mexico State Police Public Information Office New Mexico State Police Public Information Office,agency,NM,2,0,0,2,600,300
-New York State Police,agency,NY,1,0,0,0,0,0
-New York State Police ORCR New York State Police ORCR,agency,NY,1,0,0,1,1500,1500
-New York State Police RP New York State Police RP,agency,NY,2,0,0,2,189,94
-"New York State Police(NY, Atlanta, NYC) New York State Police(NY, Atlanta, NYC)",agency,NY,3,0,0,3,282,94
+MSRP | Maryland State Police,agency,MD,2,0,0,2,280,140
+Nebraska State Patrol,agency,NE,1,0,0,1,46,46
+Nevada Highway Patrol LV:RP,agency,NV,2,0,0,2,28,14
+Nevada Highway Patrol Southern Command,agency,NV,4,0,0,4,397,99
+New Jersey State Police,agency,NJ,4,0,0,4,3173,793
+New Mexico State Police Public Information Office,agency,NM,2,0,0,2,600,300
+New York State Police ORCR,agency,NY,1,0,0,1,1500,1500
+New York State Police RP,agency,NY,2,0,0,2,189,94
+"New York State Police(NY, Atlanta, NYC)",agency,NY,3,0,0,3,282,94
 New Zealand Police,agency,,1,0,0,0,0,0
-NJRP | New Jersey State Police NJRP | New Jersey State Police,agency,NJ,6,0,0,6,1359,226
-NMSU Police Department NMSU Police Department,agency,,5,0,0,5,270,54
-North Carolina State Highway Patrol Foundation North Carolina State Highway Patrol Foundation,agency,NC,1,0,0,1,446,446
-North Carolina State Highway Patrol North Carolina State Highway Patrol,agency,NC,7,0,0,7,38745,5535
-North Carolina State Highway Patrol Recruiting North Carolina State Highway Patrol Recruiting,agency,NC,2,0,0,2,77000,38500
-North Dakota Highway Patrol North Dakota Highway Patrol,agency,ND,1,0,0,1,3,3
-NYPD,agency,,1,0,0,0,0,0
-Official Kentucky State Police Official Kentucky State Police,agency,KY,2,0,0,2,137,68
-Official Louisiana State Police Official Louisiana State Police,agency,LA,1,0,0,1,2,2
+NJRP | New Jersey State Police,agency,NJ,6,0,0,6,1359,226
+NMSU Police Department,agency,,5,0,0,5,270,54
+North Carolina State Highway Patrol Foundation,agency,NC,1,0,0,1,446,446
+North Carolina State Highway Patrol,agency,NC,7,0,0,7,38745,5535
+North Carolina State Highway Patrol Recruiting,agency,NC,2,0,0,2,77000,38500
+North Dakota Highway Patrol,agency,ND,1,0,0,1,3,3
+NYPD,unknown,,1,0,0,0,0,0
+Official Kentucky State Police,agency,KY,2,0,0,2,137,68
+Official Louisiana State Police,agency,LA,1,0,0,1,2,2
 Ogden Police UT,agency,,1,0,0,0,0,0
 Orange County Sheriff's Office,agency,,1,0,0,0,0,0
-OSHP,agency,,1,0,0,0,0,0
-Pennsylvania State Police,agency,PA,1,0,0,0,0,0
-Phoenix Police Department,agency,,1,0,0,0,0,0
+OSHP,unknown,,1,0,0,0,0,0
 Pierce County Sheriff's Office,agency,,1,0,0,0,0,0
-Pinal County Sheriff's Office,agency,,1,0,0,0,0,0
 Pinellas Sheriff,agency,,1,0,0,0,0,0
 Policía Federal de México,agency,,1,0,0,0,0,0
 Policía Nacional,agency,,1,0,0,0,0,0
 Polk Sheriff,agency,,1,0,0,0,0,0
 Reno Police Department,agency,,1,0,0,0,0,0
-Rich's Florida Highway Patrol Cam Rich's Florida Highway Patrol Cam,agency,FL,3,0,0,3,29,9
+Rich's Florida Highway Patrol Cam,agency,FL,3,0,0,3,29,9
 RichmondCAPolice,agency,,1,0,0,0,0,0
 Riverside County Sheriff,agency,,1,0,0,0,0,0
 Sacramento Police Department,agency,,1,0,0,0,0,0
@@ -303,23 +374,21 @@ Santa Rosa Police Department,agency,,1,0,0,0,0,0
 ScottsdalePD,agency,,1,0,0,0,0,0
 sdsheriff,agency,,1,0,0,0,0,0
 Seattle Police Department,agency,,1,0,0,0,0,0
-"Sgt. Philip Hensley, Indiana State Police Sgt. Philip Hensley, Indiana State Police",agency,IN,8,0,0,8,1905,238
+"Sgt. Philip Hensley, Indiana State Police",agency,IN,8,0,0,8,1905,238
 Sonoma Sheriff,agency,,1,0,0,0,0,0
 SpokaneSheriff,agency,,1,0,0,0,0,0
 St. Louis County Police Department,agency,,1,0,0,0,0,0
 Stockton Police Department,agency,,1,0,0,0,0,0
 Surprise Police Department,agency,,1,0,0,0,0,0
 Tempe Police,agency,,1,0,0,0,0,0
-Texas Department of Public Safety,agency,TX,1,0,0,0,0,0
-The Arizona Highway Patrolman The Arizona Highway Patrolman,agency,AZ,2,0,0,2,119,59
+The Arizona Highway Patrolman,agency,AZ,2,0,0,2,119,59
 Thornton Police Department Colorado,agency,CO,1,0,0,0,0,0
-Tucson Police Department Tucson Police Department,agency,,180,0,0,180,517868,2877
-Utah Department of Public Safety,agency,UT,1,0,0,0,0,0
+Tucson Police Department,agency,,180,0,0,180,517868,2877
 Volusia Sheriff's Office,agency,,1,0,0,0,0,0
 Wagoner County Sheriff's Office,agency,,1,0,0,0,0,0
 Weber County Attorney,agency,,14,0,0,14,168495,12035
 West Midlands Police,agency,,1,0,0,0,0,0
-𝐅𝐒𝐑𝐏 | Florida Highway Patrol 𝐅𝐒𝐑𝐏 | Florida Highway Patrol,agency,FL,2,0,0,2,411,205
+𝐅𝐒𝐑𝐏 | Florida Highway Patrol,agency,FL,2,0,0,2,411,205
 304 BODYCAM,foia,,1,0,0,0,0,0
 Across the Table,foia,,149,0,0,149,1964450,13184
 All Units Raw,foia,,1,0,0,0,0,0
@@ -328,8 +397,7 @@ Bodycam Files,foia,,1,0,0,0,0,0
 Bodycam Footage,foia,,1,0,0,0,0,0
 Bodycam Rico,foia,,18,0,0,18,4354000,241888
 Burner Body Cam,foia,,1,0,0,0,0,0
-Chase Chase,foia,,1,0,0,1,99,99
-Columbus Police Body Camera,foia,,1,0,0,0,0,0
+Chase,foia,,1,0,0,1,99,99
 Court Cam Archives,foia,,1,0,0,0,0,0
 CRIME,foia,,1,0,0,0,0,0
 Crime World,foia,,1,0,0,0,0,0
@@ -341,57 +409,65 @@ Eyes of an Officer,foia,,1,0,0,0,0,0
 Frontline Report USA,foia,,1,0,0,0,0,0
 Holtzclaw Trial,foia,,1,0,0,0,0,0
 Incident Watch,foia,,2,0,0,2,14026,7013
-Insanity Bodycam Insanity Bodycam,foia,,39,0,0,39,74691000,1915153
+Insanity Bodycam,foia,,39,0,0,39,74691000,1915153
 Interrogation Ledger,foia,,20,0,0,20,158227,7911
 Justice For Daniel Shaver,foia,,1,0,0,0,0,0
 JustPoliceVideos,foia,,1,0,0,0,0,0
 JustRawInterrogations,foia,,31,0,0,31,336566,10856
 lucia uva,foia,,15,0,0,15,8327200,555146
-Midwest Safety,foia,,1,0,0,0,0,0
+Midwest Safety,unknown,,1,0,0,0,0,0
 Minnesota News Now,media,MN,1,0,0,0,0,0
-MN Bodycam MN Bodycam,foia,,15,0,0,15,713840,47589
-Nevada DashCam Nevada DashCam,foia,NV,2,0,0,2,107,53
-NM Bodycam,foia,,1,0,0,0,0,0
+MN Bodycam,foia,,15,0,0,15,713840,47589
+Nevada DashCam,foia,NV,2,0,0,2,107,53
 NMBODYCAMS,foia,,3,0,0,3,4852,1617
 No Commentary Interrogations,foia,,1,0,0,0,0,0
 NorthEast CopCam,compiler,,1,0,0,0,0,0
 OnScene Nation,foia,,1,0,0,0,0,0
 PATROL VAULT,foia,,1,0,0,0,0,0
-PatrolCam,foia,,1,0,0,0,0,0
+PatrolCam,unknown,,1,0,0,0,0,0
 Police Bodycam Archives,foia,,1,0,0,0,0,0
-Police Transparency,foia,,1,0,0,0,0,0
 PoliceCam Busts,foia,,1,0,0,0,0,0
 RAW BODYCAM FILE,foia,,1,0,0,0,0,0
 Raw Incident,foia,,1,0,0,0,0,0
 Real Patrol Footage,foia,,1,0,0,0,0,0
 Red Dot Rewind,foia,,1,0,0,0,0,0
-Southern Maine Police Scanner Live Southern Maine Police Scanner Live,foia,ME,1,0,0,1,167,167
+Southern Maine Police Scanner Live,foia,ME,1,0,0,1,167,167
 Tape Rolling,foia,,18,0,0,18,714780,39710
 True Crime Case Histories,foia,,1,0,0,0,0,0
 Verdadeiro Mago,foia,,1,0,0,0,0,0
-BGVRP Wisconsin State Patrol BGVRP Wisconsin State Patrol,agency,WI,1,0,0,1,4600,4600
-"Burlington Police Department, Burlington, Vermont Burlington Police Department, Burlington, Vermont",agency,VT,138,0,0,138,154201,1117
-Officer John Texas state police Officer John Texas state police,agency,TX,2,0,0,2,18,9
-Ohio State Highway Patrol Ohio State Highway Patrol,agency,OH,2,0,0,2,2109,1054
-ohp troopers ohp troopers,agency,,18,0,0,18,194257,10792
-Oklahoma Highway Patrol OHP Oklahoma Highway Patrol OHP,agency,OK,1,0,0,1,126,126
-Oregon State Police Clan Oregon State Police Clan,agency,OR,1,0,0,1,360,360
-Oregon State Trooper Videos Oregon State Trooper Videos,agency,OR,5,0,0,5,1862,372
-PA State Police Kills PA State Police Kills,agency,,1,0,0,1,243,243
-Rhode Island Division of Sheriffs Rhode Island Division of Sheriffs,agency,RI,11,0,0,11,17764,1614
-"Rhode Island State Police Museum Foundation, Inc. Rhode Island State Police Museum Foundation, Inc.",agency,RI,1,0,0,1,497,497
-South Carolina Highway Patrol Heritage Foundation South Carolina Highway Patrol Heritage Foundation,agency,SC,25,0,0,25,71320,2852
-SOUTH DAKOTA HIGHWAY PATROL OFFICER KAYLA SOUTH DAKOTA HIGHWAY PATROL OFFICER KAYLA,agency,SD,32,0,0,32,192,6
-Texas State University Police Department Texas State University Police Department,agency,TX,2,0,0,2,157,78
-Vermont State Police Traffic Safety Vermont State Police Traffic Safety,agency,VT,6,0,0,6,4143,690
-Virginia State Police Association Virginia State Police Association,agency,VA,31,0,0,31,11746,378
-Washington Highway Patrol Washington Highway Patrol,agency,WA,1,0,0,1,155,155
-Washington State University Police Department Washington State University Police Department,agency,WA,1,0,0,1,44,44
-West Virginia State Police West Virginia State Police,agency,WV,1,0,0,1,30,30
-West virginia state police West virginia state police,agency,WV,4,0,0,4,72,18
-Wisconisin State Patrol Wisconisin State Patrol,agency,,1,0,0,1,374,374
-Wisconsin State Patrol - BGVRP Public Services Wisconsin State Patrol - BGVRP Public Services,agency,WI,1,0,0,1,563,563
-Wisconsin State Patrol Wisconsin State Patrol,agency,WI,1,0,0,1,7,7
-WSRP Washington State Patrol Fleet Services WSRP Washington State Patrol Fleet Services,agency,WA,1,0,0,1,129,129
-Wyoming Highway Patrol RP Wyoming Highway Patrol RP,agency,WY,1,0,0,1,97,97
-Ohio Cop Watch Ohio Cop Watch,foia,OH,28,0,0,28,1918035,68501
+BGVRP Wisconsin State Patrol,agency,WI,1,0,0,1,4600,4600
+"Burlington Police Department, Burlington, Vermont",agency,VT,138,0,0,138,154201,1117
+Officer John Texas state police,agency,TX,2,0,0,2,18,9
+Ohio State Highway Patrol,agency,OH,2,0,0,2,2109,1054
+ohp troopers,agency,,18,0,0,18,194257,10792
+Oklahoma Highway Patrol OHP,agency,OK,1,0,0,1,126,126
+Oregon State Police Clan,agency,OR,1,0,0,1,360,360
+Oregon State Trooper Videos,agency,OR,5,0,0,5,1862,372
+PA State Police Kills,agency,,1,0,0,1,243,243
+Rhode Island Division of Sheriffs,agency,RI,11,0,0,11,17764,1614
+"Rhode Island State Police Museum Foundation, Inc.",agency,RI,1,0,0,1,497,497
+South Carolina Highway Patrol Heritage Foundation,agency,SC,25,0,0,25,71320,2852
+SOUTH DAKOTA HIGHWAY PATROL OFFICER KAYLA,agency,SD,32,0,0,32,192,6
+Texas State University Police Department,agency,TX,2,0,0,2,157,78
+Vermont State Police Traffic Safety,agency,VT,6,0,0,6,4143,690
+Virginia State Police Association,agency,VA,31,0,0,31,11746,378
+Washington Highway Patrol,agency,WA,1,0,0,1,155,155
+Washington State University Police Department,agency,WA,1,0,0,1,44,44
+West Virginia State Police,agency,WV,1,0,0,1,30,30
+West virginia state police,agency,WV,4,0,0,4,72,18
+Wisconisin State Patrol,agency,,1,0,0,1,374,374
+Wisconsin State Patrol - BGVRP Public Services,agency,WI,1,0,0,1,563,563
+Wisconsin State Patrol,agency,WI,1,0,0,1,7,7
+WSRP Washington State Patrol Fleet Services,agency,WA,1,0,0,1,129,129
+Wyoming Highway Patrol RP,agency,WY,1,0,0,1,97,97
+Ohio Cop Watch,foia,OH,28,0,0,28,1918035,68501
+Blount County Sheriff's Office,agency,,12,0,0,12,132158,11013
+Sheriff Chase [738],agency,,1,0,0,1,22,22
+Highway Police Chase,foia,,1,0,0,1,3,3
+Police DashCam channel,foia,,2,0,0,2,11,5
+TLK - Police Pursuit,foia,,1,0,0,1,3,3
+ACE Pursuit,foia,,2,0,0,2,132,66
+LAPursuits,foia,,1,0,0,1,137,137
+Midwest Pursuit Cam,foia,,7,0,0,7,180,25
+Offshore Pursuit,foia,,1,0,0,1,1600,1600
+Outer Limits Pursuit,foia,,25,0,0,25,83534,3341

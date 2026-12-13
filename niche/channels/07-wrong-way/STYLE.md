@@ -1,6 +1,6 @@
 # 07 · Wrong Way — channel style brief
 
-**Handle (suggested):** `@wrongwayfiles`  ·  **Status:** blocked — supply kam (17 A/B)
+**Handle (suggested):** `@wrongwayfiles`  ·  **Status:** blocked — wrong-way 20 A/B (3.3 hafte)
 **Lane (library themes):** wrongway  ·  **Template:** `T03`  ·  **Voice:** Eric
 **Thumbnail style:** `09-circle`  ·  **Length:** 16.0 min
 
@@ -22,4 +22,4 @@
 - `gun` clips sirf bina gore/respectful framing
 
 ## Supply
-17 A/B clips ≈ 2.8 hafte (1 video/hafta @ 6 clips)
+20 A/B clips ≈ 3.3 hafte (1 video/hafta @ 6 clips)

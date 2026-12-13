@@ -1,6 +1,6 @@
 # 04 · Stolen Plate — channel style brief
 
-**Handle (suggested):** `@stolenplate`  ·  **Status:** active — stolen vehicles
+**Handle (suggested):** `@stolenplate`  ·  **Status:** active — 21 hafte
 **Lane (library themes):** stolen  ·  **Template:** `T06`  ·  **Voice:** Liam
 **Thumbnail style:** `06-band`  ·  **Length:** 17.0 min
 
@@ -23,4 +23,4 @@
 - `gun` clips sirf bina gore/respectful framing
 
 ## Supply
-104 A/B clips ≈ 17.3 hafte (1 video/hafta @ 6 clips)
+127 A/B clips ≈ 21.2 hafte (1 video/hafta @ 6 clips)

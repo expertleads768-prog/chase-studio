@@ -1,6 +1,6 @@
 # 02 · Dust & Diesel — channel style brief
 
-**Handle (suggested):** `@dustanddiesel`  ·  **Status:** active — dirt / off-road / field chases
+**Handle (suggested):** `@dustanddiesel`  ·  **Status:** active — 20 hafte
 **Lane (library themes):** rural / crash  ·  **Template:** `T07`  ·  **Voice:** Brian
 **Thumbnail style:** `04-pill`  ·  **Length:** 18.5 min
 
@@ -23,4 +23,4 @@
 - `gun` clips sirf bina gore/respectful framing
 
 ## Supply
-88 A/B clips ≈ 14.7 hafte (1 video/hafta @ 6 clips)
+118 A/B clips ≈ 19.7 hafte (1 video/hafta @ 6 clips)

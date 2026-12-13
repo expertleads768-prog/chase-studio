@@ -1,6 +1,6 @@
 # 03 · Spike Response — channel style brief
 
-**Handle (suggested):** `@spikeresponse`  ·  **Status:** limited — spike strips / TVI (5 hafte supply)
+**Handle (suggested):** `@spikeresponse`  ·  **Status:** active — 6.5 hafte (limited)
 **Lane (library themes):** spike  ·  **Template:** `T01`  ·  **Voice:** George
 **Thumbnail style:** `05-number`  ·  **Length:** 17.0 min
 
@@ -23,4 +23,4 @@
 - `gun` clips sirf bina gore/respectful framing
 
 ## Supply
-32 A/B clips ≈ 5.3 hafte (1 video/hafta @ 6 clips)
+39 A/B clips ≈ 6.5 hafte (1 video/hafta @ 6 clips)

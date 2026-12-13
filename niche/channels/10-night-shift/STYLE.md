@@ -1,6 +1,6 @@
 # 10 · Night Shift — channel style brief
 
-**Handle (suggested):** `@nightshiftpursuit`  ·  **Status:** blocked — supply kam (12 A/B)
+**Handle (suggested):** `@nightshiftpursuit`  ·  **Status:** blocked — night 14 A/B (2.3 hafte)
 **Lane (library themes):** night / city  ·  **Template:** `T08`  ·  **Voice:** Adam
 **Thumbnail style:** `07-outline`  ·  **Length:** 17.0 min
 
@@ -23,4 +23,4 @@
 - `gun` clips sirf bina gore/respectful framing
 
 ## Supply
-12 A/B clips ≈ 2.0 hafte (1 video/hafta @ 6 clips)
+14 A/B clips ≈ 2.3 hafte (1 video/hafta @ 6 clips)

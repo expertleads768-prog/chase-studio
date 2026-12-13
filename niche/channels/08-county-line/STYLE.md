@@ -1,6 +1,6 @@
 # 08 · County Line — channel style brief
 
-**Handle (suggested):** `@countyline`  ·  **Status:** blocked — supply kam (15 A/B)
+**Handle (suggested):** `@countyline`  ·  **Status:** blocked — multi/city 17 A/B (2.8 hafte)
 **Lane (library themes):** multi / city  ·  **Template:** `T09`  ·  **Voice:** Callum
 **Thumbnail style:** `02-hero-right`  ·  **Length:** 17.0 min
 
@@ -23,4 +23,4 @@
 - `gun` clips sirf bina gore/respectful framing
 
 ## Supply
-15 A/B clips ≈ 2.5 hafte (1 video/hafta @ 6 clips)
+17 A/B clips ≈ 2.8 hafte (1 video/hafta @ 6 clips)

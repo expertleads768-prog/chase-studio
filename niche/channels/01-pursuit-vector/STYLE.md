@@ -1,6 +1,6 @@
 # 01 · Pursuit Vector — channel style brief
 
-**Handle (suggested):** `@pursuitvector`  ·  **Status:** active — PIT + highway endings
+**Handle (suggested):** `@pursuitvector`  ·  **Status:** active — 65 hafte supply
 **Lane (library themes):** pit / highway  ·  **Template:** `T05`  ·  **Voice:** James
 **Thumbnail style:** `05-number`  ·  **Length:** 18.5 min
 
@@ -23,4 +23,4 @@
 - `gun` clips sirf bina gore/respectful framing
 
 ## Supply
-280 A/B clips ≈ 46.7 hafte (1 video/hafta @ 6 clips)
+388 A/B clips ≈ 64.7 hafte (1 video/hafta @ 6 clips)

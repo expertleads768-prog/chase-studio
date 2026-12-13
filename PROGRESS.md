@@ -133,6 +133,15 @@
       1 limited (5.3), **4 blocked** (helicopter 1.7, wrongway 2.8, multi 2.5, night 2.0).
 - 13 Dec 23:45 — 10 × `niche/channels/<id>/STYLE.md` (competitor brief) + **10 voice samples** (ai33)
       `docs/voice-samples/` — sab voices kaam karti hain.
+- 14 Dec 00:35 — **library growth round**: discovery-03 (132 channels) + discovery-04 (123, sirf thin lanes:
+      helicopter/air unit/FLIR/night/wrong-way/county-line) → sources 1,286 → **1,492**; backfill → videos
+      25,984 → **39,988** (11,640 chase) → **usable 6,405 → 8,976 (+40%)**, A/B 450 → **636**, channels 119 → **192**.
+      Saath: doubled-name collapse at insert (`collapse()`), compiler patterns +11, channel-hint tags (air support
+      channels → helicopter lane), audit CLEAN.
+- 14 Dec 00:40 — **channel strategy final**: 6 active (01 65 hafte · 04 21 · 02 20 · 05 12 · 09 9 · 03 6.5),
+      4 blocked (06 helicopter 2.0 · 07 wrong-way 3.3 · 08 multi 2.8 · 10 night 2.3) — inke liye aviation/night
+      sources ya vision tagging chahiye. Competitor home-page numbers (Backup Requested 22 vids top 501K,
+      MN Pursuits 6 vids top 207K) STYLE.md mein likh diye.
 - 13 Dec 14:52 — **video 02 ki awaaz verify ki**: `speech_check.py` (faster-whisper) 5 VO windows par
       **97.9% word overlap** (95.5-100%) — narration wohi jo script mein thi. Frames: 6/6 chapter cards,
       har clip par credit, MINUTES LATER labels. Git commit (5 commits).

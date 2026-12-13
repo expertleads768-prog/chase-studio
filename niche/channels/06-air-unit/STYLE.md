@@ -1,6 +1,6 @@
 # 06 · Air Unit — channel style brief
 
-**Handle (suggested):** `@airunit`  ·  **Status:** blocked — supply kam (10 A/B) — library barhao
+**Handle (suggested):** `@airunit`  ·  **Status:** blocked — air-support content kam (12 A/B) — aviation channels chahiye
 **Lane (library themes):** helicopter / night  ·  **Template:** `T10`  ·  **Voice:** Roger
 **Thumbnail style:** `03-top-line`  ·  **Length:** 16.0 min
 
@@ -22,4 +22,4 @@
 - `gun` clips sirf bina gore/respectful framing
 
 ## Supply
-10 A/B clips ≈ 1.7 hafte (1 video/hafta @ 6 clips)
+12 A/B clips ≈ 2.0 hafte (1 video/hafta @ 6 clips)

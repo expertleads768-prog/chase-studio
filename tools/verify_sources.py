@@ -43,6 +43,17 @@ def norm_handle(url):
     return ''
 
 
+def collapse(name):
+    """'Police Chase Network Police Chase Network' -> 'Police Chase Network'"""
+    name = re.sub(r'\s+', ' ', (name or '')).strip()
+    parts = name.split()
+    if len(parts) % 2 == 0:
+        h = len(parts) // 2
+        if parts[:h] == parts[h:]:
+            return ' '.join(parts[:h])
+    return name
+
+
 def classify(name, handle):
     s = f'{name} {handle}'
     if C.JUNK_RE.search(s):
@@ -67,7 +78,7 @@ def collect():
         h = norm_handle(url)
         if not h:
             return
-        name = re.sub(r'\s+', ' ', (name or '')).strip()
+        name = collapse(name)
         if h in out:
             if len(name) > len(out[h]['name']) and not out[h]['name']:
                 out[h]['name'] = name
@@ -128,6 +139,34 @@ def collect():
             h = norm_handle(it.get('href', ''))
             if h and h in out:
                 out[h]['notes'] = (out[h]['notes'] + f' | query: {blk.get("q","")}').strip(' |')
+
+    # 4b) ego discovery round 3 (jsonl)
+    p3 = os.path.join(DISCOVERY_DIR, 'discovery-03.jsonl')
+    if os.path.exists(p3):
+        for line in open(p3, encoding='utf-8'):
+            try:
+                blk = json.loads(line)
+            except Exception:
+                continue
+            for it in blk.get('items', []):
+                add(it.get('name', ''), it.get('href', ''), 'discovery')
+                h = norm_handle(it.get('href', ''))
+                if h and h in out:
+                    out[h]['notes'] = (out[h]['notes'] + f' | q3: {blk.get("q","")}').strip(' |')
+
+    # 4c) ego discovery round 4 (thin lanes)
+    p4 = os.path.join(DISCOVERY_DIR, 'discovery-04.jsonl')
+    if os.path.exists(p4):
+        for line in open(p4, encoding='utf-8'):
+            try:
+                blk = json.loads(line)
+            except Exception:
+                continue
+            for it in blk.get('items', []):
+                add(it.get('name', ''), it.get('href', ''), 'discovery')
+                h = norm_handle(it.get('href', ''))
+                if h and h in out:
+                    out[h]['notes'] = (out[h]['notes'] + f' | q4: {blk.get("q","")}').strip(' |')
 
     # 5) snowball (competitor descriptions se mile source channels)
     snow = os.path.join(C.LIB, 'snowball.csv')

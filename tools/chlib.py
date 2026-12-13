@@ -81,7 +81,7 @@ JUNK_RE = re.compile(r'roleplay|gta|roblox|er:lc|gaming|fortnite|minecraft|anima
 COMPILER_FLAT = re.compile(r'mostwanted|coppursuits?|blueflash|knoxmoto|altapersecucion|dashcamimpact'
                            r'|atlascorven|buingocquang|policechasezone|backuprequested'
                            r'|journeypursuit|policevids|nuh404|mostdangerous|dashcamfiles|sirensoff'
-                           r'|policechaseviral|policeactivity|arkansaspoliceactivity', re.I)
+                           r'|policechaseviral|policeactivity|arkansaspoliceactivity|dashcampolicechase|policechasetv|policechasenetwork|chasearchive|chasefiles', re.I)
 
 
 def squash(s):
