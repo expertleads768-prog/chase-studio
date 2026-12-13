@@ -6,6 +6,7 @@
 | 02 | `04-pit-six` | PIT / endgame | **T03 news desk** | **18:08** | 6 | 1,751 w · 51% | **8/8** | **97.9%** | `final.mp4`, `metadata.md`, `script.txt`, `thumbs/` |
 | 03 | `09-stolen` | stolen vehicles | **T05 speed HUD** | **18:14** | 6 | 1,747 w · 51% | **8/8** | **98.0%** | `final.mp4`, `metadata.md`, `script.txt`, `thumbs/` |
 | 04 | `11-spike` | spike strip / TVI | **T01 classic dashcam** | **18:11** | 6 | 1,681 w · 52% | **8/8** | **97.3%** | `final.mp4`, `metadata.md`, `script.txt`, `thumbs/` |
+| 05 | 12-ch01-pilot | PIT / highway (channel 01) | **T05 speed HUD** | **19:20** | 6 | 1,998 w · 54% | **8/8** | **98.1%** | inal.mp4, metadata.md, script.txt, 	humbs/ |
 
 Sab `D:\YT videos\Police Chase\videos\<slug>\` mein.
 
