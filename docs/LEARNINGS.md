@@ -52,3 +52,11 @@
     karke cache se hata kar dobara TTS karta hai (3 attempts).
 21. **Video length VO se set karo**: `project_pack --minutes` blocks ke hisaab se cases scale karta hai —
     18-25 min aur 50-60% narration dono ek saath rakhne ka yahi knob hai.
+22. **Master stage hi render ka 66% waqt kha raha tha** (752 s / 1141 s). Wajah: loudness retry loop har
+    dafa **poora 1.3 GB video** `-c:v copy` karta tha. Fix: audio-only attempts (`-vn`, `master_audio.m4a`)
+    + ek final mux. Preview par master 15.6 s.
+23. **Orphan ffmpeg processes** killed jobs se bach jaate hain aur agle render se ladte hain. Render se pehle
+    `Get-Process ffmpeg` check karo; apne project ke processes (`chase-studio|11-spike`) hi maaro.
+24. **D: drive 5400rpm SMR HDD hai** (contention mein 5 MB/s), C: NVMe (580 MB/s). Renders
+    `--out "C:\chase-work\<slug>"` par karo, final D: par copy karo. GPU (NVENC) sahi chalti hai — 10x realtime.
+25. **`--fast`** flag: preflight (99 s) aur final blackdetect (73 s) skip — sirf tab jab pehle se verified ho.

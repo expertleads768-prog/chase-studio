@@ -1369,19 +1369,23 @@ def master(premaster, out, tl, tpl, run_dir):
             f"measured_thresh={measured['input_thresh']}:offset={measured['target_offset']}:"
             f"linear=true:print_format=json")
     correction = 0.0
+    # Audio-only attempts: pehle sirf audio encode karke naapo (chhota file), phir ek dafa mux.
+    # (Pehle har attempt poora 1.3 GB video copy karta tha — 12 min per render.)
+    aac = run_dir / 'master_audio.m4a'
     for attempt in range(6):
-        # alimiter har dafa: AAC ke baad peak target se upar na jaye (warna gain loop oscillate karta hai)
         safety = ',alimiter=limit=0.82:level=false'
         if attempt:
             safety += f',volume={correction:.3f}dB'
-        run(['ffmpeg', '-hide_banner', '-y', '-i', premaster, '-map', '0:v', '-map', '0:a',
-             '-c:v', 'copy', '-af', norm + safety, '-c:a', 'aac', '-ar', '48000', '-b:a', '192k',
-             '-movflags', '+faststart', out], run_dir / f'loudnorm_pass2_{attempt}.log')
-        report = measure_filter(out, 'ebur128=peak=true', run_dir / 'ebur128_master.log')
+        run(['ffmpeg', '-hide_banner', '-y', '-i', premaster, '-vn',
+             '-af', norm + safety, '-c:a', 'aac', '-ar', '48000', '-b:a', '192k', aac],
+            run_dir / f'loudnorm_pass2_{attempt}.log')
+        report = measure_filter(aac, 'ebur128=peak=true', run_dir / 'ebur128_master.log')
         summary = report.rsplit('Summary:', 1)[-1]
         got_i = float(re.search(r'I:\s*([-\d.]+) LUFS', summary).group(1))
         got_tp = float(re.search(r'Peak:\s*([-\d.]+) dBFS', summary).group(1))
         got_lra = float(re.search(r'LRA:\s*([-\d.]+) LU', summary).group(1))
+        print(f'  loudness attempt {attempt+1}: I {got_i:+.2f} TP {got_tp:+.2f} (target {I:g}/{TP:g})',
+              flush=True)
         if I - 1 <= got_i <= I + 1 and got_tp <= TP:
             break
         if got_tp > TP:
@@ -1400,18 +1404,24 @@ def master(premaster, out, tl, tpl, run_dir):
                   f'— peak safe hai, aage barh rahe hain', flush=True)
         else:
             raise StudioError(f'Loudness verification failed after AAC encode (I {got_i}, TP {got_tp})')
+    # ek hi mux: video copy + tayyar audio
+    run(['ffmpeg', '-hide_banner', '-y', '-i', premaster, '-i', aac,
+         '-map', '0:v', '-map', '1:a', '-c', 'copy', '-movflags', '+faststart', out],
+        run_dir / 'mux.log')
     tl['measured'] = dict(I=got_i, TP=got_tp, LRA=got_lra, AAC_safety_gain_db=correction)
     write_json(run_dir / 'timeline_measured.json', tl)
     return tl['measured']
 
 
-def final_qa(out, tl, tpl, run_dir):
+def final_qa(out, tl, tpl, run_dir, skip_blackfreeze=False):
     run_dir = Path(run_dir)
     log = run_dir / 'black_freeze.log'
-    run(['ffmpeg', '-hide_banner', '-nostats', '-hwaccel', 'cuda', '-i', str(out), '-vf',
-         'blackdetect=d=0.1:pix_th=0.1,freezedetect=n=0.003:d=2', '-an', '-f', 'null', '-'], log)
-    text = log.read_text(encoding='utf-8')
-    findings = [x for x in text.splitlines() if 'freeze_' in x or 'black_start:' in x]
+    findings = []
+    if not skip_blackfreeze:
+        run(['ffmpeg', '-hide_banner', '-nostats', '-hwaccel', 'cuda', '-i', str(out), '-vf',
+             'blackdetect=d=0.1:pix_th=0.1,freezedetect=n=0.003:d=2', '-an', '-f', 'null', '-'], log)
+        text = log.read_text(encoding='utf-8')
+        findings = [x for x in text.splitlines() if 'freeze_' in x or 'black_start:' in x]
     report = measure_filter(out, 'ebur128=peak=true', run_dir / 'ebur128_final.log')
     summary = report.rsplit('Summary:', 1)[-1]
     got_i = float(re.search(r'I:\s*([-\d.]+) LUFS', summary).group(1))

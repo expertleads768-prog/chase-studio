@@ -131,6 +131,7 @@ def main(argv=None):
     ap.add_argument('--full', action='store_true', help='full render (preview approval required)')
     ap.add_argument('--out', default=None, help='output folder (default studio/runs/<slug>/<T>)')
     ap.add_argument('--list-templates', action='store_true', help='list templates and exit')
+    ap.add_argument('--fast', action='store_true', help='preflight + final blackdetect skip (render tez)')
     args = ap.parse_args(argv)
 
     if args.list_templates:
@@ -174,11 +175,17 @@ def main(argv=None):
     engine.write_json(run_dir / f'timeline_{tpl["id"]}.json', tl)
 
     engine.require_gpu()
-    engine.picture_check(tl, tpl, run_dir)
+    import time as _t
+    _t0 = _t.time()
+    if not getattr(args, 'fast', False):
+        engine.picture_check(tl, tpl, run_dir)
+        print(f'TIME preflight {_t.time()-_t0:.1f}s', flush=True)
     limit = tl['duration'] if args.full else 90.0
     out = run_dir / ('full.mp4' if args.full else 'preview.mp4')
     slots['_plates'] = engine.slot_plates(tpl, slots, run_dir)
+    _t1 = _t.time()
     chunks = engine.render_segments(tl, limit, tpl, run_dir, slots)
+    print(f'TIME segments {_t.time()-_t1:.1f}s', flush=True)
     if not chunks:
         raise engine.StudioError('no segment was rendered')
 
@@ -189,8 +196,12 @@ def main(argv=None):
     engine.run(['ffmpeg', '-hide_banner', '-y', '-loglevel', 'warning', '-f', 'concat', '-safe', '0',
                 '-i', concat, '-t', f'{limit:.6f}', '-c', 'copy', premaster],
                run_dir / 'concat.log')
+    _t2 = _t.time()
     engine.master(premaster, out, tl, tpl, run_dir)
-    engine.final_qa(out, tl, tpl, run_dir)
+    print(f'TIME master {_t.time()-_t2:.1f}s', flush=True)
+    _t3 = _t.time()
+    engine.final_qa(out, tl, tpl, run_dir, skip_blackfreeze=getattr(args, 'fast', False))
+    print(f'TIME qa {_t.time()-_t3:.1f}s | TOTAL {_t.time()-_t0:.1f}s', flush=True)
     print(f'DONE {out}')
     if not args.full:
         print('Preview only. Re-run with --full only after owner preview approval.')

@@ -5,6 +5,7 @@
 | 01 | `01-highway-exits` | highway → dirt/off-road | — (original hand edit, `build_edit.py`) | 19:48 | 5 | 1,687 w · 53% | 8/8 | — | `final` = `edit/full_v3.mp4` |
 | 02 | `04-pit-six` | PIT / endgame | **T03 news desk** | **18:08** | 6 | 1,751 w · 51% | **8/8** | **97.9%** | `final.mp4`, `metadata.md`, `script.txt`, `thumbs/` |
 | 03 | `09-stolen` | stolen vehicles | **T05 speed HUD** | **18:14** | 6 | 1,747 w · 51% | **8/8** | **98.0%** | `final.mp4`, `metadata.md`, `script.txt`, `thumbs/` |
+| 04 | `11-spike` | spike strip / TVI | **T01 classic dashcam** | **18:11** | 6 | 1,681 w · 52% | **8/8** | **97.3%** | `final.mp4`, `metadata.md`, `script.txt`, `thumbs/` |
 
 Sab `D:\YT videos\Police Chase\videos\<slug>\` mein.
 
@@ -23,6 +24,27 @@ Sab `D:\YT videos\Police Chase\videos\<slug>\` mein.
 | Render | ~13 min NVENC | ~15 min (2 attempts) |
 | QA | 8/8 · −14.8 LUFS | 8/8 · −14.2 LUFS |
 | Speech | 97.9% | 98.0% |
+
+## Render speed — asli numbers (13 Dec, video 04)
+
+| Stage | Waqt | Note |
+|---|---|---|
+| preflight (black/freeze per segment) | 99 s | `--fast` se skip |
+| segment renders (NVENC) | 196 s | ~11 s per segment |
+| **master (loudness)** | **752 s** | har retry poora 1.3 GB video copy karta tha |
+| final QA | 73 s | `--fast` se skip |
+| **total** | **1141 s** | |
+
+**Fix ke baad:** master ab audio-only retries + ek mux → 90 s preview par **15.6 s** (pehle ~60-90 s),
+full video par ~1-2 min expected.
+
+**GPU:** NVENC 60 s clip = 6.05 s (~10x realtime) vs CPU x264 veryfast 3.5x — GPU use ho rahi hai.
+
+**Machine contention:** jab 5-9 ffmpeg (Bodycam, NFL, Twitch, Judge) saath chal rahe hon to sab 3-5x slow.
+Akele chalne par 90 s preview 45 s mein banta hai.
+
+**Disk:** D: = 5400rpm SMR HDD (contention mein 5 MB/s), C: = NVMe SSD (~580 MB/s).
+Is liye: `--out "C:\chase-work\<slug>"` use karo, final baad mein D: par copy karo.
 
 ## Sabak (dono videos se)
 1. **`--download-sections` unreliable** — 32 s de deta hai. Full download + NVENC cut karo (`get_clips.py`).
