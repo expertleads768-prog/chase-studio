@@ -121,6 +121,9 @@
 - 13 Dec 21:15 — **master optimised**: loudness retries ab audio-only (`-vn`) + ek final mux; preview par
       master 15.6s. GPU verified: NVENC 10x realtime vs CPU 3.5x. D: (HDD 5 MB/s) vs C: (SSD 580 MB/s) —
       renders `--out C:\chase-work\...` par. `--fast` flag (preflight + blackdetect skip) added.
+- 13 Dec 22:25 — 11-spike ka re-render (master fix verify) **rok diya**: machine par 9 ffmpeg (NFL/Bodycam/
+      Twitch/Judge) chal rahe thay, 10/17 segments ke baad. Video 04 ka final pehle se maujood + QA 8/8.
+      Master fix ka proof: 90 s preview par master **15.6 s** (pehle ~750 s). Agla render machine khali hone par.
 - 13 Dec 14:52 — **video 02 ki awaaz verify ki**: `speech_check.py` (faster-whisper) 5 VO windows par
       **97.9% word overlap** (95.5-100%) — narration wohi jo script mein thi. Frames: 6/6 chapter cards,
       har clip par credit, MINUTES LATER labels. Git commit (5 commits).
