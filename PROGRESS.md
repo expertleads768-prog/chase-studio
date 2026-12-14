@@ -304,3 +304,8 @@
       Independence 100 mph crash), narration 50%, QA 8/8, speech 98.4%, **T27 Viral Archive Clean**.
       Note: narration block count manifest se match karana tha (43 blocks -> ek paragraph split).
       Total ab **17 videos**.
+
+- 15 Dec 01:25 — **channel 05 video 2**: 32-ch05-r2 -> channels\05-Two-Wheels-Down\02. Dirt Bikes, Wheelies, and One Fatality\
+      — 18:08, 6 motorcycle cases (Atlanta dirt bikes, AR wheelie, Fort Smith, Jackson fatality, CHP 100 mph,
+      Jacksonville), narration 50%, QA 8/8 (silence gap patch_silence se bhara), speech 100%, **T32 Countdown Cinema**.
+      Total ab **18 videos**.
