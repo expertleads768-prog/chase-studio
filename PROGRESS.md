@@ -246,8 +246,26 @@
       (5) **License gate**: `tools/license.py` (`bc-studio` typo fixed, `CHASE_LICENSE_SERVER` env) + 8 core CLIs
       mein `_lic.require()` wired (`SERVER='REPLACE'` par no-op); `license-server` local tests **19/19 PASS**.
       (6) `README.md` + `docs/PARITY.md` synced to live numbers (8,943 clips, 24 templates).
+- 14 Dec 22:15 — **Viral 2-5 month breakout competitor teardown (ego-lite) + T25–T30 templates + viral_thumb.py**:
+      Live YouTube audit of 12 young breakout channels (`@PursuitFiles33` 14v/768K, `@AltaPersecucion` 9v/765K,
+      `@dailycamerarchive` 25v/597K, `@BackupRequested` 22v/502K, `@poursuitcourse` 10v/338K, `@MostInsaneOfficial`
+      6v/246K in 1d). Visual study sheets: `docs/viral-competitor-thumbs.jpg` (18 thumbs) +
+      `docs/viral-competitor-editing-sheet.jpg` (in-video frames).
+      (1) **Engine + 6 new viral box-free templates (`T25–T30`)**: `studio/engine.py` upgraded with `blur_intro`
+      (blurred live chase during 3.2s chapter intro), Gaussian text glow, stroke, radial cinema vignette, accent
+      hairlines, and italic/serif/black fonts. Rendered & verified `docs/viral-templates-T25-T30.jpg` + `preview.jpg`
+      for all 6 (total **30 templates**).
+      (2) **New viral thumbnail generator (`tools/viral_thumb.py`)**: curved Bezier red/yellow arrows with thick
+      black outline + tilted/slanted supersampled typography (`pursuit-red`, `supercar-tilt`, `pro-lower`,
+      `bottom-duo`, `pure-action`) + local `gpt-image-2` photorealistic dashcam base OR HDR real-frame mode.
+      Generated & visually verified 4 showcase thumbs in `docs/viral-thumbs-showcase.jpg`.
 
 - 14 Dec 21:40 — **channel 01 video 3 ban gayi**: 22-ch01-r2 -> channels\01-Pursuit-Vector\03. Six PITs That Ended It\
       — 18:02, 6 PIT cases, narration 50%, QA 8/8, speech 100%, **template T14 (GPS Pro)** — naye templates ki
       pehli production video. Voice ai33 503 ke baad retry se aaya (44+1 blocks, 544 s). Clips 6/6 (3 pehle fail,
       retry se aaye). Total ab **14 videos**, 78 clips used. C: free 104.2 GB.
+
+- 14 Dec 22:45 — **channel 04 video 3**: 26-ch04-r2 -> channels\04-Stolen-Plate\03. Six Stolen Cars, Six Endings\
+      — 18:08, 6 stolen cases (Charger Scat Pack 137 mph, Atlanta Mercedes, Kenosha carjacking 117, FHP, Hellcat 160,
+      Crawford County stolen patrol car), narration 51%, QA 8/8, speech 99.0%, **T20 Split Data** (panel bhara hua).
+      Total ab **15 videos**, 84 clips used.

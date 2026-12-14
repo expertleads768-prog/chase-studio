@@ -19,7 +19,7 @@ import sys
 import textwrap
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 # Prefer Quadro/NVENC-compatible FFmpeg when available (Windows GPU rule)
 for _ffdir in (os.environ.get('CHASE_FFMPEG_DIR', ''), r'D:\Tools\ffmpeg-nvenc\bin'):
@@ -395,6 +395,11 @@ FAMILIES = {
     'courier new': ('cour.ttf', 'courbd.ttf'),
     'impact': ('impact.ttf', 'impact.ttf'),
     'segoe ui': ('segoeui.ttf', 'seguisb.ttf'),
+    'arial black': ('ariblk.ttf', 'ariblk.ttf'),
+    'arial italic': ('ariali.ttf', 'arialbi.ttf'),
+    'georgia': ('georgia.ttf', 'georgiab.ttf'),
+    'georgia italic': ('georgiai.ttf', 'georgiaz.ttf'),
+    'segoe black': ('seguibl.ttf', 'seguibl.ttf'),
 }
 BOLD_WORDS = ('semibold', 'bold', 'black', 'heavy')
 _FONT_CACHE = {}
@@ -446,7 +451,8 @@ def _multiline_size(d, text, f, spacing=0):
     return b[2] - b[0], b[3] - b[1], b
 
 
-def _draw_multiline(d, text, f, fill, x, y, spacing=0, align='left', shadow=None, avail=None):
+def _draw_multiline(d, text, f, fill, x, y, spacing=0, align='left', shadow=None, avail=None,
+                    stroke_width=0, stroke_fill=None, glow=None, img=None):
     if not text:
         return 0, 0
     bw, bh, b = _multiline_size(d, text, f, spacing)
@@ -457,13 +463,25 @@ def _draw_multiline(d, text, f, fill, x, y, spacing=0, align='left', shadow=None
         elif align == 'right':
             px = x + avail - bw
     px -= b[0]
-    # like ASS \pos: y is the line-box top, so glyphs sit slightly below it
     py = y
+    if glow and glow.get('enabled') and img is not None:
+        gl = Image.new('RGBA', img.size, (0, 0, 0, 0))
+        gd = ImageDraw.Draw(gl)
+        gcol = hex_rgba(glow.get('color', '#000000'), glow.get('opacity', 0.85))
+        gsw = int(glow.get('spread', 6))
+        gd.multiline_text((px, py), text, font=f, fill=gcol, spacing=spacing, align=align,
+                          stroke_width=gsw, stroke_fill=gcol)
+        gl = gl.filter(ImageFilter.GaussianBlur(float(glow.get('radius', 14))))
+        img.alpha_composite(gl)
+        d = ImageDraw.Draw(img)
     if shadow and shadow.get('enabled'):
         off = int(shadow.get('offset', 2))
         col = hex_rgba(shadow.get('color', '#000000'), shadow.get('opacity', 0.6))
-        d.multiline_text((px + off, py + off), text, font=f, fill=col, spacing=spacing, align=align)
-    d.multiline_text((px, py), text, font=f, fill=fill, spacing=spacing, align=align)
+        d.multiline_text((px + off, py + off), text, font=f, fill=col, spacing=spacing, align=align,
+                         stroke_width=int(stroke_width), stroke_fill=col if stroke_width else None)
+    d.multiline_text((px, py), text, font=f, fill=fill, spacing=spacing, align=align,
+                     stroke_width=int(stroke_width),
+                     stroke_fill=stroke_fill if stroke_width else None)
     return bw, bh
 
 
@@ -505,6 +523,16 @@ def card_png(tpl, kicker, detail, path):
     w, h = int(spec['width']), int(spec['height'])
     img = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
+    if spec.get('vignette_bg'):
+        # Smooth soft radial/band dark cinema scrim behind floating title (zero rectangular box edge!)
+        scrim_op = float(spec.get('vignette_opacity', 0.58))
+        ov = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+        od = ImageDraw.Draw(ov)
+        od.ellipse([int(w * 0.08), int(h * 0.14), int(w * 0.92), int(h * 0.86)],
+                   fill=(6, 8, 12, int(255 * scrim_op)))
+        ov = ov.filter(ImageFilter.GaussianBlur(max(24, min(w, h) // 6)))
+        img.alpha_composite(ov)
+        d = ImageDraw.Draw(img)
     _fill_rect(d, w, h, rgba(tpl, spec['bg'], spec['bg_opacity']), int(spec.get('radius', 0)))
     _draw_border(d, w, h, int(spec['border_width']),
                  rgba(tpl, spec['border_color'], 1.0), int(spec.get('radius', 0)))
@@ -522,11 +550,18 @@ def card_png(tpl, kicker, detail, path):
     padx, pady = int(spec['pad_x']), int(spec['pad_y'])
     gap = int(spec['gap'])
     avail = w - 2 * padx
-    kw, kh, _ = _multiline_size(d, ktext, kf, 0)
-    dw, dh, _ = _multiline_size(d, dtext, df, 3) if dtext else (0, 0, None)
-    total = kh + (gap + dh if dtext else 0)
+    kw, kh, kb = _multiline_size(d, ktext, kf, 0)
+    dw, dh, db = _multiline_size(d, dtext, df, 4) if dtext else (0, 0, (0, 0, 0, 0))
+    k_bottom_off = kb[3]
+    accent_h = 34 if (spec.get('accent_line') and dtext) else 0
+    total = k_bottom_off + accent_h + (gap + dh if dtext else 0)
     y = pady if spec.get('valign', 'top') == 'top' else max(pady, (h - total) // 2)
     align = spec.get('align', 'left')
+
+    k_sw = int(ks.get('stroke_width', 0))
+    k_sc = rgba(tpl, ks.get('stroke_color', '#000000'), 1.0) if k_sw else None
+    d_sw = int(ds.get('stroke_width', 0))
+    d_sc = rgba(tpl, ds.get('stroke_color', '#000000'), 1.0) if d_sw else None
 
     if ks.get('block'):
         padb = int(ks.get('block_pad', 10))
@@ -538,10 +573,24 @@ def card_png(tpl, kicker, detail, path):
                         bx + padb, by + padb // 2, 0, 'left', None)
     else:
         _draw_multiline(d, ktext, kf, rgba(tpl, ks['color'], 1.0), padx, y, 0, align,
-                        ks.get('shadow'), avail)
+                        ks.get('shadow'), avail, k_sw, k_sc, ks.get('glow'), img)
+        d = ImageDraw.Draw(img)
+
+    if spec.get('accent_line') and dtext:
+        lw = int(spec.get('accent_line_width', min(280, max(120, kw // 2))))
+        lcol = rgba(tpl, spec.get('accent_line_color', 'amber'), 0.95)
+        ly = y + k_bottom_off + 18
+        if align == 'center':
+            lx0 = padx + (avail - lw) // 2
+        elif align == 'right':
+            lx0 = padx + avail - lw
+        else:
+            lx0 = padx
+        d.rectangle([lx0, ly, lx0 + lw, ly + 4], fill=lcol)
+
     if dtext:
-        _draw_multiline(d, dtext, df, rgba(tpl, ds['color'], 1.0), padx, y + kh + gap, 3, align,
-                        ds.get('shadow'), avail)
+        _draw_multiline(d, dtext, df, rgba(tpl, ds['color'], 1.0), padx, y + k_bottom_off + accent_h + gap - db[1], 4, align,
+                        ds.get('shadow'), avail, d_sw, d_sc, ds.get('glow'), img)
     img.save(path)
     return img.size
 
@@ -1347,6 +1396,18 @@ def _video_lines(tl, s, d, tpl, plates, offset=0.0, still=False):
         hg = _grade_filter(tpl['hook']['grade'])
         if hg:
             vf.append(hg)
+    # Cinematic viral blurred intro during chapter_card (PursuitFiles33 / BackupRequested style)
+    blur_sigma = float(tpl['chapter_card'].get('blur_intro', 0) or 0)
+    if blur_sigma > 0 and not s['transition']:
+        cc_wins = [
+            (max(0.0, o['start'] - s['start']), min(d, o['end'] - s['start']))
+            for o in tl['overlays']
+            if o['type'] == 'chapter_card' and o['end'] > s['start'] + 1e-6 and o['start'] < s['start'] + d - 1e-6
+        ]
+        if cc_wins:
+            en = '+'.join(f'between(t,{a:.3f},{b:.3f})' for a, b in cc_wins)
+            vf.append(f"gblur=sigma={blur_sigma:g}:enable='{en}'")
+            vf.append(f"eq=brightness=-0.10:saturation=0.75:enable='{en}'")
     vf.extend(_frame_filters(tpl))
     lines.append('[0:v]' + ','.join(vf) + '[src]')
     cur = 'src'
