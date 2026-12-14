@@ -181,3 +181,8 @@
 - 14 Dec 11:00 — **PILOT 5 (channel 05 Two Wheels Down)**: 16-ch05-pilot — 18:02, 6 motorcycle cases, narration 50%,
       **QA 8/8**, speech **99.1%**. Folder: channels\05-Two-Wheels-Down\01. Six Bike Pursuits, One Problem\.
       T11 timeline template QA-safe hai (preview test: 0 black/freeze).
+
+- 14 Dec 11:45 — **PILOT 6 (channel 09 Bail Out)**: 17-ch09-pilot — 18:14, 6 foot-chase cases, narration 51%,
+      **QA 8/8**, speech **100%**. Folder: channels\09-Bail-Out\01. Six Bailouts, Six Foot Chases\.
+      T12 template safe. Loudness fix: alimiter 0.62 (AAC overshoot headroom) + peak-headroom warning path.
+      clean_clips se case4/5/6 ke static spans nikaale.

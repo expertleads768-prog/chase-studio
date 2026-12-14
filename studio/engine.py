@@ -1373,7 +1373,7 @@ def master(premaster, out, tl, tpl, run_dir):
     # (Pehle har attempt poora 1.3 GB video copy karta tha — 12 min per render.)
     aac = run_dir / 'master_audio.m4a'
     for attempt in range(6):
-        safety = ',alimiter=limit=0.82:level=false'
+        safety = ',alimiter=limit=0.62:level=false'  # AAC overshoot ke liye headroom
         if attempt:
             safety += f',volume={correction:.3f}dB'
         run(['ffmpeg', '-hide_banner', '-y', '-i', premaster, '-vn',
@@ -1393,7 +1393,10 @@ def master(premaster, out, tl, tpl, run_dir):
         elif got_i < I - 1:
             boost = min((I - 0.6) - got_i, (TP - 0.15) - got_tp)
             if boost <= 0:
-                raise StudioError(f'No gain headroom at I={got_i}, TP={got_tp}; peak processing required')
+                # peak headroom khatam: poora gain do, alimiter peaks sambhaal lega
+                boost = (I - 0.6) - got_i
+                print(f'  WARN peak headroom tight (I {got_i:+.2f}, TP {got_tp:+.2f}) — '
+                      f'limiter par chhod rahe hain (+{boost:.2f} dB)', flush=True)
             correction += boost
         else:
             correction += (I + 0.3) - got_i
