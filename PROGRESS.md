@@ -177,3 +177,7 @@
       narration 51%, **QA 8/8**, speech **100%**. Folder: channels\02-Dust-Diesel\01. When the Chase Leaves the Asphalt\.
       Naya tool **	ools/clean_clips.py** (clip file se static/black hisse permanently nikalta hai).
       Note: T07 (cinema bars) QA mein black+freeze deta hai -> ch02 ka template T03 kiya; T07 ko baad mein fix karna hai.
+
+- 14 Dec 11:00 — **PILOT 5 (channel 05 Two Wheels Down)**: 16-ch05-pilot — 18:02, 6 motorcycle cases, narration 50%,
+      **QA 8/8**, speech **99.1%**. Folder: channels\05-Two-Wheels-Down\01. Six Bike Pursuits, One Problem\.
+      T11 timeline template QA-safe hai (preview test: 0 black/freeze).
