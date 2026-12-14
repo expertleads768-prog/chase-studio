@@ -198,3 +198,7 @@
       **QA 8/8**, speech 95.9%. Folder: channels\06-Air-Unit-Live\01. Six Pursuits the Helicopter Ended\.
       Naye tools: **	ools/finalize.py** (copy to channel + auto-clean, ek command) aur
       **	ools/patch_silence.py** (dead-air ko room tone se bharta hai, re-render ke baghair).
+
+- 14 Dec 14:45 — **PILOT 8 (channel 07 Wrong Way)**: 19-ch07-pilot — 18:02, 6 wrong-way cases, narration 51%,
+      **QA 8/8**, speech 95.5%. Folder: channels\07-Wrong-Way\01. Six Wrong-Way Pursuits\.
+      Note: case5 (California Bodycam, embed-disabled) -> Bodycam Raw Wisconsin (.329 BAC) se swap.
