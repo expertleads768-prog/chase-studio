@@ -92,16 +92,16 @@ Lane supply: 01 65 hafte · 04 22 · 02 20 · 05 11.5 · 09 10 · 03 6.7 · 07 3
 ## 8. Channels (10) — `channels.json`
 | id | Name | Handle | Lane | Template | Voice |
 |---|---|---|---|---|---|
-| 01 | Pursuit Vector | @pursuitvector | pit+highway | T05 | James |
-| 02 | Dust & Diesel | @dustanddiesel | rural+crash | T03 | Brian |
-| 03 | Spike Response | @spikeresponse | spike | T01 | George |
-| 04 | Stolen Plate | @stolenplate | stolen | T06 | Liam |
-| 05 | Two Wheels Down | @twowheelsdown | motorcycle | T11 | Chris |
-| 06 | Air Unit Live | @airunitlive | helicopter+night | T10 | Roger |
-| 07 | Wrong Way | @wrongwayfiles | wrongway | T03 | Eric |
-| 08 | County Lines | @countylines | multi+city | T09 | Callum |
-| 09 | Bail Out | @bailout | foot+gun | T12 | Sarah |
-| 10 | Night Shift | @nightshiftpursuit | night+city | T08 | Adam |
+| 01 | Pursuit Vector | @pursuitvector | pit+highway | T14 | James |
+| 02 | Dust & Diesel | @dustanddiesel | rural+crash | T13 | Brian |
+| 03 | Spike Response | @spikeresponse | spike | T18 | George |
+| 04 | Stolen Plate | @stolenplate | stolen | T20 | Liam |
+| 05 | Two Wheels Down | @twowheelsdown | motorcycle | T24 | Chris |
+| 06 | Air Unit Live | @airunitlive | helicopter+night | T19 | Roger |
+| 07 | Wrong Way | @wrongwayfiles | wrongway | T17 | Eric |
+| 08 | County Lines | @countylines | multi+city | T21 | Callum |
+| 09 | Bail Out | @bailout | foot+gun | T15 | Sarah |
+| 10 | Night Shift | @nightshiftpursuit | night+city | T23 | Adam |
 
 Handles live-check: 8 free, 2 taken (`@airunit`, `@countyline` → replaced). Branding: `channels\*\branding\`.
 
@@ -146,3 +146,14 @@ cd "D:\Main Pipeline\Claude\chase-studio"
 agy --project chase-studio --add-dir "D:\YT videos\Police Chase" --prompt-interactive "START-HERE-ANTIGRAVITY.md parho aur batado state kya hai"
 ```
 Ya `start-antigravity.ps1` chalao (isi folder me).
+
+## 14. Latest decisions (14 Dec, owner ne kaha "khud kar do sab")
+- **Template mapping (new):** 01 T14 · 02 T13 · 03 T18 · 04 T20 · 05 T24 · 06 T19 · 07 T17 · 08 T21 · 09 T15 · 10 T23.
+  Hook demos: 	emplate-hooks\T13-T24.mp4. Purani 13 videos abhi purane templates par hain (re-render pending).
+- **Thumbnail:** real frame + layout (rules-safe) — GPT-2 sirf branding art ke liye.
+- **Channel 01 round 2 — project ideos\22-ch01-r2:** narration 1,688 words ready, clips 3/6, voice pending.
+  YouTube + ai33 dono 503 de rahe thay (14 Dec 20:00-21:00). Aage: get_clips (baqi 3) -> oice -> clean_clips --apply
+  -> case_info -> project_pack --minutes 18.4 -> uild --template T14 --full --fast -> qa -> inalize.py
+  --channel "01-Pursuit-Vector" --title "03. Six PITs That Ended It" (title badal sakte ho).
+- **Antigravity setup:** project chase-studio registered + trusted; launcher start-antigravity.ps1;
+  headless me command chalane ke liye --dangerously-skip-permissions chahiye (warna permission auto-deny hoti hai).
