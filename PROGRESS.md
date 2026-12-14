@@ -193,3 +193,8 @@
       har project ke clips/ + edit/ + duplicate inal.mp4 (35.5 GB). Deliverables (channels 12.3 GB) safe.
       **Naya tool 	ools/cleanup.py** — --report / --apply / --apply --clips.
       Rule: render ke baad staging + runs hamesha delete; channel folder hi final jagah hai.
+
+- 14 Dec 13:30 — **PILOT 7 (channel 06 Air Unit Live)**: 18-ch06-pilot — 18:02, 6 air-support cases, narration 50%,
+      **QA 8/8**, speech 95.9%. Folder: channels\06-Air-Unit-Live\01. Six Pursuits the Helicopter Ended\.
+      Naye tools: **	ools/finalize.py** (copy to channel + auto-clean, ek command) aur
+      **	ools/patch_silence.py** (dead-air ko room tone se bharta hai, re-render ke baghair).
