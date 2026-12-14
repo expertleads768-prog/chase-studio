@@ -309,3 +309,9 @@
       — 18:08, 6 motorcycle cases (Atlanta dirt bikes, AR wheelie, Fort Smith, Jackson fatality, CHP 100 mph,
       Jacksonville), narration 50%, QA 8/8 (silence gap patch_silence se bhara), speech 100%, **T32 Countdown Cinema**.
       Total ab **18 videos**.
+
+- 15 Dec 01:55 — **channel 06 video 2**: 34-ch06-r2 -> channels\06-Air-Unit-Live\02. Six Pursuits Seen From the Air\
+      — 18:01, 6 air cases (Atlanta 392 Charger + GSP air,  armored truck + helicopter, Issaquah LoJack + carjack,
+      Oceanside CHP + ASTREA, Albuquerque, Columbus 2 stolen cars), narration 50%, QA 8/8 (4 silence spans -> 20s wala
+      bhi room-tone), speech 99.5%, **T29 Viral Midnight Ops**. Saath: case_info.json ab data-plates ke liye bhi.
+      Total ab **19 videos**.
