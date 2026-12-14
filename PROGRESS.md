@@ -211,3 +211,8 @@
 - 14 Dec 15:45 — **PILOT 9 (channel 08 County Lines)**: 20-ch08-pilot — 18:09, 6 multi-agency cases, narration 50%,
       **QA 8/8**, speech **99.2%**. Folder: channels\08-County-Lines\01. Six Pursuits That Crossed the Line\.
       ai33 503 ke baad voice aaya; tail 5s trim se narration share 50% par aa gaya. T09 map-route safe.
+
+- 14 Dec 18:20 — **PILOT 10 (channel 10 Night Shift)**: 21-ch10-pilot — 18:08, 6 night cases, narration 50%,
+      **QA 8/8**, speech 98.3%. Folder: channels\10-Night-Shift\01. Six Chases That Only Happen After Dark\.
+      **10/10 channels live**. Fix: T08 dip_color #000000 -> #12151C (fade se black frames aa rahe thay),
+      T08 QA-safe. Total 13 videos, 72 clips used.
