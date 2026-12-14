@@ -7,10 +7,10 @@
    "pit",
    "highway"
   ],
-  "template": "T14",
+  "template": "T25",
   "voice": "James",
   "voice_id": "EkK5I93UQWFDigLMpZcX",
-  "thumb": "05-number",
+  "thumb": "pursuit-red",
   "minutes": 18.5,
   "status": "active",
   "note": "65 hafte supply"
@@ -23,10 +23,10 @@
    "rural",
    "crash"
   ],
-  "template": "T13",
+  "template": "T27",
   "voice": "Brian",
   "voice_id": "nPczCjzI2devNBz1zQrb",
-  "thumb": "04-pill",
+  "thumb": "pure-action",
   "minutes": 18.5,
   "status": "active",
   "note": "rural/dirt (T07 letterbox QA fail -> T03)"
@@ -38,10 +38,10 @@
   "lane": [
    "spike"
   ],
-  "template": "T18",
+  "template": "T28",
   "voice": "George",
   "voice_id": "JBFqnCBsd6RMkjVDRZzb",
-  "thumb": "05-number",
+  "thumb": "supercar-tilt",
   "minutes": 17.0,
   "status": "active",
   "note": "6.5 hafte (limited)"
@@ -53,10 +53,10 @@
   "lane": [
    "stolen"
   ],
-  "template": "T20",
+  "template": "T26",
   "voice": "Liam",
   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
-  "thumb": "06-band",
+  "thumb": "pro-lower",
   "minutes": 17.0,
   "status": "active",
   "note": "21 hafte"
@@ -68,10 +68,10 @@
   "lane": [
    "motorcycle"
   ],
-  "template": "T24",
+  "template": "T32",
   "voice": "Chris",
   "voice_id": "iP95p4xoKVk53GoZ742B",
-  "thumb": "01-hero-left",
+  "thumb": "split-vanish",
   "minutes": 16.0,
   "status": "active",
   "note": "12 hafte"
@@ -84,10 +84,10 @@
    "helicopter",
    "night"
   ],
-  "template": "T19",
+  "template": "T29",
   "voice": "Roger",
   "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
-  "thumb": "03-top-line",
+  "thumb": "pro-lower",
   "minutes": 16.0,
   "status": "blocked",
   "note": "air-support content kam (12 A/B) — aviation channels chahiye"
@@ -99,10 +99,10 @@
   "lane": [
    "wrongway"
   ],
-  "template": "T17",
+  "template": "T31",
   "voice": "Eric",
   "voice_id": "cjVigY5qzO86Huf0OWal",
-  "thumb": "09-circle",
+  "thumb": "pursuit-red",
   "minutes": 16.0,
   "status": "blocked",
   "note": "wrong-way 20 A/B (3.3 hafte)"
@@ -115,10 +115,10 @@
    "multi",
    "city"
   ],
-  "template": "T21",
+  "template": "T30",
   "voice": "Callum",
   "voice_id": "N2lVS1w4EtoT3dr4eOWO",
-  "thumb": "02-hero-right",
+  "thumb": "bottom-duo",
   "minutes": 17.0,
   "status": "blocked",
   "note": "multi/city 17 A/B (2.8 hafte)"
@@ -131,10 +131,10 @@
    "foot",
    "gun"
   ],
-  "template": "T15",
+  "template": "T32",
   "voice": "Sarah",
   "voice_id": "EXAVITQu4vr4xnSDxMaL",
-  "thumb": "08-stack-left",
+  "thumb": "pro-lower",
   "minutes": 16.0,
   "status": "active",
   "note": "9 hafte"
@@ -147,10 +147,10 @@
    "night",
    "city"
   ],
-  "template": "T23",
+  "template": "T29",
   "voice": "Adam",
   "voice_id": "pNInz6obpgDQGcFmaJgB",
-  "thumb": "07-outline",
+  "thumb": "bottom-duo",
   "minutes": 17.0,
   "status": "blocked",
   "note": "night 14 A/B (2.3 hafte)"

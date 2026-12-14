@@ -1,7 +1,7 @@
 # 🚨 Chase Studio
 
 Police chase (US dashcam / helicopter) niche ka **poora system ek jagah** — ustad ke `court-studio` ke pattern par,
-magar chase ke liye: clip-level window, watermark check, vision-free tags, aur **24 templates (`T01–T24`)**.
+magar chase ke liye: clip-level window, watermark check, vision-free tags, aur **32 templates (`T01–T32`, including 8 viral 2026 box-free templates `T25–T32` with `sample.mp4`)**.
 
 | Cheez | Kitna |
 |---|---|
@@ -9,7 +9,8 @@ magar chase ke liye: clip-level window, watermark check, vision-free tags, aur *
 | Videos ka data | **42,802** |
 | Index | **8,943 usable chase clips**, 200 channels, 36 states — **28 columns**: score 0-100, tier **A/B/C/D** (A95 · B539 · C2053 · D6256), terrain/event/day-night, theme lift, **competitor analog + views**, `dupe_of`/`unique` |
 | Competitor corpus | 7,060 chase/mixed videos (poora 28,867) |
-| Templates | **24 (`T01–T24`)** (`studio/templates/`, har ek mein `preview.jpg`), ek engine (`studio/engine.py`) |
+| Templates | **32 (`T01–T32`)** (`studio/templates/`, **32/32 `preview.jpg`**, **8/8 viral `T25–T32` `sample.mp4`**, `ALL-VIRAL-TEMPLATES.jpg`), ek engine (`studio/engine.py`) |
+| Thumbnails | `tools/viral_thumb.py` (**6 viral 2026 styles**: `pro-lower`, `pursuit-red`, `supercar-tilt`, `bottom-duo`, `split-vanish`, `pure-action` + curved Bezier arrows + `gpt-image-2`) + `thumb_styles.py` (12) |
 | Channels | **10 channels** (`channels.json`) — branding + pilot videos ready |
 | Config / Portability | `config.env.example` (relative defaults on new PC; local `config.env` gitignored) |
 | Tools | **40+ CLIs** (license-gated via `tools/license.py` when server deployed) |

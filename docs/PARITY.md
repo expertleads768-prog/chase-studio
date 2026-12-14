@@ -15,7 +15,7 @@ Status: ✅ barabar/better · 🟡 kaam karta hai magar adhoora · ❌ abhi nahi
 | Har row par score + tier | ✅ 24 cols | ✅ 28 cols | better |
 | Competitor corpus | 3,017 videos | **7,060** | 2.3x |
 | Analog per row | 10,673 | 8,942 | barabar |
-| Templates | 34 (T14+B5+S15) | **24 (`T01–T24`)** + student S-series (24/24 `preview.jpg`) | ✅ |
+| Templates | 34 (T14+B5+S15) | **32 (`T01–T32`)** + student S-series (32/32 `preview.jpg`, 8/8 viral `sample.mp4`, `ALL-VIRAL-TEMPLATES.jpg`) | ✅ |
 | Tools | 18 py (~2,400 L) + desk (~1,100 L) | **42 py** (portable `config.env` + license-wired) | ✅ |
 | Daily desk | ✅ RSS→InnerTube→site | ✅ `desk.py` + `desk_site.py` (`desk/site/index.html`) | ✅ |
 
@@ -44,8 +44,8 @@ Status: ✅ barabar/better · 🟡 kaam karta hai magar adhoora · ❌ abhi nahi
 | 19 | Incident splitter | `cases.py` (docket call) | `hot.py` + `plan_compile.py` (5-8 clips/theme) | ✅ (chase version) |
 | 20 | Camera-tile detection | `layout.py` (Zoom grid) | ➖ (single dashcam) — `studio/engine.py` frames | ➖ |
 | 21 | Active-tile detection | green border | ➖ | ➖ |
-| 22 | Layout family engine | `layouts.py` 9 families | `studio/engine.py` 24 templates (`T01–T24`), auto-hiding `data_plates` | ✅ |
-| 23 | Template folder contract | `template.json`+bg+preview+sample | `style.json` + `README.md` + **`preview.jpg`** (**24/24**, real GPU stills) | ✅ |
+| 22 | Layout family engine | `layouts.py` 9 families | `studio/engine.py` **32 templates (`T01–T32`)**, blur intro, glowing text, tactical reticle/circle, photo cards | ✅ |
+| 23 | Template folder contract | `template.json`+bg+preview+sample | `style.json` + `README.md` + **`preview.jpg`** (32/32) + **`sample.mp4`** (8/8 viral `T25–T32`) + `ALL-VIRAL-TEMPLATES.jpg` | ✅ |
 | 24 | Student template maker | `new_template.py` | `new_template.py` (S-series, based_on) | ✅ |
 | 25 | Script contract | `script.json` | `project_pack.py` → `script.md` skeleton + `edit/project_plan.json`; `script_check.py` gate | ✅ |
 | 26 | Length policy | `target_len()` (source-derived) | **18-25 min hard**, 80 wpm, 50-60% narration | ✅ (chase policy) |
@@ -59,7 +59,7 @@ Status: ✅ barabar/better · 🟡 kaam karta hai magar adhoora · ❌ abhi nahi
 | 34 | Research + source log | `research.py` (Serper/wiki/Pexels) | `clip_facts.py` (description se date/agency/location/speed/charges + credit block draft); web/news research nahi | 🟡 |
 | 35 | Auto B-roll | `autobroll.py` | ❌ (chase footage already moving) | ➖ |
 | 36 | Thumbnail frame picker | `thumbnail.py frames` | `tools/thumb.py frames` + sheet (sharpness/brightness) | ✅ |
-| 37 | Deterministic compositor | `pro_thumb.py` | `tools/thumb_styles.py` (12 broadcast layouts, shadow/stroke/highlight/2-panel cover crop) + `thumb.py` | ✅ |
+| 37 | Deterministic compositor | `pro_thumb.py` | `tools/viral_thumb.py` (**6 viral 2026 styles** + curved Bezier arrows + `gpt-image-2` base) + `thumb_styles.py` (12) | ✅ |
 | 38 | ChatGPT thumbnail app | `thumbnail-gpt/` | ❌ (owner ka light-retouch workflow manual) | ❌ |
 | 39 | Title/SEO formulas | `TITLES-SEO.md` | `studio/docs/TITLES-SEO.md` (chase formulas + credits) | ✅ |
 | 40 | Daily desk | `desk/` RSS→InnerTube→site | `tools/desk.py` (RSS + chase prefilter) + `desk_site.py` (static dashboard) | ✅ |

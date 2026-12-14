@@ -265,6 +265,17 @@
       transcripts** across 12 breakout channels (`video-teardown-board-1.jpg` & `2.jpg`). Full curated master
       playbook: `docs/research-2026/VIRAL-RESEARCH-CATALOG.md` (6 thumbnail archetypes + 7 video template archetypes
       + manager keep-list awaiting owner selection).
+- 14 Dec 23:30 — **Ustad-Parity+ Completion (`T31–T32` + `sample.mp4` + `split-vanish` + 10-channel viral switch)**:
+      (1) `studio/engine.py`: added `callout_png` (tactical corner-bracket reticle `[ ]` / oval + pill label) &
+      `photo_card_png` (framed B&W-bg photo card) + `--sample N` CLI flag in `studio/build.py`.
+      (2) Built **`T31-tactical-callout`** (AtlasCorven/outrun911) & **`T32-countdown-cinema`** (TotallyOutlaw/
+      poursuitcourse) → total **32 templates (`T01–T32`, 32/32 `preview.jpg`)**.
+      (3) Rendered real **26s GPU NVENC `sample.mp4`** inside ALL **8 viral templates (`T25–T32`)** + master
+      `studio/templates/ALL-VIRAL-TEMPLATES.jpg` (visually verified).
+      (4) Added **`split-vanish`** Before/After 2-panel style to `tools/viral_thumb.py` (6 viral styles total) +
+      verified `docs/viral-thumb-split-vanish-demo.jpg`.
+      (5) Mapped all **10 channels** in `channels.json` to `T25–T32` + `viral_thumb.py` styles.
+      Verification: `audit.py` CLEAN (6/6), `compileall` 0 errors, `channels.py list` OK.
 
 - 14 Dec 21:40 — **channel 01 video 3 ban gayi**: 22-ch01-r2 -> channels\01-Pursuit-Vector\03. Six PITs That Ended It\
       — 18:02, 6 PIT cases, narration 50%, QA 8/8, speech 100%, **template T14 (GPS Pro)** — naye templates ki
@@ -287,3 +298,9 @@
       viral-netflix-doc, tactical-callout, countdown-cinema), 	ools/viral_thumb.py, docs/research-2026/
       (VIRAL-RESEARCH-CATALOG, video teardown boards). Note: dono agents ek hi repo / C:\chase-work use kar rahe
       hain — ek waqt me ek hi render kare, warna file lock aur git conflicts.
+
+- 15 Dec 00:20 — **channel 02 video 2**: 30-ch02-r2 -> channels\02-Dust-Diesel\02. Dirt Bikes, Stolen Trucks, and a Trailer\
+      — 18:06, 6 rural cases (GA dirt bike, AR drug stop, AR-23 TVI, stolen construction truck, trailer chase,
+      Independence 100 mph crash), narration 50%, QA 8/8, speech 98.4%, **T27 Viral Archive Clean**.
+      Note: narration block count manifest se match karana tha (43 blocks -> ek paragraph split).
+      Total ab **17 videos**.
