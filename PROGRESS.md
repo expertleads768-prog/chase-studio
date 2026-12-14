@@ -158,3 +158,12 @@
       script, thumbs (3).
       Naya tool: **	ools/motion_cuts.py** — clip ke static/frozen hisse dhoond kar plan cuts mein daal deta hai
       (isi se freeze QA fail hua tha; case6 ke 5 static spans cut kiye). clip_facts.py ab mweb client use karta hai.
+
+- 14 Dec 07:40 — **channel folder structure live**: Police Chase\channels\<NN-Channel>\<NN. Title>\ —
+      final.mp4 + thumbnail-A/B/C.jpg + metadata.md (working files _work\, 	ools/reorg.py --apply --copy-only).
+      3 channels bhare: 01-Pursuit-Vector (2 videos), 03-Spike-Response (2), 04-Stolen-Plate (2).
+- 14 Dec 07:40 — **branding shuru**: 	ools/branding.py (gpt-image-2 art + PIL text) — banner 2048x1152,
+      profile 800x800, description.txt, tags.txt. Ho gaye: 01 Pursuit Vector (night highway), 03 Spike Response
+      (spike strip closeup), 04 Stolen Plate. Baqi 7 channels ke liye ART_DIR ready.
+- 14 Dec 07:40 — **names final (proposed)**: 06 Air Unit Live @airunitlive, 08 County Lines @countylines
+      (purane @airunit, @countyline TAKEN thay). Handle availability live check: 8 free, 2 taken -> replaced.

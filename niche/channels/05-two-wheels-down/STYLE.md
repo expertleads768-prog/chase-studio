@@ -22,4 +22,4 @@
 - `gun` clips sirf bina gore/respectful framing
 
 ## Supply
-74 A/B clips ≈ 12.3 hafte (1 video/hafta @ 6 clips)
+68 A/B clips ≈ 11.3 hafte (1 video/hafta @ 6 clips)

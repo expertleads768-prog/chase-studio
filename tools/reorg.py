@@ -36,6 +36,7 @@ THUMB_NAMES = ['thumbnail-A.jpg', 'thumbnail-B.jpg', 'thumbnail-C.jpg']
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--apply', action='store_true')
+    ap.add_argument('--copy-only', action='store_true', help='original videos ko chhero nahi, sirf copy karo')
     a = ap.parse_args()
     src_root = os.path.join(BASE, 'videos')
     rows = []
@@ -67,7 +68,7 @@ def main():
                 shutil.copy2(m, os.path.join(dest, 'metadata.md'))
             # working files archive
             wdest = os.path.join(WORK_ROOT, slug)
-            if not os.path.exists(wdest):
+            if not a.copy_only and not os.path.exists(wdest):
                 shutil.move(src, wdest)
             print('   moved')
     if a.apply:

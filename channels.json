@@ -78,8 +78,8 @@
  },
  {
   "id": "06",
-  "name": "Air Unit",
-  "handle": "@airunit",
+  "name": "Air Unit Live",
+  "handle": "@airunitlive",
   "lane": [
    "helicopter",
    "night"
@@ -109,8 +109,8 @@
  },
  {
   "id": "08",
-  "name": "County Line",
-  "handle": "@countyline",
+  "name": "County Lines",
+  "handle": "@countylines",
   "lane": [
    "multi",
    "city"
