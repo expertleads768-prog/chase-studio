@@ -228,12 +228,48 @@ def draw_tilted_lines(im, lines, pos, font_kind='impact', size=145, angle=0.0, s
     return out.convert('RGB')
 
 
-def apply_style(im, style, text, arrow_color='red', no_arrow=False):
+def apply_style(im, style, text, arrow_color='red', no_arrow=False, second_im=None):
     acol = YELLOW if arrow_color == 'yellow' else RED
     parts = [p.strip() for p in text.split('|') if p.strip()]
 
     if style == 'pure-action':
         return im
+
+    if style == 'split-vanish':
+        # NUH404 Before/After 2-panel split ("Hayabusa | vanished") + crisp white divider + red target circle on right panel
+        Image, ImageDraw, _, ImageFilter, _ = _pil()
+        div = 10
+        hw = (W - div) // 2
+        canvas = Image.new('RGB', (W, H), (255, 255, 255))
+        left_p = fit_cover(im, hw, H)
+        if second_im is not None:
+            right_p = fit_cover(second_im, W - hw - div, H)
+        else:
+            # Zoom out / right-shifted empty road crop fallback when only 1 image passed
+            w0, h0 = im.size
+            right_p = fit_cover(im.crop((int(w0 * 0.25), 0, w0, int(h0 * 0.85))), W - hw - div, H)
+        canvas.paste(left_p, (0, 0))
+        canvas.paste(right_p, (hw + div, 0))
+
+        # Top subtle dark scrim for razor-sharp readability
+        ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        od = ImageDraw.Draw(ov)
+        for y in range(280):
+            a = int(175 * (1 - y / 280) ** 1.4)
+            od.line([(0, y), (W, y)], fill=(8, 10, 14, a))
+        # Red target circle on right panel highlighting vanished dot/horizon
+        cx, cy, rr = hw + div + (W - hw - div) // 2, int(H * 0.50), 68
+        od.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=(255, 255, 255, 255), width=14)
+        od.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=RED + (255,), width=8)
+        canvas = Image.alpha_composite(canvas.convert('RGBA'), ov).convert('RGB')
+
+        w_left = parts[0] if parts else '170 MPH'
+        w_right = parts[1] if len(parts) > 1 else 'VANISHED'
+        canvas = draw_tilted_lines(canvas, [(w_left, WHITE)], (hw // 2, 16), font_kind='italic',
+                                   size=132 if len(w_left) <= 10 else 104, angle=0, stroke=14, align='center')
+        canvas = draw_tilted_lines(canvas, [(w_right, RED)], (hw + div + (W - hw - div) // 2, 16), font_kind='italic',
+                                   size=132 if len(w_right) <= 10 else 104, angle=0, stroke=14, align='center')
+        return canvas
 
     if style == 'pursuit-red':
         # PursuitFiles33 (768K): 2-line ALL-CAPS top-left (WHITE + RED) + curved red arrow
@@ -303,13 +339,14 @@ def apply_style(im, style, text, arrow_color='red', no_arrow=False):
     raise ValueError(f'unknown style: {style}')
 
 
-STYLES = ['pursuit-red', 'pro-lower', 'supercar-tilt', 'bottom-duo', 'pure-action']
+STYLES = ['pursuit-red', 'pro-lower', 'supercar-tilt', 'bottom-duo', 'split-vanish', 'pure-action']
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('cmd', choices=['list', 'make'])
     ap.add_argument('--frame', default='', help='real frame jpg')
+    ap.add_argument('--second', default='', help='optional second frame for split-vanish right panel')
     ap.add_argument('--ai-scene', default='', help='gpt-image-2 photorealistic dashcam scene description')
     ap.add_argument('--style', default='supercar-tilt', choices=STYLES)
     ap.add_argument('--text', default='170 MPH!')
@@ -332,7 +369,8 @@ def main():
     else:
         sys.exit('Need --frame <jpg> or --ai-scene "<desc>"')
 
-    out_im = apply_style(base, a.style, a.text, a.arrow_color, a.no_arrow)
+    second_im = enhance_base(a.second, strong=True) if a.second else None
+    out_im = apply_style(base, a.style, a.text, a.arrow_color, a.no_arrow, second_im=second_im)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)) or '.', exist_ok=True)
     out_im.save(a.out, quality=94)
     print('wrote', a.out)

@@ -1,0 +1,389 @@
+{
+  "schema": 1,
+  "id": "T31",
+  "name": "tactical-callout",
+  "label": "Tactical Callout (AtlasCorven / outrun911)",
+  "anchor": "center-cinema",
+  "look": "Full-screen sharp chase + glowing tactical red target reticle with pill label + minimal bottom-left date bar.",
+  "best_for": "Tactical evasion, wrong-way, multi-county, and smart-driver pursuits (Ch07, Ch08).",
+  "needs": "Script cues + clips. Zero opaque boxes; full-screen viral documentary framing.",
+  "type_scale": 0.889,
+  "palette": {
+    "charcoal": "#171A1F",
+    "white": "#F5F5F2",
+    "amber": "#FFB000",
+    "ink": "#0B0C0E",
+    "paper": "#EDEAE3",
+    "steel": "#3A3F47",
+    "crimson": "#EF233C"
+  },
+  "fonts": {
+    "heading": "Arial Bold",
+    "body": "Arial",
+    "fallback_heading": "Arial Bold",
+    "fallback_body": "Arial"
+  },
+  "frame": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "mode": "full",
+    "letterbox": {
+      "bar_height": 0,
+      "bg": "#000000"
+    },
+    "side_panel": {
+      "width": 0,
+      "bg": "charcoal",
+      "bg_opacity": 0.96,
+      "border_width": 0,
+      "border_color": "amber",
+      "bar_side": "left",
+      "bar_width": 2,
+      "bar_color": "amber",
+      "pad_x": 24,
+      "pad_y": 40,
+      "title": "ANALYSIS",
+      "title_size": 24,
+      "title_color": "amber",
+      "title_font": "Arial Bold",
+      "title_uppercase": true
+    },
+    "bottom_strip": {
+      "height": 0,
+      "bg": "charcoal",
+      "bg_opacity": 1.0,
+      "line_color": "amber",
+      "line_width": 2,
+      "ticks": true,
+      "tick_color": "#3A3F47"
+    }
+  },
+  "grade": {
+    "gamma": 1.0,
+    "contrast": 1.15,
+    "brightness": 0.0,
+    "saturation": 1.14
+  },
+  "chapter_card": {
+    "x": 44,
+    "y": 740,
+    "width": 680,
+    "height": 96,
+    "bg": "charcoal",
+    "bg_opacity": 0.72,
+    "radius": 4,
+    "border_width": 0,
+    "border_color": "crimson",
+    "bar": {
+      "side": "left",
+      "width": 6,
+      "color": "crimson"
+    },
+    "pad_x": 20,
+    "pad_y": 10,
+    "gap": 4,
+    "align": "left",
+    "valign": "center",
+    "animate": "slide-left",
+    "anim_in_s": 0.25,
+    "anim_out_s": 0.25,
+    "duration_s": 3.5,
+    "kicker": {
+      "color": "white",
+      "size": 32,
+      "font": "Arial Bold",
+      "prefix": "CASE 0",
+      "uppercase": true,
+      "block": false,
+      "block_color": "crimson",
+      "block_text_color": "white",
+      "block_pad": 6,
+      "shadow": {
+        "enabled": true,
+        "offset": 2,
+        "color": "#000000",
+        "opacity": 0.85
+      }
+    },
+    "detail": {
+      "color": "#E2E8F0",
+      "size": 24,
+      "font": "Arial",
+      "wrap": 46,
+      "uppercase": true,
+      "shadow": {
+        "enabled": true,
+        "offset": 2,
+        "color": "#000000",
+        "opacity": 0.85
+      }
+    }
+  },
+  "credit_plate": {
+    "enabled": true,
+    "x": 36,
+    "y": 848,
+    "font_size": 22,
+    "font": "Arial Bold",
+    "bold": true,
+    "color": "#EAEAEA",
+    "bg": "charcoal",
+    "bg_opacity": 0.0,
+    "pad_x": 8,
+    "pad_y": 4,
+    "radius": 0,
+    "border_width": 0,
+    "border_color": "charcoal",
+    "uppercase": false,
+    "shadow": {
+      "enabled": true,
+      "offset": 2,
+      "color": "#000000",
+      "opacity": 0.9
+    },
+    "prefix": "Source: ",
+    "suffix": " · Case {n}"
+  },
+  "labels": {
+    "later": {
+      "x": 720,
+      "y": 490,
+      "font_size": 62,
+      "bold": true,
+      "font": "Arial Black",
+      "color": "white",
+      "bg": "charcoal",
+      "bg_opacity": 0.0,
+      "pad_x": 12,
+      "pad_y": 6,
+      "radius": 0,
+      "border_width": 0,
+      "border_color": "charcoal",
+      "uppercase": true,
+      "animate": "fade",
+      "anim_in_s": 0.35,
+      "anim_out_s": 0.35,
+      "shadow": {
+        "enabled": true,
+        "offset": 4,
+        "color": "#000000",
+        "opacity": 0.9
+      },
+      "text": "MINUTES LATER",
+      "duration_s": 2.6
+    },
+    "next": {
+      "x": 720,
+      "y": 490,
+      "font_size": 62,
+      "bold": true,
+      "font": "Arial Black",
+      "color": "white",
+      "bg": "charcoal",
+      "bg_opacity": 0.0,
+      "pad_x": 12,
+      "pad_y": 6,
+      "radius": 0,
+      "border_width": 0,
+      "border_color": "charcoal",
+      "uppercase": true,
+      "animate": "fade",
+      "anim_in_s": 0.35,
+      "anim_out_s": 0.35,
+      "shadow": {
+        "enabled": true,
+        "offset": 4,
+        "color": "#000000",
+        "opacity": 0.9
+      },
+      "text": "NEXT CASE",
+      "duration_s": 2.6
+    },
+    "replay": {
+      "x": 720,
+      "y": 490,
+      "font_size": 28,
+      "bold": true,
+      "font": "Arial Black",
+      "color": "white",
+      "bg": "charcoal",
+      "bg_opacity": 0.0,
+      "pad_x": 12,
+      "pad_y": 6,
+      "radius": 0,
+      "border_width": 0,
+      "border_color": "charcoal",
+      "uppercase": true,
+      "animate": "fade",
+      "anim_in_s": 0.35,
+      "anim_out_s": 0.35,
+      "shadow": {
+        "enabled": true,
+        "offset": 4,
+        "color": "#000000",
+        "opacity": 0.9
+      },
+      "text": "REPLAY · OPENING MOMENT",
+      "duration_s": 2.6
+    },
+    "reported": {
+      "x": 720,
+      "y": 490,
+      "font_size": 28,
+      "bold": true,
+      "font": "Arial Black",
+      "color": "white",
+      "bg": "charcoal",
+      "bg_opacity": 0.0,
+      "pad_x": 12,
+      "pad_y": 6,
+      "radius": 0,
+      "border_width": 0,
+      "border_color": "charcoal",
+      "uppercase": true,
+      "animate": "fade",
+      "anim_in_s": 0.35,
+      "anim_out_s": 0.35,
+      "shadow": {
+        "enabled": true,
+        "offset": 4,
+        "color": "#000000",
+        "opacity": 0.9
+      },
+      "text": "Reported outcome · not shown in this cut",
+      "duration_s": 2.6
+    }
+  },
+  "transition": {
+    "type": "blur-dark",
+    "duration_s": 4.0,
+    "blur_sigma": 9.0,
+    "saturation": 0.85,
+    "brightness": 0.55,
+    "dip_color": "charcoal",
+    "dip_s": 0.4,
+    "flash_s": 0.25,
+    "wipe_s": 0.45,
+    "label": "next"
+  },
+  "hook": {
+    "enabled": true,
+    "grade": {
+      "gamma": 1.25,
+      "contrast": 1.04,
+      "brightness": 0.0,
+      "saturation": 1.0
+    },
+    "overlay": {
+      "enabled": false,
+      "text": "",
+      "x": 48,
+      "y": 140,
+      "size": 30,
+      "color": "white",
+      "animate": "fade"
+    }
+  },
+  "end_screen": {
+    "layout": "montage-then-moving",
+    "montage_clip_s": 2.5,
+    "end_screen_s": 10.0,
+    "panel": {
+      "enabled": false,
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "bg": "charcoal",
+      "bg_opacity": 0.88,
+      "border_width": 0,
+      "border_color": "amber",
+      "bar_side": "left",
+      "bar_width": 0,
+      "bar_color": "amber",
+      "pad_x": 32,
+      "pad_y": 24,
+      "title": "",
+      "title_size": 44,
+      "title_color": "amber",
+      "title_font": "Arial Bold",
+      "title_uppercase": true,
+      "subtitle_size": 24,
+      "subtitle_color": "white",
+      "subtitle_font": "Arial"
+    },
+    "title": {
+      "enabled": false,
+      "x": 0,
+      "y": 0,
+      "size": 40,
+      "color": "white",
+      "font": "Arial Bold",
+      "text": "",
+      "uppercase": true
+    }
+  },
+  "gauge": {
+    "enabled": false,
+    "require_verified": true,
+    "x": 1540,
+    "y": 728,
+    "width": 300,
+    "height": 124,
+    "unit": "mph",
+    "label": "Reported peak",
+    "data_file": "data/gauge.json",
+    "bg_opacity": 0.82,
+    "border_color": "amber",
+    "value_color": "amber",
+    "text_color": "white"
+  },
+  "minimap": {
+    "enabled": false,
+    "require_verified": true,
+    "x": 1500,
+    "y": 700,
+    "width": 380,
+    "height": 280,
+    "data_file": "data/map.json",
+    "border_color": "amber",
+    "attribution_size": 14
+  },
+  "audio": {
+    "duck_db": -12.0,
+    "source_median_lufs": -20.0,
+    "sfx_below_voice_db": -14.0,
+    "source_compressor": {
+      "threshold_db": -24.0,
+      "ratio": 4.0,
+      "attack_ms": 5.0,
+      "release_ms": 150.0,
+      "limiter_db": -6.0
+    },
+    "master": {
+      "integrated_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "captions": {
+    "enabled": false,
+    "locked_reason": "Owner + CHANNEL_MASTER: no burned-in captions. The engine refuses to enable this."
+  },
+  "data_plates": [],
+  "tactical_callout": {
+    "enabled": true,
+    "shape": "reticle",
+    "color": "#EF233C",
+    "cx": 0.5,
+    "cy": 0.55,
+    "w": 320,
+    "h": 220,
+    "line_width": 5,
+    "label": "SUSPECT VEHICLE",
+    "font_size": 22,
+    "start_s": 0.4,
+    "duration_s": 3.0
+  }
+}

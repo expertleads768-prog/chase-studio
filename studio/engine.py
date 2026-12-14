@@ -615,6 +615,98 @@ def text_plate_png(tpl, spec, text, path):
     return img.size
 
 
+def callout_png(tpl, spec, path):
+    """Tactical target reticle/oval + optional sleek pill label (AtlasCorven 492K / outrun911 686K style)."""
+    shape = spec.get('shape', 'reticle')   # 'reticle' | 'oval'
+    rw = int(spec.get('w', 240))
+    rh = int(spec.get('h', 170))
+    col = rgba(tpl, spec.get('color', '#EF233C'), 1.0)
+    lw = int(spec.get('line_width', 5))
+    label = str(spec.get('label', '') or '').strip().upper()
+    pad = 40
+    top_extra = 68 if label else 0
+    W_i, H_i = rw + pad * 2, rh + pad * 2 + top_extra
+    img = Image.new('RGBA', (W_i, H_i), (0, 0, 0, 0))
+
+    # Soft colored outer glow
+    gl = Image.new('RGBA', (W_i, H_i), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(gl)
+    x0, y0 = pad, pad + top_extra
+    x1, y1 = x0 + rw, y0 + rh
+    gcol = (col[0], col[1], col[2], 190)
+
+    def _draw_shape(dr, c, w_px):
+        if shape == 'oval':
+            dr.ellipse([x0, y0, x1, y1], outline=c, width=w_px)
+        else:
+            # Corner-bracket tactical targeting reticle [ ]
+            cl = min(44, rw // 4, rh // 4)
+            segs = [
+                [(x0, y0 + cl), (x0, y0), (x0 + cl, y0)],
+                [(x1 - cl, y0), (x1, y0), (x1, y0 + cl)],
+                [(x0, y1 - cl), (x0, y1), (x0 + cl, y1)],
+                [(x1 - cl, y1), (x1, y1), (x1, y1 - cl)],
+            ]
+            for seg in segs:
+                dr.line(seg, fill=c, width=w_px, joint='curve')
+            # Thin inner tracking border
+            dr.rectangle([x0 + 2, y0 + 2, x1 - 2, y1 - 2], outline=(c[0], c[1], c[2], 90), width=2)
+
+    _draw_shape(gd, gcol, lw + 4)
+    gl = gl.filter(ImageFilter.GaussianBlur(8))
+    img.alpha_composite(gl)
+    d = ImageDraw.Draw(img)
+    _draw_shape(d, col, lw)
+
+    if label:
+        f = font(tpl, 'Arial Bold', int(spec.get('font_size', 24)), bold=True)
+        tw, th, tb = _multiline_size(d, label, f, 0)
+        px, py = 16, 8
+        bw, bh = tw + px * 2, th + py * 2
+        bx = (W_i - bw) // 2
+        by = y0 - bh - 16
+        d.rounded_rectangle([bx, by, bx + bw, by + bh], radius=6, fill=(10, 12, 16, 225), outline=col, width=2)
+        d.text((bx + px - tb[0], by + py - tb[1]), label, font=f, fill=(250, 250, 248, 255))
+        # Tiny vertical leader line from pill to reticle
+        d.line([(W_i // 2, by + bh), (W_i // 2, y0)], fill=col, width=2)
+
+    img.save(path)
+    return img.size
+
+
+def photo_card_png(tpl, photo_path, caption, path, card_w=540, card_h=620):
+    """Centered crisp thin-white-framed photo/vehicle card (TotallyOutlaw 7.9M / MindRush 1.2M style)."""
+    pad = 40
+    W_i, H_i = card_w + pad * 2, card_h + pad * 2 + (54 if caption else 0)
+    img = Image.new('RGBA', (W_i, H_i), (0, 0, 0, 0))
+    # Drop shadow behind card
+    sh = Image.new('RGBA', (W_i, H_i), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rectangle([pad + 8, pad + 10, pad + card_w + 8, pad + card_h + 10], fill=(0, 0, 0, 210))
+    sh = sh.filter(ImageFilter.GaussianBlur(14))
+    img.alpha_composite(sh)
+    # White border + cover-cropped photo
+    d = ImageDraw.Draw(img)
+    d.rectangle([pad - 6, pad - 6, pad + card_w + 6, pad + card_h + 6], fill=(248, 248, 246, 255))
+    src = Image.open(photo_path).convert('RGBA')
+    sw, sh_p = src.size
+    tr, r = card_w / card_h, sw / sh_p
+    if r > tr:
+        nw = int(sh_p * tr)
+        src = src.crop(((sw - nw) // 2, 0, (sw - nw) // 2 + nw, sh_p))
+    else:
+        nh = int(sw / tr)
+        src = src.crop((0, (sh_p - nh) // 2, sw, (sh_p - nh) // 2 + nh))
+    src = src.resize((card_w, card_h), Image.LANCZOS)
+    img.paste(src, (pad, pad))
+    if caption:
+        f = font(tpl, 'Arial Bold', 28, bold=True)
+        tw, th, tb = _multiline_size(d, caption.upper(), f, 0)
+        d.text(((W_i - tw) // 2 - tb[0], pad + card_h + 16 - tb[1]), caption.upper(), font=f,
+               fill=(250, 250, 248, 255), stroke_width=3, stroke_fill=(0, 0, 0, 255))
+    img.save(path)
+    return img.size
+
+
 def panel_png(tpl, spec, title, subtitle, path, rows=None):
     w, h = int(spec['width']), int(spec['height'])
     img = Image.new('RGBA', (w, h), (0, 0, 0, 0))
@@ -1135,13 +1227,26 @@ def segment_plates(tl, s, d, tpl, slots, out_dir, ix):
     if s.get('hook') and tpl['hook']['overlay']['enabled']:
         ov = tpl['hook']['overlay']
         png = out_dir / f'{ix:02}_hook.png'
-        spec = dict(font_size=int(ov['size']), font=tpl['fonts']['heading'], color=ov['color'],
-                    bold=True, uppercase=False, bg='charcoal', bg_opacity=0.55, pad_x=16, pad_y=10,
+        spec = dict(font_size=int(ov['size']), font=ov.get('font') or tpl['fonts']['heading'], color=ov['color'],
+                    bold=True, uppercase=bool(ov.get('uppercase', False)), bg='charcoal',
+                    bg_opacity=float(ov.get('bg_opacity', 0.55)), pad_x=16, pad_y=10,
                     radius=0, border_width=0, border_color='charcoal',
-                    shadow=dict(enabled=True, offset=2, color='#000000', opacity=0.7))
+                    shadow=dict(enabled=True, offset=3, color='#000000', opacity=0.88))
         text_plate_png(tpl, spec, ov.get('text') or '', png)
         _add_plate(plates, png, int(ov['x']) - 16, int(ov['y']) - 10, 0.0, d,
                    anim=ov.get('animate', 'fade'))
+
+    # Optional tactical callout reticle on case start (T31 AtlasCorven / outrun911 style)
+    tc = tpl.get('tactical_callout') or {}
+    if tc.get('enabled') and not s['transition'] and not s.get('final') and d >= 5.0:
+        c_start = float(tc.get('start_s', 0.6))
+        c_end = min(d, c_start + float(tc.get('duration_s', 2.8)))
+        if c_end - c_start > 0.2:
+            png = out_dir / f'{ix:02}_callout.png'
+            cw, ch = callout_png(tpl, tc, png)
+            cx = int(W * float(tc.get('cx', 0.50))) - cw // 2
+            cy = int(H * float(tc.get('cy', 0.54))) - ch // 2
+            _add_plate(plates, png, cx, cy, c_start, c_end, anim='fade', fin=0.25, fout=0.30)
 
     # data_plates: template-defined token plates ({agency} {date} {speed} {charges} {report} {source} {case})
     # Missing / "not stated" tokens are cleanly omitted so debug placeholders never appear on screen.
@@ -1230,6 +1335,16 @@ def segment_plates(tl, s, d, tpl, slots, out_dir, ix):
                        int(spec['y']) - int(spec['pad_y']), a, b,
                        anim=spec.get('animate', 'cut'), fin=spec.get('anim_in_s', 0.25),
                        fout=spec.get('anim_out_s', 0.25))
+        elif kind == 'callout':
+            png = out_dir / f'{ix:02}_{len(plates):02}_callout.png'
+            cw, ch = callout_png(tpl, o, png)
+            cx = int(W * float(o.get('cx', 0.50))) - cw // 2
+            cy = int(H * float(o.get('cy', 0.54))) - ch // 2
+            _add_plate(plates, png, cx, cy, a, b, anim='fade', fin=0.22, fout=0.25)
+        elif kind == 'photo_card' and o.get('photo') and Path(o['photo']).exists():
+            png = out_dir / f'{ix:02}_{len(plates):02}_photocard.png'
+            cw, ch = photo_card_png(tpl, o['photo'], o.get('caption', ''), png)
+            _add_plate(plates, png, (W - cw) // 2, (H - ch) // 2, a, b, anim='fade', fin=0.30, fout=0.30)
     return plates
 
 

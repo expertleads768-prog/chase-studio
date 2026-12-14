@@ -259,6 +259,12 @@
       black outline + tilted/slanted supersampled typography (`pursuit-red`, `supercar-tilt`, `pro-lower`,
       `bottom-duo`, `pure-action`) + local `gpt-image-2` photorealistic dashcam base OR HDR real-frame mode.
       Generated & visually verified 4 showcase thumbs in `docs/viral-thumbs-showcase.jpg`.
+- 14 Dec 22:45 — **Deep 2026 Viral Data Collection (Manager Sprint)**: 90 candidates discovered via ego-lite
+      (14 queries + 8 sidebar snowballs) → **24 young breakout channels** cataloged (`docs/research-2026/breakout_channels.json`)
+      → **45 viral thumbnails** (`viral-thumbs-board-1.jpg` & `2.jpg`) → **91 real in-video frames + 8 opening 60s
+      transcripts** across 12 breakout channels (`video-teardown-board-1.jpg` & `2.jpg`). Full curated master
+      playbook: `docs/research-2026/VIRAL-RESEARCH-CATALOG.md` (6 thumbnail archetypes + 7 video template archetypes
+      + manager keep-list awaiting owner selection).
 
 - 14 Dec 21:40 — **channel 01 video 3 ban gayi**: 22-ch01-r2 -> channels\01-Pursuit-Vector\03. Six PITs That Ended It\
       — 18:02, 6 PIT cases, narration 50%, QA 8/8, speech 100%, **template T14 (GPS Pro)** — naye templates ki
@@ -269,3 +275,9 @@
       — 18:08, 6 stolen cases (Charger Scat Pack 137 mph, Atlanta Mercedes, Kenosha carjacking 117, FHP, Hellcat 160,
       Crawford County stolen patrol car), narration 51%, QA 8/8, speech 99.0%, **T20 Split Data** (panel bhara hua).
       Total ab **15 videos**, 84 clips used.
+
+- 14 Dec 23:30 — **channel 03 video 3**: 28-ch03-r2 -> channels\03-Spike-Response\03. Six More Spike Strips, One Missed\
+      — 18:02, 6 spike cases (Alma 130 mph trafficking + spikes + PIT, GA fugitive, missed strip, I-30 Hempstead,
+      Columbia low-speed 4 strips, deployment in traffic), narration 50%, QA 8/8, speech 99.1%, **T18 Case File Card**.
+      **Fix**: used.json missing entries (15 clips) — project plans se rebuild kiya (84 -> 99 used) taake duplicates na aayein.
+      Total ab **16 videos**, 90 clips used.

@@ -132,6 +132,7 @@ def main(argv=None):
     ap.add_argument('--template', default='T01', help='template id, e.g. T01 or T03 (default T01)')
     ap.add_argument('--plan-only', action='store_true', help='print the timeline, render nothing')
     ap.add_argument('--still', default=None, help='comma-separated timeline seconds for one PNG each')
+    ap.add_argument('--sample', type=float, default=0.0, help='render a short N-second GPU sample clip (e.g. 26)')
     ap.add_argument('--full', action='store_true', help='full render (preview approval required)')
     ap.add_argument('--out', default=None, help='output folder (default studio/runs/<slug>/<T>)')
     ap.add_argument('--list-templates', action='store_true', help='list templates and exit')
@@ -187,8 +188,8 @@ def main(argv=None):
     if not getattr(args, 'fast', False):
         engine.picture_check(tl, tpl, run_dir)
         print(f'TIME preflight {_t.time()-_t0:.1f}s', flush=True)
-    limit = tl['duration'] if args.full else 90.0
-    out = run_dir / ('full.mp4' if args.full else 'preview.mp4')
+    limit = tl['duration'] if args.full else (args.sample if args.sample > 0 else 90.0)
+    out = run_dir / ('full.mp4' if args.full else ('sample.mp4' if args.sample > 0 else 'preview.mp4'))
     slots['_plates'] = engine.slot_plates(tpl, slots, run_dir)
     _t1 = _t.time()
     chunks = engine.render_segments(tl, limit, tpl, run_dir, slots)
