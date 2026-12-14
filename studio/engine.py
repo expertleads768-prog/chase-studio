@@ -552,7 +552,7 @@ def text_plate_png(tpl, spec, text, path):
     return img.size
 
 
-def panel_png(tpl, spec, title, subtitle, path):
+def panel_png(tpl, spec, title, subtitle, path, rows=None):
     w, h = int(spec['width']), int(spec['height'])
     img = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -569,9 +569,29 @@ def panel_png(tpl, spec, title, subtitle, path):
                                  'left', None, avail)
         y += th + 18
     if subtitle:
-        sf = font(tpl, spec['subtitle_font'] or tpl['fonts']['body'], int(spec['subtitle_size']))
-        _draw_multiline(d, subtitle, sf, rgba(tpl, spec['subtitle_color'], 1.0), padx, y, 4,
+        sf = font(tpl, spec['subtitle_font'] or tpl['fonts']['body'], int(spec.get('subtitle_size', 28)))
+        _draw_multiline(d, subtitle, sf, rgba(tpl, spec.get('subtitle_color', 'white'), 1.0), padx, y, 4,
                         'left', None, avail)
+        y += 30
+    if rows:
+        top = int(spec.get('body_top') or 0)
+        if top:
+            y = max(y, top)
+        lsz = int(spec.get('row_label_size') or 22)
+        vsz = int(spec.get('row_value_size') or 30)
+        gap = int(spec.get('row_gap') or 18)
+        for lab, val in rows:
+            if y > h - pady - 40:
+                break
+            ff = font(tpl, tpl['fonts']['body'], lsz)
+            _draw_multiline(d, str(lab), ff, rgba(tpl, spec.get('row_label_color', 'amber'), 1.0),
+                            padx, y, 0, 'left', None, avail)
+            y += lsz + 6
+            fv = font(tpl, tpl['fonts']['heading'], vsz)
+            _, th = _draw_multiline(d, str(val), fv, rgba(tpl, 'white', 1.0), padx, y, 4, 'left', None, avail)
+            y += th + gap
+            if spec.get('row_rule'):
+                d.rectangle([padx, y - 8, w - padx, y - 7], fill=rgba(tpl, spec['row_rule'], 0.6))
     img.save(path)
     return img.size
 
@@ -1010,7 +1030,8 @@ def segment_plates(tl, s, d, tpl, slots, out_dir, ix):
         spec['height'] = H
         spec['x'] = W - int(spec['width'])
         spec['y'] = 0
-        panel_png(tpl, spec, spec['title'], '', png)
+        ci = (tl.get('case_info') or {}).get(str(s.get('case') or '')) or {}
+        panel_png(tpl, spec, spec['title'], '', png, rows=ci.get('rows'))
         _add_plate(plates, png, W - int(spec['width']), 0, 0.0, d)
 
     if fr['mode'] == 'bottom-strip':

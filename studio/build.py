@@ -170,6 +170,9 @@ def main(argv=None):
         return 0
 
     # render path: preview (90 s) unless --full
+    ci_path = root / 'case_info.json'
+    if ci_path.exists():
+        tl['case_info'] = json.loads(ci_path.read_text(encoding='utf-8'))
     sfx_file = (plan.get('sfx') or {}).get('file')
     tl['sfx_gain_db'] = engine.sfx_gain(root, tpl, sfx_file) if sfx_file else -14.0
     engine.write_json(run_dir / f'timeline_{tpl["id"]}.json', tl)
