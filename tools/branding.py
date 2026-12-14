@@ -13,9 +13,9 @@ import argparse, json, os, re, subprocess, sys, textwrap
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chlib as C
 
-BASE = r'D:\YT videos\Police Chase\channels'
-ART = r'C:\chase-work\branding'
-GEN = os.path.expanduser(r'~\cli-proxy-api\scripts\gen-image.ps1')
+BASE = C.CHANNELS_DIR
+ART = os.path.join(C.STAGING_DIR, 'branding')
+GEN = os.environ.get('CHASE_IMAGE_GEN_SCRIPT') or os.path.expanduser(r'~\cli-proxy-api\scripts\gen-image.ps1')
 
 # per-channel art direction + copy
 ART_DIR = {
@@ -52,9 +52,9 @@ def pil():
 
 def font(size, black=True):
     _, _, ImageFont, _ = pil()
-    p = r'C:\Windows\Fonts\ariblk.ttf' if black else r'C:\Windows\Fonts\arialbd.ttf'
+    p = C.find_font(bold=True, black=black)
     try:
-        return ImageFont.truetype(p, size)
+        return ImageFont.truetype(p, size) if p else ImageFont.load_default()
     except Exception:
         return ImageFont.load_default()
 

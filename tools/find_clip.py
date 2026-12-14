@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""find_clip â€” chase library ka search engine (ustad ke find_case.py ka chase version).
+"""find_clip — chase library ka search engine (ustad ke find_case.py ka chase version).
 
   python tools/find_clip.py stats
   python tools/find_clip.py themes                          # theme lift table
@@ -9,7 +9,7 @@
   python tools/find_clip.py search --text "spike" --tier AB --n 10
   python tools/find_clip.py search --days 90                # naye clips
   python tools/find_clip.py show <video_id>
-  python tools/find_clip.py use <video_id>                  # bana li â€” dobara suggest nahi
+  python tools/find_clip.py use <video_id>                  # bana li — dobara suggest nahi
 
 Har result: score, tier, views, "is jaisa competitor video X views", duration, URL.
 """
@@ -18,6 +18,8 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chlib as C
+import license as _lic
+_lic.require()
 
 # niche weights (handbook section 2: theme angle > copy title; ranking/analysis > raw dump)
 WEIGHT = {'pit': 1.35, 'helicopter': 1.30, 'motorcycle': 1.25, 'spike': 1.20, 'truck': 1.15,
@@ -50,7 +52,7 @@ def why(r):
         bits.append('theme: ' + ', '.join(th))
     if r['channel_type']:
         bits.append(r['channel_type'])
-    return ' Â· '.join(bits)
+    return ' · '.join(bits)
 
 
 def show_rows(rows, n, with_why=True):
@@ -59,8 +61,8 @@ def show_rows(rows, n, with_why=True):
         print('kuch nahi mila'); return
     for i, r in enumerate(rows, 1):
         print(f"{i}. [{r['tier']}] {r['score']:.0f}  {r['title'][:78]}")
-        print(f"   {r['channel']} ({r['channel_type']}, {r['state'] or '-'}) Â· {r['duration']} Â· "
-              f"{r['views']:,} views Â· {r['upload_date']}")
+        print(f"   {r['channel']} ({r['channel_type']}, {r['state'] or '-'}) · {r['duration']} · "
+              f"{r['views']:,} views · {r['upload_date']}")
         if with_why and why(r):
             print(f"   {why(r)}")
         print(f"   {r['url']}")

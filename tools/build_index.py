@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""build_index Ã¢â‚¬â€ videos.csv ko "kaam ki library" banata hai (ustad ke index.csv jaisa).
+"""build_index — videos.csv ko "kaam ki library" banata hai (ustad ke index.csv jaisa).
 
   python tools/build_index.py
 
 Har row par:
-  terrain / event / daynight / themes      (title regex Ã¢â‚¬â€ chlib)
+  terrain / event / daynight / themes      (title regex — chlib)
   theme_lift                               (competitor corpus se: is theme ki median views kitni x)
   analog_title / analog_channel / analog_views  ("is jaisa competitor video, itne views")
-  score (0-100) + tier A/B/C/D              (quantile Ã¢â‚¬â€ jaise ustad ke 8 A / 73 B)
+  score (0-100) + tier A/B/C/D              (quantile — jaise ustad ke 8 A / 73 B)
   suggested_title                           (handbook ka "When ..." formula, footage se verify karna)
 
 Output: library/index.csv + niche/theme-lift.json + docs/THEME-LIFT.md
@@ -60,9 +60,9 @@ def theme_set(title):
 
 
 def build_competitor_model():
-    """competitor corpus Ã¢â€ â€™ theme lift + token inverted index.
+    """competitor corpus → theme lift + token inverted index.
 
-    Lift = median(video views / us channel ke median views) Ã¢â‚¬â€ channel size ka asar khatam,
+    Lift = median(video views / us channel ke median views) — channel size ka asar khatam,
     is liye "is theme par video apne channel ke average se kitna zyada chalta hai" milta hai
     (ustad ka find_case.py LIFT bhi isi tarah "vs channel baseline" tha).
     """
@@ -124,7 +124,7 @@ def analog_for(title, comp, idx, idf, themes=None, topk=25):
     """Competitor analog: token-IDF match, magar theme overlap ko tarjeeh.
 
     (Sirf token match se kabhi kabhi bekaar analog aata hai, e.g. helicopter chase par
-    "Institute for Justice" Ã¢â‚¬â€ is liye pehle theme-overlap wale candidates dekhte hain.)
+    "Institute for Justice" — is liye pehle theme-overlap wale candidates dekhte hain.)
     """
     toks = set(C.tokens(title))
     score = collections.Counter()
@@ -224,7 +224,7 @@ def main():
 
         score = round(s_views + s_lift + s_events + s_dur + s_type + s_analog, 1)
 
-        # suggested title (draft Ã¢â‚¬â€ footage se verify karna, handbook rule)
+        # suggested title (draft — footage se verify karna, handbook rule)
         order = ['pit', 'helicopter', 'motorcycle', 'spike', 'truck', 'crash', 'foot', 'gun',
                  'wrongway', 'multi', 'rural', 'night', 'city', 'highway', 'stolen']
         pick = next((k for k in order if k in th and k in TITLE_TPL), '')
@@ -249,7 +249,7 @@ def main():
             'analog_title': a_title, 'analog_channel': a_chan, 'analog_views': a_views,
             'analog_match': a_score,
             'suggested_title': sug,
-            'title_note': 'draft Ã¢â‚¬â€ footage se verify karo' if sug else '',
+            'title_note': 'draft — footage se verify karo' if sug else '',
             'used': 0,
         })
 
@@ -302,7 +302,7 @@ def main():
     print('wrote', C.INDEX)
 
     with open(os.path.join(C.DOCS, 'THEME-LIFT.md'), 'w', encoding='utf-8') as f:
-        f.write('# Theme lift Ã¢â‚¬â€ competitor corpus se (median views, baseline = %d)\n\n' % base)
+        f.write('# Theme lift — competitor corpus se (median views, baseline = %d)\n\n' % base)
         f.write('| Theme | Lift | Matlab |\n|---|---|---|\n')
         for k, v in sorted(lift.items(), key=lambda kv: -kv[1]):
             f.write(f'| {THEME_LABELS.get(k,k)} | {v}x | {"chase karo" if v >= 1.3 else "theek" if v >= 0.9 else "saturated"} |\n')

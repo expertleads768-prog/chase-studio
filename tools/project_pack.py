@@ -17,7 +17,7 @@ import argparse, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chlib as C
 
-SFX_DEFAULT = r'D:\SFX Library\sounds\whoosh\whoosh_0004_whoosh_04_swoosh_06.mp3'
+SFX_DEFAULT = C.SFX_DEFAULT
 
 
 def dur_of(p):

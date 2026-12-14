@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""plan_compile Ã¢â‚¬â€ ek theme se poori video ka plan (5-8 clips, segments, word budget).
+"""plan_compile — ek theme se poori video ka plan (5-8 clips, segments, word budget).
 
   python tools/plan_compile.py --theme pit --n 5 --minutes 22 --slug 02-pit-season
   python tools/plan_compile.py --suggest --n 5            # themes khud chuno (best unused)
@@ -16,8 +16,10 @@ from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chlib as C
+import license as _lic
+_lic.require()
 
-VIDEOS_DIR = r'D:\YT videos\Police Chase\videos'
+VIDEOS_DIR = C.VIDEOS_DIR
 WPM = 80                 # finished minute par narration words (handbook 4.3)
 NARR_SHARE = 0.53        # runtime ka hissa jo awaaz bole (video 01: 53%)
 CARD = 3.6
@@ -85,7 +87,7 @@ def main():
     clips = pick(rows, theme, a.n, a.allow_armed)
     if len(clips) < 3:
         print(f'itne clips nahi mile theme={theme}. backfill/score dobara chalao.'); return 1
-    for c in clips:                      # CSV strings Ã¢â€ â€™ numbers (format ke liye)
+    for c in clips:                      # CSV strings → numbers (format ke liye)
         c['views'] = int(c['views'] or 0) if str(c['views'] or '0').isdigit() else 0
         c['score'] = float(c['score'] or 0)
         c['analog_views'] = int(c['analog_views'] or 0) if str(c['analog_views'] or '0').isdigit() else 0
@@ -101,22 +103,22 @@ def main():
 
     segs, t = [], 0.0
     segs.append({'name': 'hook', 'kind': 'hook', 'start': 0.0, 'end': HOOK,
-                 'clip': clips[0]['video_id'], 'card': '', 'note': 'cold open Ã¢â‚¬â€ action pehle, outcome spoiler nahi'})
+                 'clip': clips[0]['video_id'], 'card': '', 'note': 'cold open — action pehle, outcome spoiler nahi'})
     t = HOOK
     for i, c in enumerate(clips, 1):
         segs.append({'name': f'case{i}', 'kind': 'case', 'start': round(t, 1), 'end': round(t + per, 1),
                      'clip': c['video_id'], 'title': c['title'], 'channel': c['channel'],
                      'channel_type': c['channel_type'], 'url': c['url'], 'duration': c['duration'],
                      'card': f"CASE {i}", 'state': c['state'], 'date': c['upload_date'],
-                     'credit': f"Source: {c['channel']} Ã‚Â· Case {i}",
-                     'window': 'TBD Ã¢â‚¬â€ hot.py se (footage download ke baad)',
-                     'analog': (f"{int(c['analog_views'] or 0):,} views Ã¢â‚¬â€ {c['analog_title']}"
+                     'credit': f"Source: {c['channel']} · Case {i}",
+                     'window': 'TBD — hot.py se (footage download ke baad)',
+                     'analog': (f"{int(c['analog_views'] or 0):,} views — {c['analog_title']}"
                                 if c['analog_views'] and str(c['analog_views']).isdigit() else '')})
         t += per
         if i < len(clips):
             nxt = clips[i]['video_id']
             segs.append({'name': f'trans{i}', 'kind': 'transition', 'start': round(t, 1), 'end': round(t + TRANS, 1),
-                         'clip': nxt, 'card': f'NEXT Ã¢â‚¬â€ CASE {i+1}', 'note': 'moving footage of the next case, 25% darker'})
+                         'clip': nxt, 'card': f'NEXT — CASE {i+1}', 'note': 'moving footage of the next case, 25% darker'})
             t += TRANS
     segs.append({'name': 'final', 'kind': 'montage', 'start': round(t, 1), 'end': round(t + 20, 1),
                  'note': '4 short recap clips (2.5 s each) + what changed'})
@@ -135,8 +137,8 @@ def main():
     }
     C.save_json(os.path.join(outdir, 'plan.json'), plan)
 
-    md = [f'# EDIT BRIEF Ã¢â‚¬â€ {slug}', '',
-          f'**Theme:** {theme} Ã‚Â· **Target:** {a.minutes:.0f} min Ã‚Â· **Clips:** {len(clips)} Ã‚Â· '
+    md = [f'# EDIT BRIEF — {slug}', '',
+          f'**Theme:** {theme} · **Target:** {a.minutes:.0f} min · **Clips:** {len(clips)} · '
           f'**Narration:** ~{words_total} words ({WPM} wpm)', '',
           '| # | Seg | In | Out | Len | What |', '|---|---|---|---|---|---|']
     for s in segs:
@@ -148,7 +150,7 @@ def main():
         md.append(f"| {i} | {c['views']:,} | {c['tier']} | {c['score']:.0f} | {c['duration']} | {c['channel']} | {c['title'][:70]} |")
     md += ['', '## Next steps',
            '1. `python tools/fetch.py` (per clip, `--section` window hot.py se)',
-           '2. writer: script.md Ã¢â‚¬â€ cold open + per-case setup/outcome + 1-2 analysis lines',
+           '2. writer: script.md — cold open + per-case setup/outcome + 1-2 analysis lines',
            '3. `python tools/voice.py` (James, 1.2)',
            '4. `python studio/build.py <project> --template T0X --plan-only`, phir `--still`, phir `--full`',
            '5. QA: layout_check / loudness / freeze check; phir metadata + thumbnail']

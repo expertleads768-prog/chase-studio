@@ -16,9 +16,9 @@ import argparse, os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chlib as C
 
-BASE = r'D:\YT videos\Police Chase'
-CH_ROOT = os.path.join(BASE, 'channels')
-STAGING = r'C:\chase-work'
+BASE = C.MEDIA_BASE
+CH_ROOT = C.CHANNELS_DIR
+STAGING = C.STAGING_DIR
 
 
 def size(p):
@@ -100,8 +100,9 @@ def main():
             os.remove(final)
     print(f'cleaned : {freed / 1e9:.1f} GB free')
     try:
-        u = shutil.disk_usage('C:\\')
-        print(f'C: free {u.free / 1e9:.1f} GB')
+        probe_dir = STAGING if os.path.exists(STAGING) else os.path.dirname(STAGING) or C.ROOT
+        u = shutil.disk_usage(probe_dir)
+        print(f'staging disk free {u.free / 1e9:.1f} GB')
     except OSError:
         pass
     return 0

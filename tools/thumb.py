@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""thumb Ã¢â‚¬â€ real frame chuno + deterministic thumbnail banao (koi AI account nahi chahiye).
+"""thumb — real frame chuno + deterministic thumbnail banao (koi AI account nahi chahiye).
 
   python tools/thumb.py frames <video> --n 12 --out package/frames
   python tools/thumb.py sheet  <frames_dir>                    # contact sheet (khud dekhne ke liye)
@@ -7,15 +7,21 @@
   python tools/thumb.py make   <frame.jpg> --text "90" --sub "MPH" --style number --out thumb.jpg
 
 Formula (36 top videos se, handbook 6.10): ek bada hero vehicle (frame ka 40-60%), daylight,
-1-2 BADE lafz, ek red arrow. AI "recreate" nahi Ã¢â‚¬â€ sirf real frame + halka retouch.
+1-2 BADE lafz, ek red arrow. AI "recreate" nahi — sirf real frame + halka retouch.
 """
 import argparse, glob, math, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chlib as C
+import license as _lic
+_lic.require()
 
-FONT_PATHS = [r'C:\Windows\Fonts\ariblk.ttf', r'C:\Windows\Fonts\impact.ttf',
-              r'C:\Windows\Fonts\seguibl.ttf', r'C:\Windows\Fonts\arialbd.ttf']
+FONT_PATHS = [
+    r'C:\Windows\Fonts\ariblk.ttf', r'C:\Windows\Fonts\impact.ttf',
+    r'C:\Windows\Fonts\seguibl.ttf', r'C:\Windows\Fonts\arialbd.ttf',
+    '/System/Library/Fonts/Supplemental/Arial Black.ttf', '/Library/Fonts/Arial Black.ttf',
+    '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
+]
 AMBER = (255, 176, 0, 255)
 WHITE = (245, 245, 242, 255)
 RED = (227, 30, 36, 255)
@@ -59,8 +65,18 @@ def frames(video, n, outdir):
         im = Image.open(f).convert('L')
         sharp = ImageStat.Stat(im.filter(ImageFilter.FIND_EDGES)).stddev[0]
         bright = ImageStat.Stat(im).mean[0]
-        # sharpness + daylight preference (50-190 brightness)
-        score = sharp * (1.0 if 40 <= bright <= 200 else 0.5)
+        # Center hero zone (middle 50%) sharpness + brightness — reject pitch-black empty night roads
+        cw, ch = im.size
+        center = im.crop((cw // 4, ch // 4, (cw * 3) // 4, (ch * 3) // 4))
+        c_sharp = ImageStat.Stat(center.filter(ImageFilter.FIND_EDGES)).stddev[0]
+        c_bright = ImageStat.Stat(center).mean[0]
+        if bright < 28 or c_bright < 22:
+            b_mult = 0.12
+        elif 48 <= bright <= 205:
+            b_mult = 1.0
+        else:
+            b_mult = 0.55
+        score = (sharp * 0.4 + c_sharp * 0.6) * b_mult
         scored.append((score, f, t, sharp, bright))
     scored.sort(reverse=True)
     keep = scored[:min(6, len(scored))]
@@ -150,7 +166,7 @@ def make(frame, text, sub, out, arrow='right', style='word', arrow_at='', hero=N
             f_sub = font(int(fs * 0.48))
             d.text((96, y + fs + 10), sub, font=f_sub, fill=AMBER, stroke_width=9, stroke_fill=(0, 0, 0, 255))
 
-    # red arrow (7-point, seedha) Ã¢â‚¬â€ head `--arrow-at x,y` (0-1) par, dum frame ke kinare se
+    # red arrow (7-point, seedha) — head `--arrow-at x,y` (0-1) par, dum frame ke kinare se
     if arrow in ('right', 'left', 'at'):
         hx, hy = 0.80, 0.42
         if arrow_at:

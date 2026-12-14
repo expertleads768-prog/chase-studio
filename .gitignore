@@ -27,3 +27,4 @@ studio/runs/
 # temp downloads / audio cache
 library/tmp/
 library/facts/
+projects/

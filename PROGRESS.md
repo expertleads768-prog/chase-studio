@@ -227,3 +227,27 @@
 - 14 Dec 20:40 — **channel 01 round 2**: 22-ch01-r2 — narration 1,688 words ready. Clips 3/6 download (baqi
       YouTube 503), voice ai33 503 — retry loop background me chal raha hai. Voice/clips aate hi: clean_clips ->
       case_info -> pack 18.4 -> build T14 -> QA -> finalize (03rd video of 01).
+- 14 Dec 21:20 — **Full parity & visual polish audit + fixes (Antigravity)**:
+      (1) **UTF-8 mojibake fixed (8 files → 0)** + scratch files (`tools/_*.py`, `_retry22.ps1`) aur duplicate
+      folders (`niche/channels/06-air-unit`, `08-county-line`) remove.
+      (2) **Templates T07 & T13–T24 fixed**: `studio/engine.py` mein NVENC FFmpeg auto-PATH + cross-platform fonts
+      + `data_plates` auto-hide (missing/"not stated" tokens ab screen par nahi chhapte); T07 letterbox `#12151C`
+      (QA-safe) + 96px bars + labels fix; T13–T24 credit plates dashcam HUD se upar (zero overlap), T24 se fake
+      `AXON BODY 3` hataya, T17 ko real 84px broadcast bottom ticker strip diya; **24/24 templates** mein real GPU
+      `preview.jpg` + clean `docs/new-templates-sheet.jpg` (non-wipe frame, visually verified).
+      (3) **Thumbnails upgraded**: `tools/thumb_styles.py` ko ustad ke `pro_thumb.py` standard par upgrade kiya
+      (HDR punch, Gaussian drop shadow, crisp white-bordered red arrow, `--highlight`, sleek dark `05-number`
+      telemetry card, true `fit_cover` 2-panel `11-split2`/`12-vs`, clean label strip); `tools/thumb.py frames`
+      pitch-black night frames ko penalize karta hai; `docs/thumb-styles/` (12) + `docs/thumb-styles-sheet.jpg`
+      regenerated & visually verified.
+      (4) **Portability**: `config.env.example` + `tools/chlib.py` central config (`MEDIA_BASE`, `VIDEOS_DIR`,
+      `CHANNELS_DIR`, `STAGING_DIR`, `SFX_DEFAULT`, `find_font`) — 10 tools + `studio/build.py` se hardcoded
+      drive paths hataye.
+      (5) **License gate**: `tools/license.py` (`bc-studio` typo fixed, `CHASE_LICENSE_SERVER` env) + 8 core CLIs
+      mein `_lic.require()` wired (`SERVER='REPLACE'` par no-op); `license-server` local tests **19/19 PASS**.
+      (6) `README.md` + `docs/PARITY.md` synced to live numbers (8,943 clips, 24 templates).
+
+- 14 Dec 21:40 — **channel 01 video 3 ban gayi**: 22-ch01-r2 -> channels\01-Pursuit-Vector\03. Six PITs That Ended It\
+      — 18:02, 6 PIT cases, narration 50%, QA 8/8, speech 100%, **template T14 (GPS Pro)** — naye templates ki
+      pehli production video. Voice ai33 503 ke baad retry se aaya (44+1 blocks, 544 s). Clips 6/6 (3 pehle fail,
+      retry se aaye). Total ab **14 videos**, 78 clips used. C: free 104.2 GB.

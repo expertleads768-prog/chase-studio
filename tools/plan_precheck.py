@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""plan_precheck â€” plan ke clips ki "facts" quality check + kamzor clips ke badal suggest.
+"""plan_precheck — plan ke clips ki "facts" quality check + kamzor clips ke badal suggest.
 
   python tools/plan_precheck.py "D:\\YT videos\\Police Chase\\videos\\04-pit-six"
   python tools/plan_precheck.py <project> --swap   # kamzor clip ko behtar se badal do (plan.json update)
@@ -67,14 +67,14 @@ def main():
     print(f"{'#':>2} {'facts':>5} {'tier':>4} {'views':>9}  channel                 title")
     print('-' * 104)
     for i, c, pts, why in rows:
-        flag = 'âš ï¸' if pts < 2 else 'âœ…'
+        flag = '⚠️' if pts < 2 else '✅'
         print(f"{i:>2} {flag}{pts:>4.1f} {c['tier']:>4} {int(c['views']):>9,}  {c['channel'][:22]:22}  {c['title'][:40]}")
         print(f"      facts: {', '.join(why) or 'kuch nahi'}")
 
     if weak:
-        print('\n## Kamzor clips (facts < 2) â€” tabdeeli ki sifarish\n')
+        print('\n## Kamzor clips (facts < 2) — tabdeeli ki sifarish\n')
         for i, c in weak:
-            # themes plan.json mein nahi hote â€” index se lo
+            # themes plan.json mein nahi hote — index se lo
             themes = set((c.get('themes') or '').split('|')) - {''}
             if not themes:
                 themes = set((idx.get(c['video_id'], {}).get('themes') or '').split('|')) - {''}
@@ -85,19 +85,19 @@ def main():
             if not a.allow_armed:      # owner tone rule: shots-fired clips nahi
                 alt = [r for r in alt if 'gun' not in (r.get('themes') or '').split('|')]
             alt.sort(key=lambda r: -float(r['score']))
-            print(f"  #{i} {c['channel']} â€” {c['title'][:50]}")
+            print(f"  #{i} {c['channel']} — {c['title'][:50]}")
             for r in alt[:2]:
-                print(f"     â†’ {r['tier']} {float(r['score']):.0f} {int(r['views']):>9,}v {r['channel'][:20]:20} {r['title'][:46]}")
+                print(f"     → {r['tier']} {float(r['score']):.0f} {int(r['views']):>9,}v {r['channel'][:20]:20} {r['title'][:46]}")
             print()
 
     md = ['# PLAN PRECHECK', '',
           f"project: {root}", '', '| # | facts | tier | views | channel | title |', '|---|---|---|---|---|---|']
     for i, c, pts, why in rows:
-        md.append(f"| {i} | {pts:.1f} ({', '.join(why) or 'â€”'}) | {c['tier']} | {int(c['views']):,} | {c['channel']} | {c['title'][:60]} |")
+        md.append(f"| {i} | {pts:.1f} ({', '.join(why) or '—'}) | {c['tier']} | {int(c['views']):,} | {c['channel']} | {c['title'][:60]} |")
     if weak:
-        md += ['', '## Kamzor clips (facts kam â€” script andaza ban jayegi)', '']
+        md += ['', '## Kamzor clips (facts kam — script andaza ban jayegi)', '']
         for i, c in weak:
-            md.append(f"- #{i} {c['channel']} â€” {c['title'][:70]}")
+            md.append(f"- #{i} {c['channel']} — {c['title'][:70]}")
     open(os.path.join(root, 'plan_check.md'), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
     print(f'\n{len(weak)} kamzor clip(s) | wrote {os.path.join(root, "plan_check.md")}')
     return 0

@@ -4,7 +4,7 @@
   "name": "cinema-bars",
   "label": "Cinema bars",
   "anchor": "inside top bar",
-  "look": "2.39:1 window over black (138 px bars, footage scaled not cropped), card in the top bar, credit and labels in the bottom bar.",
+  "look": "Widescreen cinema bars (96 px deep slate #12151C, QA-safe, uncropped), card in top bar, credit in bottom bar.",
   "best_for": "Slow-burn rural pursuits that suit a filmic, unhurried read.",
   "needs": "Script cues and clips. The source frame is scaled into the window, never cropped, so telemetry and watermarks stay visible.",
   "type_scale": 0.889,
@@ -28,8 +28,8 @@
     "fps": 30,
     "mode": "letterbox",
     "letterbox": {
-      "bar_height": 138,
-      "bg": "#000000"
+      "bar_height": 96,
+      "bg": "#12151C"
     },
     "side_panel": {
       "width": 0,
@@ -66,9 +66,9 @@
   },
   "chapter_card": {
     "x": 48,
-    "y": 14,
+    "y": 8,
     "width": 1000,
-    "height": 110,
+    "height": 80,
     "bg": "charcoal",
     "bg_opacity": 0.0,
     "radius": 0,
@@ -90,7 +90,7 @@
     "duration_s": 3.6,
     "kicker": {
       "color": "amber",
-      "size": 40,
+      "size": 34,
       "font": "Arial Bold",
       "prefix": "CASE ",
       "uppercase": false,
@@ -107,7 +107,7 @@
     },
     "detail": {
       "color": "white",
-      "size": 24,
+      "size": 22,
       "font": "Arial",
       "wrap": 34,
       "uppercase": false,
@@ -122,7 +122,7 @@
   "credit_plate": {
     "enabled": true,
     "x": 36,
-    "y": 1000,
+    "y": 1004,
     "font_size": 24,
     "font": "Arial",
     "bold": false,
@@ -147,7 +147,7 @@
   "labels": {
     "later": {
       "x": 760,
-      "y": 996,
+      "y": 1014,
       "font_size": 32,
       "bold": true,
       "font": "Arial Bold",
@@ -174,7 +174,7 @@
     },
     "next": {
       "x": 760,
-      "y": 996,
+      "y": 1014,
       "font_size": 32,
       "bold": true,
       "font": "Arial Bold",
@@ -196,12 +196,12 @@
         "color": "#000000",
         "opacity": 0.65
       },
-      "text": "MINUTES LATER",
+      "text": "NEXT",
       "duration_s": 3.0
     },
     "replay": {
       "x": 1300,
-      "y": 996,
+      "y": 1016,
       "font_size": 24,
       "bold": true,
       "font": "Arial Bold",
@@ -223,12 +223,12 @@
         "color": "#000000",
         "opacity": 0.65
       },
-      "text": "MINUTES LATER",
+      "text": "REPLAY · OPENING EXCERPT",
       "duration_s": 3.0
     },
     "reported": {
       "x": 1300,
-      "y": 996,
+      "y": 1016,
       "font_size": 24,
       "bold": true,
       "font": "Arial Bold",
@@ -250,7 +250,7 @@
         "color": "#000000",
         "opacity": 0.65
       },
-      "text": "MINUTES LATER",
+      "text": "Reported outcome · not shown in this cut",
       "duration_s": 3.0
     }
   },
@@ -260,7 +260,7 @@
     "blur_sigma": 2.0,
     "saturation": 0.85,
     "brightness": 0.75,
-    "dip_color": "#000000",
+    "dip_color": "#12151C",
     "dip_s": 0.5,
     "flash_s": 0.25,
     "wipe_s": 0.45,

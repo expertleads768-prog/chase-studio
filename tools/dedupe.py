@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""dedupe â€” ek hi chase jo kai FOIA channels par hai, usko mark karo (taake 2 slots waste na hon).
+"""dedupe — ek hi chase jo kai FOIA channels par hai, usko mark karo (taake 2 slots waste na hon).
 
   python tools/dedupe.py                 # index.csv par (columns: dupe_of, unique)
   python tools/dedupe.py --threshold .72
   python tools/dedupe.py --report        # sirf dikhao, likho nahi
 
-Kaise: title tokens ka Jaccard + state match + duration Â±40%. Har cluster mein sab se zyada score wali
-row "asli" rehti hai, baqi `dupe_of=<id>` + `unique=0` ho jati hain. Rows delete NAHI hoti â€”
+Kaise: title tokens ka Jaccard + state match + duration ±40%. Har cluster mein sab se zyada score wali
+row "asli" rehti hai, baqi `dupe_of=<id>` + `unique=0` ho jati hain. Rows delete NAHI hoti —
 find_clip/plan_compile default `unique=1` par chalta hai (--all-dupes se sab).
 """
 import argparse, collections, os, sys
@@ -47,7 +47,7 @@ def main():
 
     rows = C.load_csv(C.INDEX)
     if not rows:
-        print('index.csv khali â€” pehle build_index.py'); return 1
+        print('index.csv khali — pehle build_index.py'); return 1
     toks = [set(C.tokens(r.get('title', ''))) for r in rows]
     dur = [int(r.get('duration_sec') or 0) for r in rows]
     st = [r.get('state', '') for r in rows]

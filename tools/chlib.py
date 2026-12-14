@@ -3,7 +3,7 @@
 
 Sab tools isi ko import karte hain, taake ek hi jagah rules hon (ustad ke common.py jaisa).
 """
-import csv, json, os, re, statistics
+import csv, json, os, re, statistics, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.path.join(ROOT, 'library')
@@ -11,6 +11,65 @@ RAW = os.path.join(LIB, 'raw')
 STUDIO = os.path.join(ROOT, 'studio')
 DOCS = os.path.join(ROOT, 'docs')
 NICHE = os.path.join(ROOT, 'niche')
+
+
+def _load_dotenv():
+    for p in (os.path.join(ROOT, 'config.env'), os.path.join(STUDIO, 'config.env'), os.path.join(ROOT, '.env')):
+        if not os.path.exists(p):
+            continue
+        try:
+            for line in open(p, encoding='utf-8', errors='replace'):
+                line = line.strip()
+                if not line or line.startswith('#') or '=' not in line:
+                    continue
+                k, v = line.split('=', 1)
+                k = k.strip()
+                if k and k not in os.environ:
+                    os.environ[k] = v.strip().strip('"').strip("'")
+        except OSError:
+            pass
+
+
+_load_dotenv()
+
+# Prefer GPU NVENC-compatible FFmpeg when available (Windows Quadro rule)
+for _ffdir in (os.environ.get('CHASE_FFMPEG_DIR', ''), r'D:\Tools\ffmpeg-nvenc\bin'):
+    if _ffdir and os.path.isdir(_ffdir):
+        if _ffdir.lower() not in os.environ.get('PATH', '').lower():
+            os.environ['PATH'] = _ffdir + os.pathsep + os.environ.get('PATH', '')
+        break
+
+_LEGACY_MEDIA = r'D:\YT videos\Police Chase'
+MEDIA_BASE = os.environ.get('CHASE_MEDIA_DIR') or (
+    _LEGACY_MEDIA if os.path.isdir(_LEGACY_MEDIA) else os.path.join(ROOT, 'projects')
+)
+VIDEOS_DIR = os.path.join(MEDIA_BASE, 'videos')
+CHANNELS_DIR = os.path.join(MEDIA_BASE, 'channels')
+STAGING_DIR = os.environ.get('CHASE_STAGING_DIR') or (
+    r'C:\chase-work' if os.name == 'nt' and os.path.isdir('C:\\')
+    else os.path.join(tempfile.gettempdir(), 'chase-work')
+)
+_LEGACY_SFX = r'D:\SFX Library\sounds\whoosh\whoosh_0004_whoosh_04_swoosh_06.mp3'
+SFX_DEFAULT = os.environ.get('CHASE_SFX_FILE') or (
+    _LEGACY_SFX if os.path.exists(_LEGACY_SFX) else os.path.join(STUDIO, 'assets', 'whoosh.mp3')
+)
+
+
+def find_font(bold=True, black=False):
+    cands = []
+    if black:
+        cands += [r'C:\Windows\Fonts\ariblk.ttf', r'C:\Windows\Fonts\seguibl.ttf',
+                  '/System/Library/Fonts/Supplemental/Arial Black.ttf', '/Library/Fonts/Arial Black.ttf']
+    if bold or black:
+        cands += [r'C:\Windows\Fonts\arialbd.ttf', r'C:\Windows\Fonts\segoeuib.ttf',
+                  '/System/Library/Fonts/Supplemental/Arial Bold.ttf', '/Library/Fonts/Arial Bold.ttf',
+                  '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf']
+    cands += [r'C:\Windows\Fonts\arial.ttf', '/System/Library/Fonts/Supplemental/Arial.ttf',
+              '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf']
+    for p in cands:
+        if os.path.exists(p):
+            return p
+    return ''
 
 VIDEOS = os.path.join(LIB, 'videos.csv')
 SOURCES = os.path.join(LIB, 'sources.csv')

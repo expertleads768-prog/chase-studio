@@ -17,11 +17,17 @@ import argparse, hashlib, json, os, re, subprocess, sys, time, urllib.parse, url
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chlib as C
+import license as _lic
+_lic.require()
 
 AI33 = 'https://api.ai33.pro'
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36'
-ENV_FILES = [os.path.join(C.STUDIO, 'config.env'),
-             r'D:\Main Pipeline\Claude\Avatar Automation\faceless-studio\.env']
+ENV_FILES = [
+    os.path.join(C.ROOT, 'config.env'),
+    os.path.join(C.STUDIO, 'config.env'),
+    os.path.join(C.ROOT, '.env'),
+    r'D:\Main Pipeline\Claude\Avatar Automation\faceless-studio\.env',
+]
 DEFAULT_VOICE = 'EkK5I93UQWFDigLMpZcX'
 DEFAULT_SPEED = '1.2'
 
@@ -42,7 +48,8 @@ def cfg():
 
 
 def key():
-    k = cfg().get('AI33_KEY')
+    c = cfg()
+    k = c.get('AI33_KEY') or c.get('AI33_API_KEY')
     if not k:
         raise SystemExit('AI33_KEY nahi mila — studio/config.env mein daalo, ya --edge chalao')
     return k

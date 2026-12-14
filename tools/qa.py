@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""qa Ã¢â‚¬â€ final video ka gate (length + narration share + loudness + black/freeze/silence).
+"""qa — final video ka gate (length + narration share + loudness + black/freeze/silence).
 
   python tools/qa.py "D:\\YT videos\\Police Chase\\videos\\02-x\\edit\\FINAL.mp4" --manifest "...\\audio\\vo\\manifest.json"
 
 Rules (CHANNEL_MASTER + handbook 6.9):
-  18-25 min hard Ã‚Â· narration 50-60% runtime Ã‚Â· I -14 LUFS (TP -1.5) Ã‚Â· 0 black Ã‚Â· 0 frozen Ã‚Â· 0 silence > 1.5 s
+  18-25 min hard Ã‚· narration 50-60% runtime Ã‚· I -14 LUFS (TP -1.5) Ã‚· 0 black Ã‚· 0 frozen Ã‚· 0 silence > 1.5 s
 Exit code 1 = FAIL (video publish na karo).
 """
 import argparse, json, os, re, subprocess, sys
@@ -84,7 +84,7 @@ def main():
 
     i, tp, lra = loudness(a.video)
     add('loudness I', f'{i} LUFS' if i is not None else '?', i is not None and -15.5 <= i <= -13.5, 'target -14')
-    add('true peak', f'{tp} dBTP' if tp is not None else '?', tp is not None and tp <= -1.0, 'Ã¢â€°Â¤ -1.5 best')
+    add('true peak', f'{tp} dBTP' if tp is not None else '?', tp is not None and tp <= -1.0, '≤ -1.5 best')
     add('LRA', f'{lra} LU' if lra is not None else '?', lra is not None and lra <= 11, '')
 
     blk = detect(a.video, 'blackdetect=d=0.1:pic_th=0.98', 'black_duration')
@@ -102,7 +102,7 @@ def main():
     print(f"{'check':16} {'value':28} {'result':6} note")
     for n, v, s, note in rows:
         print(f'{n:16} {str(v)[:28]:28} {s:6} {note}')
-    print(f"\n{'PASS' if not fails else 'FAIL'} Ã¢â‚¬â€ {len(rows)-len(fails)}/{len(rows)} checks pass")
+    print(f"\n{'PASS' if not fails else 'FAIL'} — {len(rows)-len(fails)}/{len(rows)} checks pass")
     if fails:
         print('fail:', ', '.join(f[0] for f in fails))
     return 0 if not fails else 1

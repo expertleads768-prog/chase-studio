@@ -16,8 +16,8 @@ import argparse, json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chlib as C
 
-BASE = r'D:\YT videos\Police Chase'
-CH_ROOT = os.path.join(BASE, 'channels')
+BASE = C.MEDIA_BASE
+CH_ROOT = C.CHANNELS_DIR
 WORK_ROOT = os.path.join(BASE, '_work')
 
 # slug -> (channel number+name, video title)

@@ -1,4 +1,4 @@
-# Theme lift Ã¢â‚¬â€ competitor corpus se (median views, baseline = 2600)
+# Theme lift — competitor corpus se (median views, baseline = 2600)
 
 | Theme | Lift | Matlab |
 |---|---|---|

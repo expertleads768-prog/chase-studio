@@ -16,8 +16,8 @@ import glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chlib as C
 
-DISCOVERY_DIR = r'C:\Users\Ahmad\ego\chase-sources-20261213'
-BODYCAM_LIB = r'D:\YT videos\Bodycam\bodycam-studio\library\sources.csv'
+DISCOVERY_DIR = os.environ.get('CHASE_DISCOVERY_DIR', os.path.expanduser(r'~\ego\chase-sources-20261213'))
+BODYCAM_LIB = os.environ.get('CHASE_BODYCAM_LIB', '')
 
 # handbook section 3 — confirmed, hand-verified
 CONFIRMED = [

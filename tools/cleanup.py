@@ -17,8 +17,8 @@ import argparse, os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chlib as C
 
-BASE = r'D:\YT videos\Police Chase'
-STAGING = r'C:\chase-work'
+BASE = C.MEDIA_BASE
+STAGING = C.STAGING_DIR
 
 
 def size(path):

@@ -1,16 +1,18 @@
 # 🚨 Chase Studio
 
 Police chase (US dashcam / helicopter) niche ka **poora system ek jagah** — ustad ke `court-studio` ke pattern par,
-magar chase ke liye: clip-level window, watermark check, vision-free tags, aur 12 templates.
+magar chase ke liye: clip-level window, watermark check, vision-free tags, aur **24 templates (`T01–T24`)**.
 
 | Cheez | Kitna |
 |---|---|
-| Source channels discover | **1,286** → **423 use=yes** (295 agency + 128 FOIA) |
-| Videos ka data | **25,982** (398 channels scanned; 7,995 chase-flagged) |
-| Index | **6,405 usable chase clips**, 119 channels, 36 states — **28 columns**: score 0-100, tier **A/B/C/D** (A66 · B384 · C1488 · D4467), terrain/event/day-night, theme lift, **competitor analog + views**, `dupe_of`/`unique` |
+| Source channels discover | **1,559** → **544 use=yes** (agency + FOIA) |
+| Videos ka data | **42,802** |
+| Index | **8,943 usable chase clips**, 200 channels, 36 states — **28 columns**: score 0-100, tier **A/B/C/D** (A95 · B539 · C2053 · D6256), terrain/event/day-night, theme lift, **competitor analog + views**, `dupe_of`/`unique` |
 | Competitor corpus | 7,060 chase/mixed videos (poora 28,867) |
-| Templates | **T01-T12** (`studio/templates/`), ek engine (`studio/engine.py`) |
-| Tools | 17 (neeche) |
+| Templates | **24 (`T01–T24`)** (`studio/templates/`, har ek mein `preview.jpg`), ek engine (`studio/engine.py`) |
+| Channels | **10 channels** (`channels.json`) — branding + pilot videos ready |
+| Config / Portability | `config.env.example` (relative defaults on new PC; local `config.env` gitignored) |
+| Tools | **40+ CLIs** (license-gated via `tools/license.py` when server deployed) |
 
 ## Kaise chalta hai
 ```
@@ -64,4 +66,5 @@ no invented speed/route/outcome, arrest ≠ guilt, no captions, no music, NVENC 
 40 knobs) · `docs/AUDIT.md` (rule audit) · `docs/TEST-RESULT.md` (20 checks, 0 fail) · `docs/USTAD-INVENTORY.md` · `PROGRESS.md`
 
 ## Videos
-`D:\YT videos\Police Chase\videos\<NN-slug>\` — `final.mp4`, `script.txt`, `prompts.txt`, `metadata.md`, `images/`
+`config.env` mein `CHASE_MEDIA_DIR` set karo (default: `D:\YT videos\Police Chase` agar maujood ho, warna `./projects/`).
+Deliverables: `channels\<NN-Name>\<NN. Title>\` (`final.mp4`, `thumbnail-A/B/C.jpg`, `metadata.md`).

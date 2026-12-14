@@ -16,6 +16,8 @@ from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chlib as C
+import license as _lic
+_lic.require()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 

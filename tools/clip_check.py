@@ -63,7 +63,8 @@ def sheet(rows, outdir):
     sh = Image.new('RGB', (w * 2, h * 2), (17, 20, 24))
     d = ImageDraw.Draw(sh)
     try:
-        f = ImageFont.truetype(r'C:\Windows\Fonts\arialbd.ttf', 26)
+        fp = C.find_font(bold=True)
+        f = ImageFont.truetype(fp, 26) if fp else ImageFont.load_default()
     except Exception:
         f = ImageFont.load_default()
     for i, r in enumerate(rows[:4]):

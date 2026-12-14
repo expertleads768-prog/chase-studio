@@ -21,11 +21,15 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'tools'))
+import license as _lic  # noqa: E402
+_lic.require()
 import engine  # noqa: E402
 
 # ---------------------------------------------------------------------------
@@ -40,7 +44,7 @@ VIDEO01_PLAN = {
         '5': 'MO Chases',
     },
     'sfx': {
-        'file': 'D:/SFX Library/sounds/whoosh/whoosh_0004_whoosh_04_swoosh_06.mp3',
+        'file': os.environ.get('CHASE_SFX_FILE') or 'D:/SFX Library/sounds/whoosh/whoosh_0004_whoosh_04_swoosh_06.mp3',
         'duration_s': 1.579,
         'licence': 'CC0',
         'source': 'https://freesound.org/people/creator_GT/sounds/733938',

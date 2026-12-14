@@ -19,7 +19,7 @@ import chlib as C
 
 NEWSY = re.compile(r'\b(breaking|live stream|livestream|full press|news conference|exclusive interview'
                    r'|caught on camera|compilation|best of|top \d+)\b', re.I)
-VIDEOS_DIR = r'D:\YT videos\Police Chase\videos'
+VIDEOS_DIR = C.VIDEOS_DIR
 
 
 def main():

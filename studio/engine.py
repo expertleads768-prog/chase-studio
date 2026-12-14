@@ -12,6 +12,7 @@ encode fallback.  If a render step fails, the build stops.
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -20,10 +21,23 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+# Prefer Quadro/NVENC-compatible FFmpeg when available (Windows GPU rule)
+for _ffdir in (os.environ.get('CHASE_FFMPEG_DIR', ''), r'D:\Tools\ffmpeg-nvenc\bin'):
+    if _ffdir and Path(_ffdir).is_dir():
+        if _ffdir.lower() not in os.environ.get('PATH', '').lower():
+            os.environ['PATH'] = _ffdir + os.pathsep + os.environ.get('PATH', '')
+        break
+
 FLAGS = subprocess.CREATE_NO_WINDOW if sys.platform == 'win32' else 0
 STUDIO_DIR = Path(__file__).resolve().parent
 TEMPLATE_DIR = STUDIO_DIR / 'templates'
-FONT_DIRS = [Path('C:/Windows/Fonts')]
+FONT_DIRS = [
+    Path('C:/Windows/Fonts'),
+    Path('/System/Library/Fonts'),
+    Path('/Library/Fonts'),
+    Path('/usr/share/fonts'),
+    Path('/usr/local/share/fonts'),
+]
 FONT_FALLBACKS = set()
 
 ANIMATIONS = {'cut', 'fade', 'slide-left', 'slide-right', 'slide-up', 'slide-down', 'wipe-curtain'}
@@ -1081,16 +1095,49 @@ def segment_plates(tl, s, d, tpl, slots, out_dir, ix):
                    anim=ov.get('animate', 'fade'))
 
     # data_plates: template-defined token plates ({agency} {date} {speed} {charges} {report} {source} {case})
+    # Missing / "not stated" tokens are cleanly omitted so debug placeholders never appear on screen.
+    _MISSING_VALS = {'', 'not stated', 'not stated by uploader', 'unknown', 'none', 'n/a', '-'}
     rows_ci = ((tl.get('case_info') or {}).get(str(s.get('case') or '')) or {}).get('rows') or []
     tok = {'case': str(s.get('case') or '')}
     for lab, val in rows_ci:
-        tok[str(lab).lower()] = str(val)
+        v = str(val or '').strip()
+        tok[str(lab).lower()] = '' if v.lower() in _MISSING_VALS else v
+
+    def _resolve_plate_text(template_str):
+        parts = [p.strip() for p in template_str.split('·')]
+        kept = []
+        for part in parts:
+            keys = re.findall(r'\{([a-zA-Z0-9_]+)\}', part)
+            if not keys:
+                if part:
+                    kept.append(part)
+                continue
+            vals = [tok.get(k.lower(), '') for k in keys]
+            if not all(vals):
+                continue
+            out_p = part
+            for k, v in zip(keys, vals):
+                out_p = out_p.replace('{' + k + '}', v)
+            if out_p.strip():
+                kept.append(out_p.strip())
+        # If template had dynamic tokens and NONE survived, skip the entire plate
+        if re.search(r'\{[a-zA-Z0-9_]+\}', template_str):
+            has_dynamic_kept = any(
+                re.search(r'\{[a-zA-Z0-9_]+\}', p) and all(tok.get(k.lower(), '') for k in re.findall(r'\{([a-zA-Z0-9_]+)\}', p))
+                for p in parts
+            )
+            if not has_dynamic_kept and not kept:
+                return ''
+            # If the plate only had 1 part and its token was missing, kept is already empty
+        return '  ·  '.join(kept)
+
     for pidx, dp in enumerate(tpl.get('data_plates') or []):
         if not dp.get('enabled', True):
             continue
-        txt = str(dp.get('text', ''))
-        for k, v in tok.items():
-            txt = txt.replace('{' + k + '}', v)
+        raw_txt = str(dp.get('text', ''))
+        txt = _resolve_plate_text(raw_txt)
+        if not txt:
+            continue
         png = out_dir / f'{ix:02}_dp{pidx}.png'
         spec = dict(font_size=int(dp.get('font_size', 28)), font=dp.get('font') or tpl['fonts']['body'],
                     color=dp.get('color') or 'white', bold=bool(dp.get('bold', False)),
