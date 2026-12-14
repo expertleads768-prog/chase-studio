@@ -167,3 +167,8 @@
       (spike strip closeup), 04 Stolen Plate. Baqi 7 channels ke liye ART_DIR ready.
 - 14 Dec 07:40 — **names final (proposed)**: 06 Air Unit Live @airunitlive, 08 County Lines @countylines
       (purane @airunit, @countyline TAKEN thay). Handle availability live check: 8 free, 2 taken -> replaced.
+
+- 14 Dec 08:10 — **saari 10 channels ki branding tayyar**: har channel ke liye banner 2048x1152 (gpt-image-2 art +
+      typography), profile 800x800 (monogram), description.txt, tags.txt — Police Chase\channels\<NN-Name>\branding\.
+      Index: channels\README.md (10 channels, handles, lanes, templates, voices, video counts).
+      Videos files: 6 videos 3 channels mein lagi hui (01 x2, 03 x2, 04 x2).
