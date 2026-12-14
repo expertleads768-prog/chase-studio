@@ -23,13 +23,13 @@
    "rural",
    "crash"
   ],
-  "template": "T07",
+  "template": "T03",
   "voice": "Brian",
   "voice_id": "nPczCjzI2devNBz1zQrb",
   "thumb": "04-pill",
   "minutes": 18.5,
   "status": "active",
-  "note": "20 hafte"
+  "note": "rural/dirt (T07 letterbox QA fail -> T03)"
  },
  {
   "id": "03",

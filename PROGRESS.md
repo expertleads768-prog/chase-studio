@@ -172,3 +172,8 @@
       typography), profile 800x800 (monogram), description.txt, tags.txt — Police Chase\channels\<NN-Name>\branding\.
       Index: channels\README.md (10 channels, handles, lanes, templates, voices, video counts).
       Videos files: 6 videos 3 channels mein lagi hui (01 x2, 03 x2, 04 x2).
+
+- 14 Dec 10:20 — **PILOT 4 (channel 02 Dust & Diesel)**: 15-ch02-pilot — 18:02, 6 rural/off-road cases,
+      narration 51%, **QA 8/8**, speech **100%**. Folder: channels\02-Dust-Diesel\01. When the Chase Leaves the Asphalt\.
+      Naya tool **	ools/clean_clips.py** (clip file se static/black hisse permanently nikalta hai).
+      Note: T07 (cinema bars) QA mein black+freeze deta hai -> ch02 ka template T03 kiya; T07 ko baad mein fix karna hai.
