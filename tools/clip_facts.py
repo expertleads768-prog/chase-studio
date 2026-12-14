@@ -41,7 +41,7 @@ URL_RE = re.compile(r'https?://\S+')
 
 
 def fetch(vid):
-    p = subprocess.run(['yt-dlp', '--skip-download', '--dump-json', '--no-warnings',
+    p = subprocess.run(['yt-dlp', '--skip-download', '--dump-json', '--no-warnings', '--extractor-args', 'youtube:player_client=mweb',
                         '--socket-timeout', '20', f'https://www.youtube.com/watch?v={vid}'],
                        capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=180)
     for line in (p.stdout or '').splitlines():

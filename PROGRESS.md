@@ -152,3 +152,9 @@
       Raaste mein fix: plan_hot ne swap ki hui clip wapas likh di thi (case4), strict provenance guard
       (source record na ho to index mein nahi), compiler-named rows block, silence gap (5.5 s @328 s) ko
       calibrated room-tone se bhara (QA ka silence check pass).
+
+- 14 Dec 05:45 — **PILOT 2 BAN GAYI**: 13-ch04-pilot (channel 04 · Stolen Plate · T06 split rail) — 18:22,
+      6 stolen-vehicle cases, narration 50%, **QA 8/8**, speech **98.5%**. Files: final.mp4 (1.5 GB), metadata,
+      script, thumbs (3).
+      Naya tool: **	ools/motion_cuts.py** — clip ke static/frozen hisse dhoond kar plan cuts mein daal deta hai
+      (isi se freeze QA fail hua tha; case6 ke 5 static spans cut kiye). clip_facts.py ab mweb client use karta hai.
