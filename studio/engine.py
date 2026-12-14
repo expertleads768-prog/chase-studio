@@ -1189,7 +1189,9 @@ def _frame_filters(tpl):
                 f'pad={W}:{H}:0:(oh-ih)/2:color={col}']
     if mode == 'bottom-strip':
         sh = int(fr['bottom_strip']['height'])
-        return [f'scale={W}:{H - sh}:force_original_aspect_ratio=decrease:force_divisible_by=2',
+        # cover (crop) karo taake side bars na aayein
+        return [f'scale={W}:{H - sh}:force_original_aspect_ratio=increase',
+                f'crop={W}:{H - sh}',
                 f'pad={W}:{H}:(ow-iw)/2:0:color={col}']
     return []
 
