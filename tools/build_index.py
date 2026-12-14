@@ -254,7 +254,7 @@ def main():
         })
 
     # channel-hint tags: channel ka naam hi bata deta hai (air support / helicopter channels)
-    CHANNEL_HINT = {'helicopter': re.compile(r'helicopter|air support|air unit|aviation|flir', re.I)}
+    CHANNEL_HINT = {'helicopter': re.compile(r'helicopter|air support|air unit|aviation|flir|chopper|airborne|police air', re.I)}
     n_hint = 0
     for r in rows:
         for tag, rx in CHANNEL_HINT.items():

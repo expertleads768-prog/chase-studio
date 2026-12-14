@@ -168,6 +168,17 @@ def collect():
                 if h and h in out:
                     out[h]['notes'] = (out[h]['notes'] + f' | q4: {blk.get("q","")}').strip(' |')
 
+    # 4d) ego discovery round 5 (aviation / night / wrong-way)
+    p5 = os.path.join(DISCOVERY_DIR, 'discovery-05.jsonl')
+    if os.path.exists(p5):
+        for line in open(p5, encoding='utf-8'):
+            try:
+                blk = json.loads(line)
+            except Exception:
+                continue
+            for it in blk.get('items', []):
+                add(it.get('name', ''), it.get('href', ''), 'discovery')
+
     # 5) snowball (competitor descriptions se mile source channels)
     snow = os.path.join(C.LIB, 'snowball.csv')
     for r in C.load_csv(snow):

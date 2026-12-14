@@ -186,3 +186,10 @@
       **QA 8/8**, speech **100%**. Folder: channels\09-Bail-Out\01. Six Bailouts, Six Foot Chases\.
       T12 template safe. Loudness fix: alimiter 0.62 (AAC overshoot headroom) + peak-headroom warning path.
       clean_clips se case4/5/6 ke static spans nikaale.
+
+- 14 Dec 12:15 — **DISK CLEANUP** (owner ne full disk report kiya): C:/D: dono saaf.
+      C: 38.8 GB -> **105.8 GB free**, D: 117 GB -> **186.8 GB free** (kul ~137 GB wapas).
+      Kya delete hua: C:\chase-work render staging (59.7 GB), studio/runs (17 GB), library/tmp (4.3 GB),
+      har project ke clips/ + edit/ + duplicate inal.mp4 (35.5 GB). Deliverables (channels 12.3 GB) safe.
+      **Naya tool 	ools/cleanup.py** — --report / --apply / --apply --clips.
+      Rule: render ke baad staging + runs hamesha delete; channel folder hi final jagah hai.
