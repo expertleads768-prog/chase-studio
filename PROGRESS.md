@@ -207,3 +207,7 @@
       130 mph, Georgia handoff, Troop H 4 speeds, Ohio multi-state, AR bike county entry, WSP+King County air),
       narration 1,674 words, clips downloaded. **Voice blocked**: ai33 HTTP 503 (3 tries over ~10 min).
       Jab service wapas aaye: python tools\voice.py <proj> -> pack 18.4 -> render T09 -> QA -> finalize.
+
+- 14 Dec 15:45 — **PILOT 9 (channel 08 County Lines)**: 20-ch08-pilot — 18:09, 6 multi-agency cases, narration 50%,
+      **QA 8/8**, speech **99.2%**. Folder: channels\08-County-Lines\01. Six Pursuits That Crossed the Line\.
+      ai33 503 ke baad voice aaya; tail 5s trim se narration share 50% par aa gaya. T09 map-route safe.
