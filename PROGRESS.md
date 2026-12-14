@@ -315,3 +315,7 @@
       Oceanside CHP + ASTREA, Albuquerque, Columbus 2 stolen cars), narration 50%, QA 8/8 (4 silence spans -> 20s wala
       bhi room-tone), speech 99.5%, **T29 Viral Midnight Ops**. Saath: case_info.json ab data-plates ke liye bhi.
       Total ab **19 videos**.
+
+- 15 Dec 02:35 — **channel 07 video 2**: 36-ch07-r2 -> channels\07-Wrong-Way\02. Six Wrong-Way Cases, One Lane\
+      — 18:06, 6 wrong-way cases (Utah DUI, AR interstate, GA murder suspect (US Marshals), Columbus, AR dirt bike,
+      NM night), narration 50%, QA 8/8, speech 96.3%, **T31 Tactical Callout**. Total ab **20 videos**.
