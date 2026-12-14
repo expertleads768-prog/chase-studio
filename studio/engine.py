@@ -1080,6 +1080,29 @@ def segment_plates(tl, s, d, tpl, slots, out_dir, ix):
         _add_plate(plates, png, int(ov['x']) - 16, int(ov['y']) - 10, 0.0, d,
                    anim=ov.get('animate', 'fade'))
 
+    # data_plates: template-defined token plates ({agency} {date} {speed} {charges} {report} {source} {case})
+    rows_ci = ((tl.get('case_info') or {}).get(str(s.get('case') or '')) or {}).get('rows') or []
+    tok = {'case': str(s.get('case') or '')}
+    for lab, val in rows_ci:
+        tok[str(lab).lower()] = str(val)
+    for pidx, dp in enumerate(tpl.get('data_plates') or []):
+        if not dp.get('enabled', True):
+            continue
+        txt = str(dp.get('text', ''))
+        for k, v in tok.items():
+            txt = txt.replace('{' + k + '}', v)
+        png = out_dir / f'{ix:02}_dp{pidx}.png'
+        spec = dict(font_size=int(dp.get('font_size', 28)), font=dp.get('font') or tpl['fonts']['body'],
+                    color=dp.get('color') or 'white', bold=bool(dp.get('bold', False)),
+                    uppercase=bool(dp.get('uppercase', False)), bg=dp.get('bg') or 'charcoal',
+                    bg_opacity=float(dp.get('bg_opacity', 0.0)), pad_x=int(dp.get('pad_x', 12)),
+                    pad_y=int(dp.get('pad_y', 8)), radius=int(dp.get('radius', 0)),
+                    border_width=int(dp.get('border_width', 0)), border_color=dp.get('border_color') or 'charcoal',
+                    shadow=dp.get('shadow') or {'enabled': False})
+        text_plate_png(tpl, spec, txt, png)
+        _add_plate(plates, png, int(dp.get('x', 0)) - int(dp.get('pad_x', 12)),
+                   int(dp.get('y', 0)) - int(dp.get('pad_y', 8)), 0.0, d)
+
     for o in tl['overlays']:
         if o['end'] <= s['start'] + 1e-6 or o['start'] >= s['start'] + d - 1e-6:
             continue
