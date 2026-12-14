@@ -1,7 +1,7 @@
 # 01 · Pursuit Vector — channel style brief
 
 **Handle (suggested):** `@pursuitvector`  ·  **Status:** active — 65 hafte supply
-**Lane (library themes):** pit / highway  ·  **Template:** `T05`  ·  **Voice:** James
+**Lane (library themes):** pit / highway  ·  **Template:** `T14`  ·  **Voice:** James
 **Thumbnail style:** `05-number`  ·  **Length:** 18.5 min
 
 ## Competitors (inhein home page par train karo)
@@ -23,4 +23,4 @@
 - `gun` clips sirf bina gore/respectful framing
 
 ## Supply
-368 A/B clips ≈ 61.3 hafte (1 video/hafta @ 6 clips)
+374 A/B clips ≈ 62.3 hafte (1 video/hafta @ 6 clips)

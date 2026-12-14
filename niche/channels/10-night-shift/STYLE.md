@@ -1,7 +1,7 @@
 # 10 · Night Shift — channel style brief
 
 **Handle (suggested):** `@nightshiftpursuit`  ·  **Status:** blocked — night 14 A/B (2.3 hafte)
-**Lane (library themes):** night / city  ·  **Template:** `T08`  ·  **Voice:** Adam
+**Lane (library themes):** night / city  ·  **Template:** `T23`  ·  **Voice:** Adam
 **Thumbnail style:** `07-outline`  ·  **Length:** 17.0 min
 
 ## Competitors (inhein home page par train karo)
@@ -23,4 +23,4 @@
 - `gun` clips sirf bina gore/respectful framing
 
 ## Supply
-15 A/B clips ≈ 2.5 hafte (1 video/hafta @ 6 clips)
+16 A/B clips ≈ 2.7 hafte (1 video/hafta @ 6 clips)

@@ -1,7 +1,7 @@
 # 04 · Stolen Plate — channel style brief
 
 **Handle (suggested):** `@stolenplate`  ·  **Status:** active — 21 hafte
-**Lane (library themes):** stolen  ·  **Template:** `T06`  ·  **Voice:** Liam
+**Lane (library themes):** stolen  ·  **Template:** `T20`  ·  **Voice:** Liam
 **Thumbnail style:** `06-band`  ·  **Length:** 17.0 min
 
 ## Competitors (inhein home page par train karo)
@@ -23,4 +23,4 @@
 - `gun` clips sirf bina gore/respectful framing
 
 ## Supply
-132 A/B clips ≈ 22.0 hafte (1 video/hafta @ 6 clips)
+133 A/B clips ≈ 22.2 hafte (1 video/hafta @ 6 clips)

@@ -1,7 +1,7 @@
 # 02 · Dust & Diesel — channel style brief
 
-**Handle (suggested):** `@dustanddiesel`  ·  **Status:** active — 20 hafte
-**Lane (library themes):** rural / crash  ·  **Template:** `T07`  ·  **Voice:** Brian
+**Handle (suggested):** `@dustanddiesel`  ·  **Status:** active — rural/dirt (T07 letterbox QA fail -> T03)
+**Lane (library themes):** rural / crash  ·  **Template:** `T13`  ·  **Voice:** Brian
 **Thumbnail style:** `04-pill`  ·  **Length:** 18.5 min
 
 ## Competitors (inhein home page par train karo)
@@ -23,4 +23,4 @@
 - `gun` clips sirf bina gore/respectful framing
 
 ## Supply
-121 A/B clips ≈ 20.2 hafte (1 video/hafta @ 6 clips)
+122 A/B clips ≈ 20.3 hafte (1 video/hafta @ 6 clips)

@@ -1,7 +1,7 @@
 # 09 · Bail Out — channel style brief
 
 **Handle (suggested):** `@bailout`  ·  **Status:** active — 9 hafte
-**Lane (library themes):** foot / gun  ·  **Template:** `T12`  ·  **Voice:** Sarah
+**Lane (library themes):** foot / gun  ·  **Template:** `T15`  ·  **Voice:** Sarah
 **Thumbnail style:** `08-stack-left`  ·  **Length:** 16.0 min
 
 ## Competitors (inhein home page par train karo)
@@ -23,4 +23,4 @@
 - `gun` clips sirf bina gore/respectful framing
 
 ## Supply
-57 A/B clips ≈ 9.5 hafte (1 video/hafta @ 6 clips)
+60 A/B clips ≈ 10.0 hafte (1 video/hafta @ 6 clips)

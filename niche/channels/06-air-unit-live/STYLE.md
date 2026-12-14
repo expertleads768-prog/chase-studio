@@ -1,7 +1,7 @@
 # 06 · Air Unit Live — channel style brief
 
 **Handle (suggested):** `@airunitlive`  ·  **Status:** blocked — air-support content kam (12 A/B) — aviation channels chahiye
-**Lane (library themes):** helicopter / night  ·  **Template:** `T10`  ·  **Voice:** Roger
+**Lane (library themes):** helicopter / night  ·  **Template:** `T19`  ·  **Voice:** Roger
 **Thumbnail style:** `03-top-line`  ·  **Length:** 16.0 min
 
 ## Competitors (inhein home page par train karo)
@@ -22,4 +22,4 @@
 - `gun` clips sirf bina gore/respectful framing
 
 ## Supply
-12 A/B clips ≈ 2.0 hafte (1 video/hafta @ 6 clips)
+17 A/B clips ≈ 2.8 hafte (1 video/hafta @ 6 clips)

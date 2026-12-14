@@ -1,7 +1,7 @@
 # 03 · Spike Response — channel style brief
 
 **Handle (suggested):** `@spikeresponse`  ·  **Status:** active — 6.5 hafte (limited)
-**Lane (library themes):** spike  ·  **Template:** `T01`  ·  **Voice:** George
+**Lane (library themes):** spike  ·  **Template:** `T18`  ·  **Voice:** George
 **Thumbnail style:** `05-number`  ·  **Length:** 17.0 min
 
 ## Competitors (inhein home page par train karo)
@@ -23,4 +23,4 @@
 - `gun` clips sirf bina gore/respectful framing
 
 ## Supply
-39 A/B clips ≈ 6.5 hafte (1 video/hafta @ 6 clips)
+40 A/B clips ≈ 6.7 hafte (1 video/hafta @ 6 clips)

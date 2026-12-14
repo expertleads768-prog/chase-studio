@@ -1,7 +1,7 @@
 # 07 · Wrong Way — channel style brief
 
 **Handle (suggested):** `@wrongwayfiles`  ·  **Status:** blocked — wrong-way 20 A/B (3.3 hafte)
-**Lane (library themes):** wrongway  ·  **Template:** `T03`  ·  **Voice:** Eric
+**Lane (library themes):** wrongway  ·  **Template:** `T17`  ·  **Voice:** Eric
 **Thumbnail style:** `09-circle`  ·  **Length:** 16.0 min
 
 ## Competitors (inhein home page par train karo)

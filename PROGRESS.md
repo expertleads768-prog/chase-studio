@@ -216,3 +216,14 @@
       **QA 8/8**, speech 98.3%. Folder: channels\10-Night-Shift\01. Six Chases That Only Happen After Dark\.
       **10/10 channels live**. Fix: T08 dip_color #000000 -> #12151C (fade se black frames aa rahe thay),
       T08 QA-safe. Total 13 videos, 72 clips used.
+
+- 14 Dec 19:35 — **Antigravity handover**: project registered (~/.gemini/projects.json -> chase-studio),
+      trusted workspaces (repo + media), brief START-HERE-ANTIGRAVITY.md, AGENTS.md/GEMINI.md,
+      launcher start-antigravity.ps1. Test: gy --project chase-studio -p ... -> PROJECT_OK, aur Antigravity ne
+      khud python tools\channels.py list chala kar 10 channels ka state bataya.
+- 14 Dec 20:30 — **template decision (owner ne kaha: khud kar do sab)**: channels ko naye templates diye —
+      01 T14 · 02 T13 · 03 T18 · 04 T20 · 05 T24 · 06 T19 · 07 T17 · 08 T21 · 09 T15 · 10 T23.
+      Thumbnail: real frame + layout (rules-safe) rakha, GPT-2 sirf branding art ke liye.
+- 14 Dec 20:40 — **channel 01 round 2**: 22-ch01-r2 — narration 1,688 words ready. Clips 3/6 download (baqi
+      YouTube 503), voice ai33 503 — retry loop background me chal raha hai. Voice/clips aate hi: clean_clips ->
+      case_info -> pack 18.4 -> build T14 -> QA -> finalize (03rd video of 01).

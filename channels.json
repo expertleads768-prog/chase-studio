@@ -7,7 +7,7 @@
    "pit",
    "highway"
   ],
-  "template": "T05",
+  "template": "T14",
   "voice": "James",
   "voice_id": "EkK5I93UQWFDigLMpZcX",
   "thumb": "05-number",
@@ -23,7 +23,7 @@
    "rural",
    "crash"
   ],
-  "template": "T03",
+  "template": "T13",
   "voice": "Brian",
   "voice_id": "nPczCjzI2devNBz1zQrb",
   "thumb": "04-pill",
@@ -38,7 +38,7 @@
   "lane": [
    "spike"
   ],
-  "template": "T01",
+  "template": "T18",
   "voice": "George",
   "voice_id": "JBFqnCBsd6RMkjVDRZzb",
   "thumb": "05-number",
@@ -53,7 +53,7 @@
   "lane": [
    "stolen"
   ],
-  "template": "T06",
+  "template": "T20",
   "voice": "Liam",
   "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
   "thumb": "06-band",
@@ -68,7 +68,7 @@
   "lane": [
    "motorcycle"
   ],
-  "template": "T11",
+  "template": "T24",
   "voice": "Chris",
   "voice_id": "iP95p4xoKVk53GoZ742B",
   "thumb": "01-hero-left",
@@ -84,7 +84,7 @@
    "helicopter",
    "night"
   ],
-  "template": "T10",
+  "template": "T19",
   "voice": "Roger",
   "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
   "thumb": "03-top-line",
@@ -99,7 +99,7 @@
   "lane": [
    "wrongway"
   ],
-  "template": "T03",
+  "template": "T17",
   "voice": "Eric",
   "voice_id": "cjVigY5qzO86Huf0OWal",
   "thumb": "09-circle",
@@ -115,7 +115,7 @@
    "multi",
    "city"
   ],
-  "template": "T09",
+  "template": "T21",
   "voice": "Callum",
   "voice_id": "N2lVS1w4EtoT3dr4eOWO",
   "thumb": "02-hero-right",
@@ -131,7 +131,7 @@
    "foot",
    "gun"
   ],
-  "template": "T12",
+  "template": "T15",
   "voice": "Sarah",
   "voice_id": "EXAVITQu4vr4xnSDxMaL",
   "thumb": "08-stack-left",
@@ -147,7 +147,7 @@
    "night",
    "city"
   ],
-  "template": "T08",
+  "template": "T23",
   "voice": "Adam",
   "voice_id": "pNInz6obpgDQGcFmaJgB",
   "thumb": "07-outline",

@@ -1,7 +1,7 @@
 # 08 · County Lines — channel style brief
 
 **Handle (suggested):** `@countylines`  ·  **Status:** blocked — multi/city 17 A/B (2.8 hafte)
-**Lane (library themes):** multi / city  ·  **Template:** `T09`  ·  **Voice:** Callum
+**Lane (library themes):** multi / city  ·  **Template:** `T21`  ·  **Voice:** Callum
 **Thumbnail style:** `02-hero-right`  ·  **Length:** 17.0 min
 
 ## Competitors (inhein home page par train karo)
