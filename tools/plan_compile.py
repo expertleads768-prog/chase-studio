@@ -26,6 +26,11 @@ END = 10.0
 HOOK = 22.0
 
 
+def pick_ids(rows, ids):
+    by = {r['video_id']: r for r in rows}
+    return [by[i] for i in ids if i in by]
+
+
 def pick(rows, theme, n, allow_armed=False):
     sel = [r for r in rows if theme in (r['themes'] or '').split('|')]
     if not allow_armed:      # owner rule / video 01: "shots fired" tone = drop (L_kgDYsWv_s)
@@ -56,6 +61,7 @@ def main():
     ap.add_argument('--minutes', type=float, default=22)
     ap.add_argument('--slug', default='')
     ap.add_argument('--allow-armed', action='store_true', help='gun/shots-fired clips bhi shamil karo')
+    ap.add_argument('--ids', default='', help='comma-separated video_ids (manual selection)')
     a = ap.parse_args()
 
     rows = [r for r in C.load_csv(C.INDEX) if not (r['used'] or '').strip() in ('1', 'True')
