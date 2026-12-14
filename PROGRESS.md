@@ -202,3 +202,8 @@
 - 14 Dec 14:45 — **PILOT 8 (channel 07 Wrong Way)**: 19-ch07-pilot — 18:02, 6 wrong-way cases, narration 51%,
       **QA 8/8**, speech 95.5%. Folder: channels\07-Wrong-Way\01. Six Wrong-Way Pursuits\.
       Note: case5 (California Bodycam, embed-disabled) -> Bodycam Raw Wisconsin (.329 BAC) se swap.
+
+- 14 Dec 15:15 — **channel 08 (County Lines) pipeline ready**: 20-ch08-pilot — 6 multi-agency cases (West Memphis->ASP
+      130 mph, Georgia handoff, Troop H 4 speeds, Ohio multi-state, AR bike county entry, WSP+King County air),
+      narration 1,674 words, clips downloaded. **Voice blocked**: ai33 HTTP 503 (3 tries over ~10 min).
+      Jab service wapas aaye: python tools\voice.py <proj> -> pack 18.4 -> render T09 -> QA -> finalize.
