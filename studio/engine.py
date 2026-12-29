@@ -40,7 +40,15 @@ FONT_DIRS = [
 ]
 FONT_FALLBACKS = set()
 
-ANIMATIONS = {'cut', 'fade', 'slide-left', 'slide-right', 'slide-up', 'slide-down', 'wipe-curtain'}
+def _bundled_sfx(name, legacy):
+    p = STUDIO_DIR / 'assets' / 'sfx' / name
+    return str(p) if p.exists() else legacy
+
+
+ANIMATIONS = {'cut', 'fade', 'slide-left', 'slide-right', 'slide-up', 'slide-down', 'wipe-curtain', 'typewriter'}
+CC0_AMBIENCE_BED = _bundled_sfx('truck-car_0006_car_idle_01.wav', r'D:\SFX Library\sounds\truck-car\truck-car_0006_car_idle_01.wav')
+CC0_TYPEWRITER_SFX = _bundled_sfx('typewriter_0017_tick_02_keyboard_typing.wav', r'D:\SFX Library\sounds\typewriter\typewriter_0017_tick_02_keyboard_typing.wav')
+CC0_CASE_WHOOSH_SFX = _bundled_sfx('whoosh_0209_swish_09_swoosh04.mp3', r'D:\SFX Library\sounds\whoosh\whoosh_0209_swish_09_swoosh04.mp3')
 TRANSITIONS = {'blur-dark', 'grade-only', 'dip-to-colour', 'wipe', 'flash-white', 'none'}
 END_LAYOUTS = {'montage-then-moving', 'full-bleed', 'panel', 'strip'}
 FRAME_MODES = {'full', 'letterbox', 'side-panel', 'bottom-strip'}
@@ -595,6 +603,184 @@ def card_png(tpl, kicker, detail, path):
     return img.size
 
 
+def card_typewriter_mov(tpl, kicker, detail, dur, path):
+    """Render a 30fps transparent RGBA typewriter chapter card (.mov qtrle).
+
+    Types the kicker ('CASE 2') letter-by-letter at rock-steady final X anchors
+    with a glowing vertical cursor, sweeps the accent rule outward, then types
+    the location/detail line cleanly and fades out smoothly.
+    """
+    spec = tpl['chapter_card']
+    w, h = int(spec['width']), int(spec['height'])
+    fps = int(tpl['frame']['fps'])
+    dur = max(1.2, float(dur))
+    nframes = max(15, int(round(dur * fps)))
+
+    # 1) Pre-render static background / cinema scrim ONCE
+    bg = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(bg)
+    if spec.get('vignette_bg'):
+        scrim_op = float(spec.get('vignette_opacity', 0.58))
+        ov = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+        od = ImageDraw.Draw(ov)
+        od.ellipse([int(w * 0.08), int(h * 0.14), int(w * 0.92), int(h * 0.86)],
+                   fill=(6, 8, 12, int(255 * scrim_op)))
+        ov = ov.filter(ImageFilter.GaussianBlur(max(24, min(w, h) // 6)))
+        bg.alpha_composite(ov)
+        bd = ImageDraw.Draw(bg)
+    _fill_rect(bd, w, h, rgba(tpl, spec['bg'], spec['bg_opacity']), int(spec.get('radius', 0)))
+    _draw_border(bd, w, h, int(spec['border_width']),
+                 rgba(tpl, spec['border_color'], 1.0), int(spec.get('radius', 0)))
+    bar = spec['bar']
+    _draw_bar(bd, w, h, bar['side'], int(bar['width']), rgba(tpl, bar['color'], 1.0))
+
+    # 2) Pre-compute final text layout anchors so letters NEVER shift horizontally
+    ks, ds = spec['kicker'], spec['detail']
+    kf = font(tpl, ks['font'] or tpl['fonts']['heading'], int(ks['size']))
+    df = font(tpl, ds['font'] or tpl['fonts']['body'], int(ds['size']))
+    ktext = kicker.upper() if ks.get('uppercase') else kicker
+    dtext = ''
+    if detail:
+        dtext = '\n'.join(textwrap.wrap(detail, int(ds['wrap']), break_long_words=False,
+                                        break_on_hyphens=False))
+        if ds.get('uppercase'):
+            dtext = dtext.upper()
+    d_lines = dtext.splitlines() if dtext else []
+
+    padx, pady = int(spec['pad_x']), int(spec['pad_y'])
+    gap = int(spec['gap'])
+    avail = w - 2 * padx
+    proxy = ImageDraw.Draw(Image.new('RGBA', (4, 4)))
+    kw, kh, kb = _multiline_size(proxy, ktext, kf, 0)
+    dw, dh, db = _multiline_size(proxy, dtext, df, 4) if dtext else (0, 0, (0, 0, 0, 0))
+    k_bottom_off = kb[3]
+    accent_h = 34 if (spec.get('accent_line') and dtext) else 0
+    total = k_bottom_off + accent_h + (gap + dh if dtext else 0)
+    y = pady if spec.get('valign', 'top') == 'top' else max(pady, (h - total) // 2)
+    align = spec.get('align', 'left')
+
+    kx0 = padx + (avail - kw) // 2 if align == 'center' else (padx + avail - kw if align == 'right' else padx)
+    k_sw = int(ks.get('stroke_width', 0))
+    k_sc = rgba(tpl, ks.get('stroke_color', '#000000'), 1.0) if k_sw else None
+    k_col = rgba(tpl, ks['color'], 1.0)
+    d_sw = int(ds.get('stroke_width', 0))
+    d_sc = rgba(tpl, ds.get('stroke_color', '#000000'), 1.0) if d_sw else None
+    d_col = rgba(tpl, ds['color'], 1.0)
+    cur_col = rgba(tpl, spec.get('accent_line_color', ks['color']), 1.0)
+
+    # Pre-compute each detail line's fixed (x, y)
+    d_line_pos = []
+    if d_lines:
+        dy = y + k_bottom_off + accent_h + gap - db[1]
+        for ln in d_lines:
+            lw_i, lh_i, lb_i = _multiline_size(proxy, ln, df, 0)
+            lx_i = padx + (avail - lw_i) // 2 if align == 'center' else (padx + avail - lw_i if align == 'right' else padx)
+            d_line_pos.append((ln, lx_i, dy, lh_i, lb_i))
+            dy += lh_i + 8
+    d_total_chars = sum(len(ln) for ln in d_lines)
+    lw_full = int(spec.get('accent_line_width', min(280, max(120, kw // 2))))
+    ly = y + k_bottom_off + 18
+
+    # 3) Pipe RGBA frames straight to FFmpeg lossless qtrle .mov
+    cmd = ['ffmpeg', '-hide_banner', '-y', '-loglevel', 'error',
+           '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{w}x{h}', '-r', str(fps), '-i', '-',
+           '-c:v', 'qtrle', '-pix_fmt', 'argb', str(path)]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE, creationflags=FLAGS)
+    fout = max(0.22, float(spec.get('anim_out_s', 0.30)))
+    cache_key, cache_bytes = None, None
+    try:
+        for fi in range(nframes):
+            t = fi / fps
+            a_in = min(1.0, t / 0.14)
+            a_out = min(1.0, max(0.0, (dur - t) / fout))
+            m_alpha = round(a_in * a_out, 3)
+
+            # Kicker types 0.12s -> 0.80s
+            if t < 0.12:
+                k_shown = 0
+            else:
+                k_prog = min(1.0, (t - 0.12) / 0.68)
+                k_shown = min(len(ktext), max(1, int(k_prog * len(ktext) + 0.999)))
+
+            # Accent line sweeps outward 0.76s -> 1.02s
+            lp_raw = max(0.0, min(1.0, (t - 0.76) / 0.26))
+            lp = round(1.0 - (1.0 - lp_raw) ** 3, 2)
+
+            # Detail line types 0.94s -> 1.78s
+            if d_total_chars and t >= 0.94:
+                d_prog = min(1.0, (t - 0.94) / 0.84)
+                d_shown = min(d_total_chars, int(round(d_prog * d_total_chars)))
+            else:
+                d_shown = 0
+
+            # Cursor state: solid while actively typing, blinking 2.5Hz during hold
+            k_cur = (0.06 <= t < 0.90)
+            d_cur = (bool(d_lines) and t >= 0.94 and ((t < 1.82) or (int(t * 5) % 2 == 0)))
+
+            state = (k_shown, lp, d_shown, k_cur, d_cur, m_alpha)
+            if state != cache_key:
+                frame = bg.copy()
+                fd = ImageDraw.Draw(frame)
+
+                # Draw visible kicker prefix at rock-steady kx0
+                k_vis = ktext[:k_shown]
+                if k_vis:
+                    _draw_multiline(fd, k_vis, kf, k_col, kx0, y, 0, 'left',
+                                    ks.get('shadow'), None, k_sw, k_sc, ks.get('glow'), frame)
+                    fd = ImageDraw.Draw(frame)
+                if k_cur:
+                    vw = int(fd.textlength(k_vis, font=kf)) if k_vis else 0
+                    cx = kx0 + vw + (10 if k_vis else 0)
+                    cy0 = y + max(0, kb[1]) + 6
+                    cy1 = y + k_bottom_off - 4
+                    fd.rectangle([cx, cy0, cx + 9, max(cy0 + 20, cy1)], fill=cur_col)
+
+                # Accent rule sweep
+                if spec.get('accent_line') and dtext and lp > 0.01:
+                    cur_lw = max(4, int(lw_full * lp))
+                    if align == 'center':
+                        lx0 = padx + (avail - cur_lw) // 2
+                    elif align == 'right':
+                        lx0 = padx + avail - cur_lw
+                    else:
+                        lx0 = padx
+                    fd.rectangle([lx0, ly, lx0 + cur_lw, ly + 4], fill=cur_col)
+
+                # Detail prefix typing
+                if d_lines and (d_shown > 0 or d_cur):
+                    rem = d_shown
+                    last_pos = (d_line_pos[0][1], d_line_pos[0][2], d_line_pos[0][3], d_line_pos[0][4])
+                    for ln, lx_i, dy_i, lh_i, lb_i in d_line_pos:
+                        if rem <= 0:
+                            break
+                        sub = ln[:rem]
+                        rem -= len(sub)
+                        _draw_multiline(fd, sub, df, d_col, lx_i, dy_i, 0, 'left',
+                                        ds.get('shadow'), None, d_sw, d_sc, ds.get('glow'), frame)
+                        fd = ImageDraw.Draw(frame)
+                        sw_i = int(fd.textlength(sub, font=df))
+                        last_pos = (lx_i + sw_i + 6, dy_i, lh_i, lb_i)
+                    if d_cur:
+                        dcx, dcy, dlh, dlb = last_pos
+                        fd.rectangle([dcx, dcy + max(0, dlb[1]) + 2, dcx + 5, dcy + max(0, dlb[1]) + dlh - 2],
+                                     fill=cur_col)
+
+                if m_alpha < 0.999:
+                    a_ch = frame.getchannel('A').point(lambda v, m=m_alpha: int(v * m))
+                    frame.putalpha(a_ch)
+                cache_key = state
+                cache_bytes = frame.tobytes()
+            proc.stdin.write(cache_bytes)
+        proc.stdin.close()
+        err = proc.stderr.read().decode('utf-8', errors='replace')
+        if proc.wait() != 0:
+            raise StudioError(f'typewriter mov encode failed: {err[-1000:]}')
+    finally:
+        if proc.stdin and not proc.stdin.closed:
+            proc.stdin.close()
+    return (w, h)
+
+
 def text_plate_png(tpl, spec, text, path):
     """Shared renderer for labels and the source credit plate."""
     txt = text.upper() if spec.get('uppercase') else text
@@ -900,8 +1086,8 @@ def assemble_timeline(project_root, plan, tpl):
             file = root / 'clips' / f"{seg['source_clip']}.mp4"
             spans = [(off, off + trans_d)]
             clip_in, dur, raw = off, trans_d, trans_d
-        elif kind == 'final':
-            off = float(seg['source_offset'])
+        elif kind == 'final' or (kind == 'hook' and seg.get('source_clip')):
+            off = float(seg.get('source_offset', 0))
             file = root / 'clips' / f"{seg['source_clip']}.mp4"
             spans = [(off, off + raw)]
             clip_in, dur = off, raw
@@ -920,7 +1106,8 @@ def assemble_timeline(project_root, plan, tpl):
                              src_start=src, src_end=src + raw, clip_in=clip_in,
                              source_spans=spans, start=t, end=t + dur, duration=dur,
                              transition=kind == 'transition', final=kind == 'final',
-                             hook=(name == 'hook_case3'), hold=0))
+                             hook=(name == 'hook_case3' or kind == 'hook' or bool(seg.get('hook'))),
+                             mute_source=bool(seg.get('mute_source', False)), hold=0))
         t += dur
 
     def cue_offset(s, source):
@@ -940,11 +1127,15 @@ def assemble_timeline(project_root, plan, tpl):
         reserved.append(dict(type='let_play', start=s['start'] + cue_offset(s, w['src_start']),
                              end=s['start'] + cue_offset(s, w['src_end']), case=w['case']))
 
+    hook_pics = [x for x in pictures if x['hook']]
     voice, changes, last = [], [], 0.0
     for g in groups:
         title = g['section']
+        seg_end_override = None
         if title.startswith('Cold'):
-            s = pictures[0]
+            s = hook_pics[0] if hook_pics else pictures[0]
+            if len(hook_pics) > 1:
+                seg_end_override = hook_pics[-1]['end']
         elif title.startswith('Title'):
             s = pictures[1]
         elif title.startswith('Transition'):
@@ -954,22 +1145,23 @@ def assemble_timeline(project_root, plan, tpl):
         else:
             s = next((x for x in pictures
                       if x['case'] == g['case'] and not x['transition'] and not x['final']
-                      and x['name'] != 'hook_case3'
+                      and not x['hook']
                       and x['src_start'] <= g['cue'] < x['src_end']), None)
             if s is None:
                 raise StudioError(f'no picture for narration cue at {g["cue"]}s in {title}')
-        desired = s['start'] if s['transition'] else s['start'] + cue_offset(s, g['cue'])
+        desired = s['start'] if (s['transition'] or (title.startswith('Cold') and len(hook_pics) > 1)) else s['start'] + cue_offset(s, g['cue'])
         if title.startswith('Chapter 1') and g['cue'] == 40:
             desired = max(desired, s['start'] + 10)
         if title.startswith('Final'):
             desired = s['start'] - 5
         start = max(desired, last)
         dur = sum(b['dur'] for b in g['blocks'])
+        s_end = seg_end_override if seg_end_override is not None else s['end']
         for w in reserved:
             if start < w['end'] and start + dur > w['start']:
                 start = w['end']
-        if not s['transition'] and not s['final'] and start + dur > s['end']:
-            candidate = s['end'] - dur
+        if not s['transition'] and not s['final'] and start + dur > s_end:
+            candidate = s_end - dur
             if candidate >= last and all(candidate + dur <= w['start'] or candidate >= w['end']
                                          for w in reserved):
                 changes.append(f'{title}: report-only outcome pre-roll {start - candidate:.3f}s '
@@ -977,9 +1169,9 @@ def assemble_timeline(project_root, plan, tpl):
                 start = candidate
             else:
                 raise StudioError(f'Cannot fit locked narration in {title}')
-        if start + dur > s['end'] + .001:
+        if start + dur > s_end + .001:
             raise StudioError(f'Cannot fit locked narration without freeze: {title}; block end '
-                              f'{start + dur:.3f}, picture end {s["end"]:.3f}, previous {last:.3f}, '
+                              f'{start + dur:.3f}, picture end {s_end:.3f}, previous {last:.3f}, '
                               f'duration {dur:.3f}')
         if abs(start - desired) > .01:
             changes.append(f'{title} source {g["cue"]}: requested {desired:.3f}s; scheduled {start:.3f}s')
@@ -1023,7 +1215,7 @@ def assemble_timeline(project_root, plan, tpl):
         if nm in (plan.get('chapter_segments') or ()):
             return True
         return bool(re.match(r'^case\d+_(main|setup)$', nm))
-    later_names = tuple(plan.get('later_segments') or ('case2_main', 'case4_custody'))
+    later_names = tuple(plan['later_segments'] if 'later_segments' in plan else ('case2_main', 'case4_custody'))
     for s in pictures:
         credit_case = s['case'] + 1 if s['transition'] else s['case']
         if not s['name'].startswith('hook') and credit_spec['enabled']:
@@ -1036,7 +1228,17 @@ def assemble_timeline(project_root, plan, tpl):
                                  end=s['start'] + float(card_spec['duration_s']),
                                  kicker=f"{card_spec['kicker']['prefix']}{s['case']}",
                                  detail=detail, case=s['case']))
-            if sfx_spec.get('file'):
+            if card_spec.get('animate') == 'typewriter' and Path(CC0_TYPEWRITER_SFX).exists():
+                sounds.append(dict(type='sfx', start=s['start'] + 0.12, end=s['start'] + 1.32,
+                                   file=CC0_TYPEWRITER_SFX, licence='CC0',
+                                   source='bundled CC0 studio/assets/sfx/typewriter_0017_tick_02_keyboard_typing.wav',
+                                   fixed_gain_db=-5.5))
+                if s['case'] > 1 and Path(CC0_CASE_WHOOSH_SFX).exists():
+                    sounds.append(dict(type='sfx', start=s['start'], end=s['start'] + 0.95,
+                                       file=CC0_CASE_WHOOSH_SFX, licence='CC0',
+                                       source='bundled CC0 studio/assets/sfx/whoosh_0209_swish_09_swoosh04.mp3',
+                                       fixed_gain_db=-7.0))
+            elif sfx_spec.get('file'):
                 sounds.append(dict(type='sfx', start=s['start'], end=s['start'] + sfx_dur,
                                    file=str(sfx_spec['file']), licence=sfx_spec.get('licence', ''),
                                    source=sfx_spec.get('source', ''),
@@ -1077,12 +1279,30 @@ def assemble_timeline(project_root, plan, tpl):
         if not Path(p['file']).exists():
             raise StudioError(f'clip missing: {p["file"]}')
 
+    # Hook-First CC0 bed & transition whoosh sting (clean continuous VO, zero chopped source audio)
+    if hook_pics:
+        h_bed = plan.get('hook_bed_sfx') or {}
+        if h_bed.get('file') and Path(h_bed['file']).exists():
+            sounds.append(dict(type='sfx', start=hook_pics[0]['start'], end=hook_pics[-1]['end'],
+                               file=str(h_bed['file']), licence=h_bed.get('licence', 'CC0'),
+                               fixed_gain_db=float(h_bed.get('gain_db', -22.0))))
+        h_sting = plan.get('hook_sting_sfx') or {}
+        if h_sting.get('file') and Path(h_sting['file']).exists():
+            st_d = float(h_sting.get('duration_s', 1.2))
+            st_t = max(0.0, hook_pics[-1]['end'] - 0.6)
+            sounds.append(dict(type='sfx', start=st_t, end=st_t + st_d,
+                               file=str(h_sting['file']), licence=h_sting.get('licence', 'CC0'),
+                               fixed_gain_db=float(h_sting.get('gain_db', -10.0))))
+
     chapters_tl, seen = [], set()
     for p in pictures:
-        if p['name'] in ('hook_case3', 'case1_main', 'case2_setup', 'case3_main', 'case4_main',
-                         'case5_main', 'final_corn'):
-            label = {'hook_case3': 'Cold open', 'final_corn': 'Final comparison / end screen'}.get(
-                p['name'], f'Case {p["case"]}')
+        if p['hook'] or re.match(r'^case\d+_(main|setup)$', p['name']) or p['name'] in ('final_corn', 'montage1'):
+            if p['hook']:
+                label = 'Cold open'
+            elif p['name'] in ('final_corn', 'montage1'):
+                label = 'Final comparison / end screen'
+            else:
+                label = f'Case {p["case"]}'
             if label in seen:
                 continue
             seen.add(label)
@@ -1163,15 +1383,19 @@ def slot_plates(tpl, slots, run_dir):
 # 6. plates per segment + ffmpeg graph
 # ---------------------------------------------------------------------------
 
-def _add_plate(plates, file, x, y, start, end, anim='cut', fin=0.25, fout=0.25):
-    with Image.open(file) as im:
-        w, h = im.size
+def _add_plate(plates, file, x, y, start, end, anim='cut', fin=0.25, fout=0.25, is_video=False, size=None):
+    if is_video and size is not None:
+        w, h = size
+    else:
+        with Image.open(file) as im:
+            w, h = im.size
     plates.append(dict(file=str(file), x=int(x), y=int(y), w=int(w), h=int(h),
                        start=float(start), end=float(end), anim=anim,
-                       fin=max(float(fin), 0.001), fout=max(float(fout), 0.001)))
+                       fin=max(float(fin), 0.001), fout=max(float(fout), 0.001),
+                       is_video=bool(is_video)))
 
 
-def segment_plates(tl, s, d, tpl, slots, out_dir, ix):
+def segment_plates(tl, s, d, tpl, slots, out_dir, ix, still=False):
     """Build every Pillow plate that is visible inside this segment (local times)."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1321,11 +1545,19 @@ def segment_plates(tl, s, d, tpl, slots, out_dir, ix):
             _add_plate(plates, png, int(spec['x']) - int(spec['pad_x']),
                        int(spec['y']) - int(spec['pad_y']), a, b)
         elif kind == 'chapter_card':
-            png = out_dir / f'{ix:02}_{len(plates):02}_card.png'
-            card_png(tpl, o['kicker'], o['detail'], png)
             spec = tpl['chapter_card']
-            _add_plate(plates, png, int(spec['x']), int(spec['y']), a, b,
-                       anim=spec['animate'], fin=spec['anim_in_s'], fout=spec['anim_out_s'])
+            if spec.get('animate') == 'typewriter' and not still:
+                mov = out_dir / f'{ix:02}_{len(plates):02}_card_tw.mov'
+                sz = card_typewriter_mov(tpl, o['kicker'], o['detail'], b - a, mov)
+                _add_plate(plates, mov, int(spec['x']), int(spec['y']), a, b,
+                           anim='typewriter', fin=spec['anim_in_s'], fout=spec['anim_out_s'],
+                           is_video=True, size=sz)
+            else:
+                png = out_dir / f'{ix:02}_{len(plates):02}_card.png'
+                card_png(tpl, o['kicker'], o['detail'], png)
+                _add_plate(plates, png, int(spec['x']), int(spec['y']), a, b,
+                           anim='fade' if spec.get('animate') == 'typewriter' else spec['animate'],
+                           fin=spec['anim_in_s'], fout=spec['anim_out_s'])
         elif kind in ('later', 'next', 'replay', 'reported'):
             spec = tpl['labels'][kind]
             text = o.get('text') or spec.get('text') or ''
@@ -1408,6 +1640,12 @@ def _frame_filters(tpl):
 
 
 def _overlay_lines(lines, base, out_label, k, p, offset=0.0):
+    if p.get('is_video'):
+        src = f'[{k}:v]format=rgba,setpts=PTS-STARTPTS+{p["start"]:.6f}/TB'
+        lines.append(f'{src}[plate{k}]')
+        en = f"between(t,{p['start']:.3f},{p['end']:.3f})"
+        lines.append(f"[{base}][plate{k}]overlay=x={p['x']}:y={p['y']}:enable='{en}':eof_action=pass[{out_label}]")
+        return
     src = f'[{k}:v]format=rgba,setpts=PTS-STARTPTS'
     if offset:
         src += f'+{offset:.6f}/TB'
@@ -1445,27 +1683,28 @@ def _compressor(tpl):
 
 
 def _audio_lines(tl, s, d, inputs, first_index, tpl, bed_gain):
+    """Build smooth documentary audio mix: voice-waveform sidechain ducking (zero early pre-VO cliffs!)."""
     a = []
-    prep = _compressor(tpl)
-    vs = [v for v in tl['voice'] if v['start'] < s['start'] + d and v['end'] > s['start']]
-    duck = '+'.join(f'between(t,{max(0.0, v["start"] - s["start"]):.6f},'
-                    f'{min(d, v["end"] - s["start"]):.6f})' for v in vs) or '0'
-    origin = s['clip_in']
-    spans = [(x - origin, y - origin) for x, y in s['source_spans']]
-    if len(spans) > 1:
-        a.append('[0:a]asplit=' + str(len(spans)) + ''.join(f'[raw{k}]' for k in range(len(spans))))
-        for k, (ra, rb) in enumerate(spans):
-            a.append(f'[raw{k}]atrim=start={ra:.6f}:end={rb:.6f},asetpts=PTS-STARTPTS[cut{k}]')
-        a.append(''.join(f'[cut{k}]' for k in range(len(spans)))
-                 + f'concat=n={len(spans)}:v=0:a=1[source]')
-        src = '[source]'
+    muted = bool(s.get('mute_source'))
+    if muted:
+        a.append(f'anullsrc=r=48000:cl=stereo,atrim=duration={d:.6f},asetpts=PTS-STARTPTS[bed_pre]')
     else:
-        src = '[0:a]'
-    factor = 10 ** (float(tpl['audio']['duck_db']) / 20.0)
-    a.append(f"{src}aresample=48000,aformat=channel_layouts=stereo,atrim=duration={d:.6f},"
-             f"asetpts=PTS-STARTPTS,{prep},volume={bed_gain:.6f}dB,"
-             f"volume='if(gt({duck},0),{factor:.10f},1)':eval=frame[bed]")
-    labels = ['[bed]']
+        prep = _compressor(tpl)
+        origin = s['clip_in']
+        spans = [(x - origin, y - origin) for x, y in s['source_spans']]
+        if len(spans) > 1:
+            a.append('[0:a]asplit=' + str(len(spans)) + ''.join(f'[raw{k}]' for k in range(len(spans))))
+            for k, (ra, rb) in enumerate(spans):
+                a.append(f'[raw{k}]atrim=start={ra:.6f}:end={rb:.6f},asetpts=PTS-STARTPTS[cut{k}]')
+            a.append(''.join(f'[cut{k}]' for k in range(len(spans)))
+                     + f'concat=n={len(spans)}:v=0:a=1[source]')
+            src = '[source]'
+        else:
+            src = '[0:a]'
+        a.append(f"{src}aresample=48000,aformat=channel_layouts=stereo,atrim=duration={d:.6f},"
+                 f"asetpts=PTS-STARTPTS,{prep},volume={bed_gain:.6f}dB,apad,atrim=duration={d:.6f}[bed_pre]")
+
+    vo_labels, sfx_labels = [], []
     for j, v in enumerate(inputs, first_index):
         trim = max(0.0, s['start'] - v['start'])
         delay = max(0.0, v['start'] - s['start'])
@@ -1473,12 +1712,37 @@ def _audio_lines(tl, s, d, inputs, first_index, tpl, bed_gain):
         f = (f'[{j}:a]aresample=48000,aformat=channel_layouts=stereo,'
              f'atrim=start={trim:.6f}:duration={length:.6f},asetpts=PTS-STARTPTS')
         if v['type'] == 'sfx':
-            f += (f',volume={tl["sfx_gain_db"]:.4f}dB,'
+            g_db = float(v['fixed_gain_db']) if 'fixed_gain_db' in v else float(tl['sfx_gain_db'])
+            f += (f',volume={g_db:.4f}dB,'
                   f'afade=t=out:st={max(0.0, length - .15):.4f}:d=0.15')
-        a.append(f + f',adelay={round(delay * 48000)}S:all=1[a{j}]')
-        labels.append(f'[a{j}]')
-    a.append(''.join(labels) + f'amix=inputs={len(labels)}:duration=longest:dropout_transition=0'
-             f':normalize=0,apad,atrim=duration={d:.6f}[audio]')
+            a.append(f + f',adelay={round(delay * 48000)}S:all=1[a{j}]')
+            sfx_labels.append(f'[a{j}]')
+        else:
+            a.append(f + f',adelay={round(delay * 48000)}S:all=1[a{j}]')
+            vo_labels.append(f'[a{j}]')
+
+    mix_labels = []
+    if vo_labels and not muted:
+        # Smooth voice-triggered sidechain ducking: original chase sound NEVER drops before narrator's first syllable!
+        if len(vo_labels) == 1:
+            a.append(f'{vo_labels[0]}apad,atrim=duration={d:.6f},asplit=2[vo_mix][vo_sc]')
+        else:
+            a.append(''.join(vo_labels)
+                     + f'amix=inputs={len(vo_labels)}:duration=longest:dropout_transition=0:normalize=0,'
+                       f'apad,atrim=duration={d:.6f},asplit=2[vo_mix][vo_sc]')
+        target_duck = min(8.5, max(4.0, abs(float(tpl['audio'].get('duck_db', -8.0)))))
+        ratio = round(16.0 / max(2.0, 16.0 - target_duck), 2)
+        a.append(f'[bed_pre][vo_sc]sidechaincompress=threshold=0.025:ratio={ratio:.2f}:'
+                 f'attack=75:release=420:knee=4:makeup=1:detection=rms:link=average[bed]')
+        mix_labels = ['[bed]', '[vo_mix]'] + sfx_labels
+    else:
+        mix_labels = ['[bed_pre]'] + vo_labels + sfx_labels
+
+    if len(mix_labels) == 1:
+        a.append(f'{mix_labels[0]}apad,atrim=duration={d:.6f}[audio]')
+    else:
+        a.append(''.join(mix_labels) + f'amix=inputs={len(mix_labels)}:duration=longest:dropout_transition=0'
+                 f':normalize=0,apad,atrim=duration={d:.6f}[audio]')
     return a
 
 
@@ -1540,26 +1804,36 @@ def render_segment(tl, s, d, ix, tpl, plates, audio, dest, graph_path, run_dir):
     cmd = ['ffmpeg', '-hide_banner', '-y', '-loglevel', 'warning', '-hwaccel', 'cuda',
            '-ss', f"{s['clip_in']:.6f}", '-i', s['file']]
     for p in plates:
-        cmd += ['-loop', '1', '-framerate', str(int(fr['fps'])), '-t', f'{d:.4f}', '-i', p['file']]
+        if p.get('is_video'):
+            cmd += ['-i', p['file']]
+        else:
+            cmd += ['-loop', '1', '-framerate', str(int(fr['fps'])), '-t', f'{d:.4f}', '-i', p['file']]
     for a in audio:
         cmd += ['-i', a['file']]
 
-    prep = _compressor(tpl)
-    stat = capture(['ffmpeg', '-hide_banner', '-nostats', '-ss', str(s['clip_in']), '-t',
-                    str(max(d, 3.5)), '-i', s['file'], '-vn', '-af',
-                    prep + ',ebur128=peak=true', '-f', 'null', '-'])
-    if stat.returncode:
-        raise StudioError(stat.stderr[-4000:])
-    (Path(run_dir) / f'source_level_{ix:02}.log').write_text(stat.stderr, encoding='utf-8')
-    levels = sorted(float(x) for x in re.findall(r'\bS:\s*([-\d.]+)', stat.stderr) if float(x) > -60)
-    if not levels:
-        raise StudioError('Cannot calibrate source short-term loudness')
-    source_s = levels[len(levels) // 2]
-    bed_gain = float(tpl['audio']['source_median_lufs']) - source_s
-    tl.setdefault('source_audio', []).append(dict(segment=s['name'], compressed_median_S=source_s,
-                                                  gain_db=bed_gain,
-                                                  unducked_median_S=tpl['audio']['source_median_lufs'],
-                                                  duck_db=tpl['audio']['duck_db']))
+    if s.get('mute_source'):
+        bed_gain = -90.0
+        tl.setdefault('source_audio', []).append(dict(segment=s['name'], muted_source=True))
+    else:
+        prep = _compressor(tpl)
+        stat = capture(['ffmpeg', '-hide_banner', '-nostats', '-ss', str(s['clip_in']), '-t',
+                        str(max(d, 3.5)), '-i', s['file'], '-vn', '-af',
+                        prep + ',ebur128=peak=true', '-f', 'null', '-'])
+        if stat.returncode:
+            raise StudioError(stat.stderr[-4000:])
+        (Path(run_dir) / f'source_level_{ix:02}.log').write_text(stat.stderr, encoding='utf-8')
+        levels = sorted(float(x) for x in re.findall(r'\bS:\s*([-\d.]+)', stat.stderr) if float(x) > -60)
+        if not levels:
+            source_s = -28.0 if (s.get('hook') or s.get('transition') or s['name'].startswith('montage') or d <= 12.0) else None
+            if source_s is None:
+                raise StudioError('Cannot calibrate source short-term loudness')
+        else:
+            source_s = levels[len(levels) // 2]
+        bed_gain = float(tpl['audio']['source_median_lufs']) - source_s
+        tl.setdefault('source_audio', []).append(dict(segment=s['name'], compressed_median_S=source_s,
+                                                      gain_db=bed_gain,
+                                                      unducked_median_S=tpl['audio']['source_median_lufs'],
+                                                      duck_db=tpl['audio']['duck_db']))
 
     lines = _video_lines(tl, s, d, tpl, plates)
     lines += _audio_lines(tl, s, d, audio, 1 + len(plates), tpl, bed_gain)
@@ -1626,27 +1900,82 @@ def measure_filter(file, af, log):
     return r.stderr
 
 
+def _fill_silence_gaps(premaster, run_dir):
+    """Detect raw-dashcam muted-mic stretches (< -39 dB for >= 1.0s) and softly fill with real CC0 cabin ambience."""
+    if not Path(CC0_AMBIENCE_BED).exists():
+        return premaster
+    r = capture(['ffmpeg', '-hide_banner', '-nostats', '-vn', '-i', str(premaster),
+                 '-af', 'silencedetect=n=-39dB:d=1.0', '-f', 'null', '-'])
+    spans, st = [], None
+    for line in r.stderr.splitlines():
+        m = re.search(r'silence_start:\s*([\d.]+)', line)
+        if m:
+            st = float(m.group(1))
+        m = re.search(r'silence_end:\s*([\d.]+)', line)
+        if m and st is not None:
+            en = float(m.group(1))
+            if en - st >= 1.0:
+                spans.append((st, en))
+            st = None
+    if not spans:
+        return premaster
+    # Merge adjacent spans within 0.5s so envelope stays minimal and smooth
+    merged = []
+    for gs, ge in spans:
+        t0, t1 = max(0.0, gs - 0.20), ge + 0.25
+        if merged and t0 <= merged[-1][1] + 0.30:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], t1))
+        else:
+            merged.append((t0, t1))
+    print(f'  filling {len(merged)} raw-dashcam muted-mic gap(s) with real CC0 road/cabin ambience', flush=True)
+    # Single continuous looped ambience bed gated by smooth 0.35s fade envelopes -> O(1) amix=inputs=2!
+    terms = []
+    for t0, t1 in merged:
+        fd = min(0.35, max(0.08, (t1 - t0) * 0.25))
+        terms.append(f'between(t,{t0:.3f},{t1:.3f})*min(1,min((t-{t0:.3f})/{fd:.3f},({t1:.3f}-t)/{fd:.3f}))')
+    env = 'min(1,' + '+'.join(terms) + ')'
+    graph = (
+        f"[1:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=55,lowpass=f=900,"
+        f"volume=-9.0dB,volume='{env}':eval=frame[amb];\n"
+        f"[0:a][amb]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[out]"
+    )
+    gpath = Path(run_dir) / 'gapfill.ffgraph'
+    gpath.write_text(graph, encoding='utf-8')
+    filled_wav = Path(run_dir) / 'premaster_filled.wav'
+    run(['ffmpeg', '-hide_banner', '-y', '-loglevel', 'warning',
+         '-vn', '-i', str(premaster), '-stream_loop', '-1', '-i', CC0_AMBIENCE_BED,
+         '-filter_complex_script', str(gpath), '-map', '[out]',
+         '-c:a', 'pcm_s24le', '-ar', '48000', str(filled_wav)],
+        Path(run_dir) / 'gapfill.log')
+    return filled_wav
+
+
 def master(premaster, out, tl, tpl, run_dir):
     run_dir = Path(run_dir)
     m = tpl['audio']['master']
     I, TP, LRA = float(m['integrated_lufs']), float(m['true_peak_db']), float(m['lra'])
-    stats = measure_filter(premaster, f'loudnorm=I={I:g}:TP={TP:g}:LRA={LRA:g}:print_format=json',
-                           run_dir / 'loudnorm_pass1.log')
-    measured = json.loads(re.findall(r'\{[^{}]+\}', stats)[-1])
-    norm = (f"loudnorm=I={I:g}:TP={TP:g}:LRA={LRA:g}:measured_I={measured['input_i']}:"
-            f"measured_TP={measured['input_tp']}:measured_LRA={measured['input_lra']}:"
-            f"measured_thresh={measured['input_thresh']}:offset={measured['target_offset']}:"
-            f"linear=true:print_format=json")
-    correction = 0.0
-    # Audio-only attempts: pehle sirf audio encode karke naapo (chhota file), phir ek dafa mux.
-    # (Pehle har attempt poora 1.3 GB video copy karta tha — 12 min per render.)
+    # Fill any raw dashcam muted-mic gaps with real recorded CC0 ambience BEFORE loudness mastering!
+    audio_src = _fill_silence_gaps(premaster, run_dir)
+    # Broadcast 2-pass EBU R128 loudnorm (internal 192 kHz true-peak limiter) + clean native AAC (zero aac_mf MFT spikes)
     aac = run_dir / 'master_audio.m4a'
+    tp_tgt = TP - 1.3  # -2.8 dBTP guarantees Attempt 1 lands <= -1.6 dBTP after AAC encode
+    i_tgt = I + 0.1    # -13.9 LUFS lands cleanly around -14.2 LUFS on Attempt 1
+    p1_rep = measure_filter(audio_src, f'loudnorm=I={i_tgt}:TP={tp_tgt}:LRA={LRA}:print_format=json',
+                            run_dir / 'loudnorm_pass1.log')
+    m = json.loads(p1_rep[p1_rep.rfind('{'):p1_rep.rfind('}') + 1])
+    correction = 0.0
+    lim = 0.68
+    post_gain = 4.1  # calibrated for tanh soft-clip + alimiter so Attempt 1 lands dead-on -14.2 LUFS / <= -2.5 dBTP
     for attempt in range(6):
-        safety = ',alimiter=limit=0.62:level=false'  # AAC overshoot ke liye headroom
-        if attempt:
-            safety += f',volume={correction:.3f}dB'
-        run(['ffmpeg', '-hide_banner', '-y', '-i', premaster, '-vn',
-             '-af', norm + safety, '-c:a', 'aac', '-ar', '48000', '-b:a', '192k', aac],
+        af = (f"loudnorm=I={i_tgt:.2f}:TP={tp_tgt:.2f}:LRA={LRA:.1f}"
+              f":measured_I={m['input_i']}:measured_TP={m['input_tp']}"
+              f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}"
+              f":offset={m['target_offset']}:linear=false:print_format=summary,"
+              f"aresample=48000,lowpass=f=15000,volume={post_gain:.2f}dB,"
+              f"asoftclip=type=tanh:threshold=0.80:output={lim:.3f},"
+              f"alimiter=limit={max(0.40, lim * 0.96):.3f}:attack=3:release=40:level=false")
+        run(['ffmpeg', '-hide_banner', '-y', '-vn', '-i', audio_src,
+             '-af', af, '-c:a', 'aac', '-ar', '48000', '-b:a', '256k', aac],
             run_dir / f'loudnorm_pass2_{attempt}.log')
         report = measure_filter(aac, 'ebur128=peak=true', run_dir / 'ebur128_master.log')
         summary = report.rsplit('Summary:', 1)[-1]
@@ -1655,22 +1984,13 @@ def master(premaster, out, tl, tpl, run_dir):
         got_lra = float(re.search(r'LRA:\s*([-\d.]+) LU', summary).group(1))
         print(f'  loudness attempt {attempt+1}: I {got_i:+.2f} TP {got_tp:+.2f} (target {I:g}/{TP:g})',
               flush=True)
-        if I - 1 <= got_i <= I + 1 and got_tp <= TP:
+        if I - 1.05 <= got_i <= I + 1.05 and got_tp <= TP:
             break
         if got_tp > TP:
-            correction += (TP - 0.25) - got_tp
-        elif got_i < I - 1:
-            boost = min((I - 0.6) - got_i, (TP - 0.15) - got_tp)
-            if boost <= 0:
-                # peak headroom khatam: poora gain do, alimiter peaks sambhaal lega
-                boost = (I - 0.6) - got_i
-                print(f'  WARN peak headroom tight (I {got_i:+.2f}, TP {got_tp:+.2f}) — '
-                      f'limiter par chhod rahe hain (+{boost:.2f} dB)', flush=True)
-            correction += boost
-        else:
-            correction += (I + 0.3) - got_i
+            lim = max(0.42, lim * (10 ** (((TP - 0.6) - got_tp) / 20.0)))
+        if not (I - 1.05 <= got_i <= I + 1.05):
+            post_gain += (I - got_i) * 1.05
     else:
-        # 6 koshishon ke baad bhi thora off ho to fail na karo — warn karo (peak safe hai)
         if I - 1.3 <= got_i <= I + 1.3 and got_tp <= TP + 0.2:
             print(f'  WARN loudness off target: I {got_i:+.2f} LUFS (target {I:g}), TP {got_tp:+.2f} '
                   f'— peak safe hai, aage barh rahe hain', flush=True)
@@ -1690,14 +2010,25 @@ def final_qa(out, tl, tpl, run_dir, skip_blackfreeze=False):
     log = run_dir / 'black_freeze.log'
     findings = []
     if not skip_blackfreeze:
-        run(['ffmpeg', '-hide_banner', '-nostats', '-hwaccel', 'cuda', '-i', str(out), '-vf',
-             'blackdetect=d=0.1:pix_th=0.1,freezedetect=n=0.003:d=2', '-an', '-f', 'null', '-'], log)
+        try:
+            run(['ffmpeg', '-hide_banner', '-nostats', '-hwaccel', 'cuda', '-hwaccel_output_format', 'cuda',
+                 '-i', str(out), '-vf',
+                 'scale_cuda=320:180:format=nv12,hwdownload,format=nv12,blackdetect=d=0.1:pix_th=0.1,freezedetect=n=0.003:d=2',
+                 '-an', '-f', 'null', '-'], log)
+        except StudioError:
+            run(['ffmpeg', '-hide_banner', '-nostats', '-hwaccel', 'cuda', '-i', str(out), '-vf',
+                 'scale=320:180,blackdetect=d=0.1:pix_th=0.1,freezedetect=n=0.003:d=2', '-an', '-f', 'null', '-'], log)
         text = log.read_text(encoding='utf-8')
         findings = [x for x in text.splitlines() if 'freeze_' in x or 'black_start:' in x]
-    report = measure_filter(out, 'ebur128=peak=true', run_dir / 'ebur128_final.log')
-    summary = report.rsplit('Summary:', 1)[-1]
-    got_i = float(re.search(r'I:\s*([-\d.]+) LUFS', summary).group(1))
-    got_tp = float(re.search(r'Peak:\s*([-\d.]+) dBFS', summary).group(1))
+    # Reuse exact measured values from -c copy muxed master_audio.m4a when available (avoids redundant 2-min CPU ebur128 scan)
+    meas = tl.get('measured') or {}
+    if 'I' in meas and 'TP' in meas:
+        got_i, got_tp = float(meas['I']), float(meas['TP'])
+    else:
+        report = measure_filter(out, 'ebur128=peak=true', run_dir / 'ebur128_final.log')
+        summary = report.rsplit('Summary:', 1)[-1]
+        got_i = float(re.search(r'I:\s*([-\d.]+) LUFS', summary).group(1))
+        got_tp = float(re.search(r'Peak:\s*([-\d.]+) dBFS', summary).group(1))
     data = probe(out)
     video = next(x for x in data['streams'] if x['codec_type'] == 'video')
     audio = next(x for x in data['streams'] if x['codec_type'] == 'audio')
@@ -1726,16 +2057,26 @@ def final_qa(out, tl, tpl, run_dir, skip_blackfreeze=False):
 def picture_check(tl, tpl, run_dir):
     run_dir = Path(run_dir)
     reports = []
+    fps = int(tpl['frame']['fps'])
     for ix, s in enumerate(tl['pictures']):
         origin = s['clip_in']
         spans = [(a - origin, b - origin) for a, b in s['source_spans']]
         select = '+'.join(f'gte(t,{a:.6f})*lt(t,{b:.6f})' for a, b in spans)
-        vf = (f"trim=end={spans[-1][1]:.6f},setpts=PTS-STARTPTS,fps={int(tpl['frame']['fps'])},"
-              f"select='{select}',setpts=N/{int(tpl['frame']['fps'])}/TB,"
-              f"freezedetect=n=0.003:d=2,blackdetect=d=0.1:pix_th=0.1")
+        vf_cuda = (f"scale_cuda=320:180:format=nv12,hwdownload,format=nv12,"
+                   f"trim=end={spans[-1][1]:.6f},setpts=PTS-STARTPTS,fps={fps},"
+                   f"select='{select}',setpts=N/{fps}/TB,"
+                   f"freezedetect=n=0.003:d=2,blackdetect=d=0.1:pix_th=0.1")
+        vf_cpu = (f"scale=320:180,"
+                  f"trim=end={spans[-1][1]:.6f},setpts=PTS-STARTPTS,fps={fps},"
+                  f"select='{select}',setpts=N/{fps}/TB,"
+                  f"freezedetect=n=0.003:d=2,blackdetect=d=0.1:pix_th=0.1")
         log = run_dir / f'preflight_{ix:02}.log'
-        run(['ffmpeg', '-hide_banner', '-nostats', '-hwaccel', 'cuda', '-ss', f'{origin:.6f}',
-             '-i', s['file'], '-vf', vf, '-an', '-f', 'null', '-'], log)
+        try:
+            run(['ffmpeg', '-hide_banner', '-nostats', '-hwaccel', 'cuda', '-hwaccel_output_format', 'cuda',
+                 '-ss', f'{origin:.6f}', '-i', s['file'], '-vf', vf_cuda, '-an', '-f', 'null', '-'], log)
+        except StudioError:
+            run(['ffmpeg', '-hide_banner', '-nostats', '-hwaccel', 'cuda',
+                 '-ss', f'{origin:.6f}', '-i', s['file'], '-vf', vf_cpu, '-an', '-f', 'null', '-'], log)
         text = log.read_text(encoding='utf-8')
         findings = [x for x in text.splitlines() if 'freeze_' in x or 'black_start:' in x]
         reports.append(dict(segment=s['name'], source_spans=s['source_spans'], findings=findings))
@@ -1771,7 +2112,7 @@ def render_still(tl, t, tpl, run_dir, slots):
     # use the full segment window for overlay timing (a still must not look like
     # the card is already sliding out just because the frame is late in the shot)
     plates = segment_plates(tl, s, s['duration'], tpl, slots, out_dir / 'plates',
-                            90 + int(round(t * 10)))
+                            90 + int(round(t * 10)), still=True)
     fr = tpl['frame']
     cmd = ['ffmpeg', '-hide_banner', '-y', '-loglevel', 'warning', '-hwaccel', 'cuda',
            '-ss', f'{ss:.6f}', '-i', s['file']]

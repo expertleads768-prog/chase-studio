@@ -16,5 +16,36 @@
   "new": 2,
   "chase": 2,
   "secs": 65.2
+ },
+ {
+  "at": "2026-12-28 11:56",
+  "channels": 521,
+  "entries": 17,
+  "fresh": 5,
+  "new": 1,
+  "chase": 1,
+  "secs": 75.0
+ },
+ {
+  "at": "2026-12-28 12:16",
+  "mode": "ytdlp",
+  "channels": 267,
+  "responded": 267,
+  "entries": 2247,
+  "fresh": 230,
+  "new": 87,
+  "chase": 87,
+  "secs": 301.3
+ },
+ {
+  "at": "2026-12-29 08:04",
+  "mode": "rss",
+  "channels": 267,
+  "responded": 267,
+  "entries": 3289,
+  "fresh": 307,
+  "new": 16,
+  "chase": 16,
+  "secs": 261.1
  }
 ]

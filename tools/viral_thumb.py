@@ -409,7 +409,7 @@ def apply_style(im, style, text, arrow_color='red', no_arrow=False, second_im=No
         l2 = parts[1].upper() if len(parts) > 1 else '178 MPH?'
         im = draw_tilted_lines(im, [(l1, YELLOW), (l2, RED)], (W - 24, -36), 'black', 124, 4.0, 16, 'right', 6)
         if not no_arrow:
-            im = draw_curved_arrow(im, (1120, 290), (980, 380), (920, 520), color=acol)
+            im = draw_curved_arrow(im, (1100, 345), (970, 435), (905, 575), color=acol)
         return im
 
     if style == '10-split-vanish':
@@ -439,13 +439,13 @@ def apply_style(im, style, text, arrow_color='red', no_arrow=False, second_im=No
     if style == '12-target-circle':
         # Aerial / Helicopter FLIR viral: glowing red/white target ring on car + top-left WHITE+YELLOW punch
         im = _top_scrim(im, 270, 160)
-        im = _draw_ring(im, int(W * 0.54), int(H * 0.56), 145, RED, 14)
+        im = _draw_ring(im, int(W * 0.57), int(H * 0.44), 135, RED, 14)
         l1 = parts[0].upper() if parts else 'SPOTTED!'
         l2 = parts[1].upper() if len(parts) > 1 else ''
         lines = [(l1, WHITE), (l2, YELLOW)] if l2 else [(l1, YELLOW)]
         im = draw_tilted_lines(im, lines, (20, -28), 'impact', 142 if not l2 else 116, 4.0, 16, 'left', 6)
         if not no_arrow:
-            im = draw_curved_arrow(im, (620, 260), (790, 310), (920, 445), color=acol)
+            im = draw_curved_arrow(im, (620, 230), (790, 275), (960, 385), color=acol)
         return im
 
     if style == '13-vs-clash':
@@ -461,21 +461,20 @@ def apply_style(im, style, text, arrow_color='red', no_arrow=False, second_im=No
 
     if style == '14-inset-zoom':
         # @ClockOutCam 308K / @reefipolice 211K: circular zoomed inset bubble top-left + curved red arrow + bold yellow stat bottom-left
-        src_zoom = second_im if second_im is not None else im.crop((int(im.width * 0.30), int(im.height * 0.30), int(im.width * 0.72), int(im.height * 0.72)))
-        R_bub = 215
-        cx, cy = 280, 285
+        src_zoom = second_im if second_im is not None else im.crop((int(im.width * 0.22), int(im.height * 0.20), int(im.width * 0.56), int(im.height * 0.65)))
+        R_bub = 205
+        cx, cy = 265, 270
         bub = fit_cover(src_zoom, R_bub * 2, R_bub * 2)
         mask = Image.new('L', (R_bub * 2, R_bub * 2), 0)
         ImageDraw.Draw(mask).ellipse([0, 0, R_bub * 2 - 1, R_bub * 2 - 1], fill=255)
         out = im.convert('RGBA')
-        # Shadow + white/red ring around bubble
         sh = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         ImageDraw.Draw(sh).ellipse([cx - R_bub - 8, cy - R_bub - 4, cx + R_bub + 16, cy + R_bub + 20], fill=(0, 0, 0, 200))
         out = Image.alpha_composite(out, sh.filter(ImageFilter.GaussianBlur(12)))
         out.paste(bub.convert('RGBA'), (cx - R_bub, cy - R_bub), mask)
         im = _draw_ring(out.convert('RGB'), cx, cy, R_bub, RED, 10)
         if not no_arrow:
-            im = draw_curved_arrow(im, (cx + R_bub + 10, cy - 30), (cx + R_bub + 210, cy - 80), (cx + R_bub + 420, cy + 150), color=acol)
+            im = draw_curved_arrow(im, (cx + R_bub + 6, cy - 20), (cx + R_bub + 150, cy - 40), (cx + R_bub + 240, cy + 120), color=acol)
         t = text.replace('|', ' ').strip().upper()
         return draw_tilted_lines(im, [(t, YELLOW)], (36, H - 295), 'black', 136 if len(t) <= 10 else 108, 0, 16, 'left')
 

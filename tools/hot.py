@@ -41,27 +41,62 @@ def rms_per_second(path, sr=8000):
     return np.sqrt((a ** 2).mean(axis=1)).tolist()
 
 
-def score_windows(rms, win, step, warm=0.0):
+def score_windows(rms, win, step, warm=0.0, climax_bias=0.35):
+    """Score candidate windows favoring late-chase takedowns/arrests/confrontations over flat highway sirens."""
     import numpy as np
     r = np.array(rms, dtype=np.float32)
-    if len(r) < 10:
+    n_tot = len(r)
+    if n_tot < 10:
         return []
     # normalise 5-95 percentile (ek chhoti si cheekh poore score ko na bigaade)
     lo, hi = np.percentile(r, 5), np.percentile(r, 95)
     rn = np.clip((r - lo) / max(hi - lo, 1e-6), 0, 1)
-    d = np.abs(np.diff(rn, prepend=rn[0]))          # change = sirens / impact / radio keying
-    act = 0.7 * rn + 0.3 * np.clip(d * 6, 0, 1)
+    d = np.abs(np.diff(rn, prepend=rn[0]))          # change = impact / shouting / door slam / radio keying
+    # Dynamic burst contrast beats monotone highway siren drone
+    act = 0.50 * rn + 0.50 * np.clip(d * 6, 0, 1)
     # silence penalty: 6 s se lamba khamoshi action nahi
     q = (rn < 0.03).astype(np.int8)
     out = []
-    for s in range(0, max(1, len(act) - win), step):
+    for s in range(0, max(1, n_tot - win), step):
         w = act[s:s + win]
         if len(w) < win * 0.8:
             break
         sil = q[s:s + win].sum() / win
-        score = float(w.mean()) * (1 - min(sil * 1.5, 0.6))
-        out.append((score, s, s + len(w)))
+        # Dynamic variance bonus: real takedown/questioning alternates between speech, commands, impacts & pauses
+        std_bonus = float(np.std(rn[s:s + win])) * 0.35
+        base = (float(w.mean()) + std_bonus) * (1 - min(sil * 1.5, 0.6))
+        # Climax/takedown positional multiplier: arrests/PIT/crashes/questioning happen in the final 40% of clips
+        pos = (s + len(w) * 0.65) / max(n_tot, 1)
+        if climax_bias > 0:
+            if pos < 0.35:
+                mult = 1.0
+            elif pos <= 0.96:
+                mult = 1.0 + climax_bias * ((pos - 0.35) / 0.61)
+            else:
+                mult = 1.0 + climax_bias * 0.85
+        else:
+            mult = 1.0
+        out.append((base * mult, s, s + len(w)))
     return out
+
+
+def find_climax_offset(path, dur=None, clip_len=4.8):
+    """Return best 4-5s climax/takedown offset inside a case clip for the opening COMING UP hook."""
+    try:
+        rms = rms_per_second(path)
+        n = len(rms)
+        if n < int(clip_len) + 4:
+            return 0.0
+        # Search final 55% of clip (excluding final 5s fade/outro) where takedowns/arrests peak
+        lo_s = max(2, int(n * 0.45))
+        hi_s = max(lo_s + 1, n - int(clip_len) - 5)
+        ws = score_windows(rms[lo_s:hi_s + int(clip_len)], max(4, int(clip_len)), 2, climax_bias=0.45)
+        if ws:
+            best = max(ws, key=lambda t: t[0])
+            return float(lo_s + best[1])
+        return float(max(0, n - 25))
+    except Exception:
+        return float(max(0.0, (dur or 60.0) - 25.0))
 
 
 def pick(ws, n):
@@ -82,6 +117,7 @@ def main():
     ap.add_argument('--step', type=int, default=60)
     ap.add_argument('--n', type=int, default=3)
     ap.add_argument('--audio-only', action='store_true', help='URL se sirf audio download karo')
+    ap.add_argument('--no-climax-bias', action='store_true', help='disable late-chase takedown/arrest weighting')
     ap.add_argument('--json', action='store_true')
     a = ap.parse_args()
 
@@ -101,7 +137,8 @@ def main():
 
     rms = rms_per_second(path)
     dur = len(rms)
-    ws = score_windows(rms, min(a.win, max(60, dur // 2)), a.step)
+    ws = score_windows(rms, min(a.win, max(60, dur // 2)), a.step,
+                       climax_bias=0.0 if a.no_climax_bias else 0.35)
     top = pick(ws, a.n)
     print(f'{os.path.basename(path)} | {C.hms(dur)} | {len(ws)} windows scanned')
     if not top:

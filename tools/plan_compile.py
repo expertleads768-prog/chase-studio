@@ -25,7 +25,53 @@ NARR_SHARE = 0.53        # runtime ka hissa jo awaaz bole (video 01: 53%)
 CARD = 3.6
 TRANS = 8.0
 END = 10.0
-HOOK = 22.0
+HOOK = 14.0              # Hook-First 3-clip climax montage + continuous James VO (approved V3 formula)
+
+# Action-Opener scoring weights (owner Hook-First rule):
+# Exciting takedowns, arrests, K-9, felony stops, bailouts, crashes, and bodycam confrontations go FIRST.
+_HIGH_ACTION_WORDS = (
+    ('arrest', 22), ('arrested', 22), ('takedown', 26), ('felony stop', 24),
+    ('k-9', 24), ('k9', 24), ('canine', 20), ('bodycam', 22), ('body cam', 22),
+    ('foot chase', 22), ('bails out', 22), ('bailout', 22), ('bail out', 22),
+    ('pit maneuver', 18), ('pit', 14), ('tvi', 16), ('spike', 15), ('stop stick', 15),
+    ('crash', 18), ('crashes', 18), ('rollover', 22), ('flips', 22), ('flipped', 22),
+    ('boxed in', 20), ('rammed', 20), ('rams', 18), ('tased', 22), ('taser', 20),
+    ('drawn', 16), ('gunpoint', 20), ('surrender', 14), ('custody', 14), ('suspect', 10),
+    ('caught', 16), ('captured', 18), ('confront', 18), ('question', 16), ('handcuff', 18),
+    ('stolen', 10), ('hellcat', 14), ('charger', 10), ('150 mph', 16), ('140 mph', 14),
+    ('130 mph', 12), ('wrong way', 14), ('wrong-way', 14), ('helicopter', 14), ('air unit', 14),
+)
+_SLOW_WORDS = (
+    ('routine traffic', -15), ('slow speed', -18), ('low speed', -18),
+    ('brief pursuit', -10), ('short chase', -8),
+)
+
+
+def action_opener_score(row):
+    """Score a clip for Case 1/2 opener excitement (takedown/arrest/confrontation > empty highway)."""
+    blob = ' '.join(str(row.get(k) or '') for k in ('title', 'themes', 'event', 'terrain')).lower()
+    sc = float(row.get('score') or 0) * 0.45
+    for kw, pts in _HIGH_ACTION_WORDS:
+        if kw in blob:
+            sc += pts
+    for kw, pts in _SLOW_WORDS:
+        if kw in blob:
+            sc += pts
+    # Prefer bodycam / agency clips that show the arrest & officer questioning
+    if str(row.get('channel_type') or '').lower() in ('agency', 'foia'):
+        sc += 8
+    return sc
+
+
+def order_action_first(clips):
+    """Order selected clips so Case 1 & Case 2 are the most exciting takedown/arrest/confrontation cases."""
+    if len(clips) <= 2:
+        return sorted(clips, key=lambda r: -action_opener_score(r))
+    ranked = sorted(clips, key=lambda r: -action_opener_score(r))
+    # Case 1 = #1 hottest, Case 2 = #2 hottest, final case = #3 hottest (strong finisher), middle = rest
+    if len(ranked) >= 5:
+        return [ranked[0], ranked[1]] + ranked[3:] + [ranked[2]]
+    return ranked
 
 
 def pick_ids(rows, ids):
@@ -87,6 +133,7 @@ def main():
     clips = pick(rows, theme, a.n, a.allow_armed)
     if len(clips) < 3:
         print(f'itne clips nahi mile theme={theme}. backfill/score dobara chalao.'); return 1
+    clips = order_action_first(clips)
     for c in clips:                      # CSV strings → numbers (format ke liye)
         c['views'] = int(c['views'] or 0) if str(c['views'] or '0').isdigit() else 0
         c['score'] = float(c['score'] or 0)
@@ -103,7 +150,10 @@ def main():
 
     segs, t = [], 0.0
     segs.append({'name': 'hook', 'kind': 'hook', 'start': 0.0, 'end': HOOK,
-                 'clip': clips[0]['video_id'], 'card': '', 'note': 'cold open — action pehle, outcome spoiler nahi'})
+                 'clip': clips[0]['video_id'],
+                 'hook_clips': [c['video_id'] for c in clips[:3]],
+                 'card': 'COMING UP',
+                 'note': 'Hook-First 3-clip climax montage (Cases 1-3 takedown peaks) + continuous James Hook VO + CC0 SFX (source muted, zero chopped VO)'})
     t = HOOK
     for i, c in enumerate(clips, 1):
         segs.append({'name': f'case{i}', 'kind': 'case', 'start': round(t, 1), 'end': round(t + per, 1),
@@ -157,9 +207,9 @@ def main():
     with open(os.path.join(outdir, 'EDIT-BRIEF.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(md) + '\n')
 
-    print(f'theme={theme} | clips={len(clips)} | {a.minutes:.0f} min | words~{words_total}')
+    print(f'theme={theme} | clips={len(clips)} (Action-First order) | {a.minutes:.0f} min | words~{words_total}')
     for i, c in enumerate(clips, 1):
-        print(f"  {i}. [{c['tier']}] {c['score']:.0f} {c['views']:>10,}v {c['duration']:>7} {c['channel'][:22]:22} {c['title'][:56]}")
+        print(f"  {i}. [{c['tier']}] act={action_opener_score(c):5.1f} sc={c['score']:.0f} {c['views']:>10,}v {c['duration']:>7} {c['channel'][:22]:22} {c['title'][:50]}")
     print(f'\nwrote {outdir}\\plan.json + EDIT-BRIEF.md')
     return 0
 

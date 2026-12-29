@@ -85,7 +85,7 @@
     "gap": 18,
     "align": "center",
     "valign": "center",
-    "animate": "fade",
+    "animate": "typewriter",
     "anim_in_s": 0.35,
     "anim_out_s": 0.4,
     "duration_s": 3.2,

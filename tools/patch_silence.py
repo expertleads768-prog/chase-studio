@@ -46,17 +46,22 @@ def main():
     if not spans:
         print('kuch bharne ki zaroorat nahi'); return 0
 
-    parts, mix = [], []
+    cc0_bed = C.sfx_path('truck-car_0006_car_idle_01.wav', r'D:\SFX Library\sounds\truck-car\truck-car_0006_car_idle_01.wav')
+    parts = [f'[1:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=55,lowpass=f=900,'
+             f'volume={a.level - 3.0:.1f}dB,asplit={len(spans)}' + ''.join(f'[amb{i}]' for i in range(len(spans)))]
+    mix = []
     for i, (s, e) in enumerate(spans):
-        parts.append(f'[1:a]atrim=0:{e - s + 0.1:.2f},asetpts=N/SR/TB,volume={a.level}dB,'
-                     f'adelay={int(s * 1000)}|{int(s * 1000)}[t{i}]')
+        gd = e - s + 0.30
+        fd = min(0.40, gd * 0.25)
+        parts.append(f'[amb{i}]atrim=0:{gd:.2f},asetpts=PTS-STARTPTS,'
+                     f'afade=t=in:st=0:d={fd:.2f},afade=t=out:st={max(0.0, gd - fd):.2f}:d={fd:.2f},'
+                     f'adelay={int(max(0.0, s - 0.15) * 1000)}|{int(max(0.0, s - 0.15) * 1000)}[t{i}]')
         mix.append(f'[t{i}]')
-    fc = ';'.join(parts) + f';[0:a]{mix and "".join(mix)}amix=inputs={len(spans) + 1}:duration=first:normalize=0[out]'
-    fc = ';'.join(parts) + f';[0:a]' + ''.join(mix) + f'amix=inputs={len(spans) + 1}:duration=first:normalize=0[out]'
+    fc = ';'.join(parts) + ';[0:a]' + ''.join(mix) + f'amix=inputs={len(spans) + 1}:duration=first:normalize=0[out]'
 
     wav = os.path.join(work, 'silfix.wav')
     cmd = ['ffmpeg', '-hide_banner', '-y', '-v', 'warning', '-i', src,
-           '-f', 'lavfi', '-i', f'anoisesrc=color=brown:amplitude=0.1:d={max(e - s for s, e in spans) + 1:.2f}',
+           '-stream_loop', '-1', '-i', cc0_bed,
            '-filter_complex', fc, '-map', '[out]', '-c:a', 'pcm_s16le', '-ar', '48000', wav]
     subprocess.run(cmd, check=True)
 

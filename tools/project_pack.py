@@ -16,8 +16,11 @@ import argparse, json, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chlib as C
+import hot as H
 
 SFX_DEFAULT = C.SFX_DEFAULT
+HOOK_BED_SFX = C.sfx_path('truck-car_0009_car_pass_02.wav', r'D:\SFX Library\sounds\truck-car\truck-car_0009_car_pass_02.wav')
+HOOK_STING_SFX = C.sfx_path('whoosh_0004_whoosh_04_swoosh_06.mp3', r'D:\SFX Library\sounds\whoosh\whoosh_0004_whoosh_04_swoosh_06.mp3')
 
 
 def dur_of(p):
@@ -33,7 +36,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('project')
     ap.add_argument('--hook-case', type=int, default=1)
-    ap.add_argument('--hook-len', type=float, default=0, help='0 = alag hook segment nahi (case 1 ka shuru hi hook hai)')
+    ap.add_argument('--hook-len', type=float, default=14.0,
+                    help='Hook-First 3-clip climax montage seconds (default 14.0; 0 = disable hook)')
     ap.add_argument('--narration', default='', help='ready narration .txt (paragraph = VO block)')
     ap.add_argument('--minutes', type=float, default=0, help='target length; cases isi hisaab se scale')
     args = ap.parse_args()
@@ -58,11 +62,21 @@ def main():
     clips_missing = []
     segments, chapters, channels = [], {}, {}
 
-    # hook: chuni hui case ka clip, shuru se
-    hc = max(1, min(args.hook_case, n))
+    # Hook-First 3-clip climax montage (Cases 1, 2, 3 takedown/arrest peaks) with muted source audio
+    # so dedicated continuous James Hook VO + real CC0 SFX play with zero chopped case audio!
     if args.hook_len > 0:
-        segments.append({'name': f'hook_case{hc}', 'case': hc, 'src_start': 0,
-                         'raw_duration': args.hook_len, 'hook': True})
+        hook_n = min(3, n)
+        clip_len = round(args.hook_len / hook_n, 2)
+        for hi in range(1, hook_n + 1):
+            cf = os.path.join(root, 'clips', f'case{hi}_main.mp4')
+            cdur = dur_of(cf) if os.path.exists(cf) else 0.0
+            off = H.find_climax_offset(cf, cdur, clip_len) if os.path.exists(cf) else 0.0
+            segments.append({
+                'name': f'hook_{hi}', 'kind': 'hook', 'case': hi,
+                'source_clip': f'case{hi}_main', 'source_offset': round(off, 2),
+                'src_start': round(off, 2), 'raw_duration': clip_len,
+                'hook': True, 'mute_source': True,
+            })
     for i, s in enumerate(case_segs, 1):
         base = f'case{i}_main'
         f = os.path.join(root, 'clips', base + '.mp4')
@@ -73,9 +87,7 @@ def main():
         segments.append({'name': base, 'case': i, 'src_start': 0, 'raw_duration': round(d * scale, 1)})
         chapters[i] = f"{plan['clips'][i-1].get('state') or ''} / {plan['clips'][i-1].get('upload_date') or ''}".strip(' /')
         channels[str(i)] = plan['clips'][i - 1].get('channel', '')
-        if i < n:
-            segments.append({'name': f'transition{i}', 'case': i, 'kind': 'transition',
-                             'source_clip': f'case{i+1}_main', 'source_offset': 0})
+        # No separate 'transition{i}' segment: each case opens cleanly with ONE animated typewriter CASE card!
 
     # engine aakhri picture ko end-montage ke liye pop karta hai — is liye alag 'final' segment zaroori
     segments.append({'name': 'final', 'case': n, 'kind': 'final',
@@ -98,13 +110,16 @@ def main():
         'segments': segments,
         'cuts': {},
         'final_montage': montage,
-        'later_segments': [s['name'] for s in segments if s.get('name') in
-                           [f'case{i}_main' for i in range(2, n + 1, 2)]],
+        'later_segments': [],
         'reported_blocks': [],
         'end_text': plan.get('theme', '').upper() + ' DEBRIEF',
         'sfx': ({'file': SFX_DEFAULT, 'duration_s': 1.579, 'licence': 'CC0',
                  'source': 'https://freesound.org/people/creator_GT/sounds/733938'}
                 if os.path.exists(SFX_DEFAULT) else {}),
+        'hook_bed_sfx': ({'file': HOOK_BED_SFX, 'licence': 'CC0', 'gain_db': -22.0}
+                         if os.path.exists(HOOK_BED_SFX) else {}),
+        'hook_sting_sfx': ({'file': HOOK_STING_SFX, 'duration_s': 1.2, 'licence': 'CC0', 'gain_db': -10.0}
+                           if os.path.exists(HOOK_STING_SFX) else {}),
     }
     os.makedirs(os.path.join(root, 'edit'), exist_ok=True)
     C.save_json(os.path.join(root, 'edit', 'project_plan.json'), out)
@@ -138,6 +153,12 @@ def main():
           f"target: {plan.get('target_minutes')} min · {words_target} words · {n_blocks} VO blocks "
           f"({per[0]} per case, ~85 words each)", '',
           '## Narration and play windows', '']
+    voice_blocks = []
+    if args.hook_len > 0:
+        hook_txt = (f"Coming up, {n} real police pursuits where every second counts — "
+                    f"starting with the highest-stakes takedown right now.")
+        md += ['### Cold open — Hook montage', '', '[CASE 1 | src 0:00]', '', hook_txt, '']
+        voice_blocks.append(hook_txt)
     bi = 0
     for i, s in enumerate(case_segs, 1):
         c = plan['clips'][i - 1]
@@ -149,11 +170,12 @@ def main():
         for k in range(per[i - 1]):
             if bi < len(blocks):
                 md.append(blocks[bi]); md.append('')
+                voice_blocks.append(blocks[bi])
                 bi += 1
     with open(os.path.join(root, 'script.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(md))
     with open(os.path.join(root, 'script_voice.txt'), 'w', encoding='utf-8') as f:
-        f.write('\n\n'.join(blocks) + '\n')
+        f.write('\n\n'.join(voice_blocks) + '\n')
 
     print(f'plan: {n} cases, {len(segments)} segments, {len(montage)} montage clips')
     print('wrote', os.path.join(root, 'edit', 'project_plan.json'))

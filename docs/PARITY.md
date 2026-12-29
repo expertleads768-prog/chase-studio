@@ -59,7 +59,7 @@ Status: ✅ barabar/better · 🟡 kaam karta hai magar adhoora · ❌ abhi nahi
 | 34 | Research + source log | `research.py` (Serper/wiki/Pexels) | `clip_facts.py` (description se date/agency/location/speed/charges + credit block draft); web/news research nahi | 🟡 |
 | 35 | Auto B-roll | `autobroll.py` | ❌ (chase footage already moving) | ➖ |
 | 36 | Thumbnail frame picker | `thumbnail.py frames` | `tools/thumb.py frames` + sheet (sharpness/brightness) | ✅ |
-| 37 | Deterministic compositor | `pro_thumb.py` | `tools/viral_thumb.py` (**6 viral 2026 styles** + curved Bezier arrows + `gpt-image-2` base) + `thumb_styles.py` (12) | ✅ |
+| 37 | Deterministic compositor | `pro_thumb.py` | `tools/viral_thumb.py` (**16 viral 2026 templates** + curved Bezier arrows + `gpt-image-2` base, `docs/ALL-VIRAL-THUMBNAILS.jpg`) + `thumb_styles.py` (12) | ✅ |
 | 38 | ChatGPT thumbnail app | `thumbnail-gpt/` | ❌ (owner ka light-retouch workflow manual) | ❌ |
 | 39 | Title/SEO formulas | `TITLES-SEO.md` | `studio/docs/TITLES-SEO.md` (chase formulas + credits) | ✅ |
 | 40 | Daily desk | `desk/` RSS→InnerTube→site | `tools/desk.py` (RSS + chase prefilter) + `desk_site.py` (static dashboard) | ✅ |

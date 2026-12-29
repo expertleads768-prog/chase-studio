@@ -44,7 +44,7 @@ VIDEO01_PLAN = {
         '5': 'MO Chases',
     },
     'sfx': {
-        'file': os.environ.get('CHASE_SFX_FILE') or 'D:/SFX Library/sounds/whoosh/whoosh_0004_whoosh_04_swoosh_06.mp3',
+        'file': os.environ.get('CHASE_SFX_FILE') or str(Path(__file__).resolve().parent / 'assets' / 'sfx' / 'whoosh_0004_whoosh_04_swoosh_06.mp3'),
         'duration_s': 1.579,
         'licence': 'CC0',
         'source': 'https://freesound.org/people/creator_GT/sounds/733938',

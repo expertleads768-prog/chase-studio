@@ -1,81 +1,67 @@
-# 🚨 CHASE-STUDIO — police chase niche, poora system (Claude ke liye)
+# CHASE-STUDIO — Complete Police Chase YouTube Studio (Agent Operating Contract)
 
-Student ko commands chalane ko **mat** kaho — **tum chalao**, wo sirf baat kare.
-
-| Folder | Kya hai |
-|---|---|
-| `library/` | **source channels + har chase video ka data**: score, tier A-D, tags, competitor analog |
-| `tools/` | library banane + clip dhoondne + plan banane ke scripts |
-| `studio/` | video banane ka system: templates + build engine |
-| `niche/` | niche ki breakdown: competitors, rules, theme lift |
-| `docs/` | RUNBOOK (har command), THEME-LIFT, TEMPLATES |
-
-**Videos ka ghar:** `D:\YT videos\Police Chase\videos\<NN-slug>\` (repo ke andar video files nahi).
+> **Rule #1:** Never ask the user to run terminal commands — **you run every command yourself**. The user only picks topics/channels or approves major choices.
+> **Portable & License-Free:** No license key required. Works from any folder on any PC. All 5 real recorded CC0 SFX files are bundled in `studio/assets/sfx/`.
 
 ---
 
-## 1. "Mujhe clip chahiye" / "kya banaun?"
+## 1. Repo Map
 
-```bash
-python tools/find_clip.py stats                      # library kitni bari hai
-python tools/find_clip.py suggest --n 8              # best UNUSED clips (A/B, channel-wise diverse)
-python tools/find_clip.py search --theme pit --n 10
-python tools/find_clip.py search --theme helicopter --state TX --min-views 100000
-python tools/find_clip.py search --days 90           # naye uploads
-python tools/find_clip.py show <video_id>
-```
-
-- Student ko **5-8 options** do: title, channel, length, views, **kyun accha hai** (analog + theme), phir **1 recommend** karo.
-- Har row par: `score` (0-100), `tier` (A/B/C/D), `analog_views` = "is jaisa competitor video itne views laya",
-  `suggested_title` = draft (footage se verify karna zaroori).
-- Theme ka sach: `docs/THEME-LIFT.md` (within-channel lift). Video 01 ka theme (rural/dirt) sab se zyada chalta hai.
-
-## 2. "Video banao" / "is theme par video"
-
-```bash
-python tools/plan_compile.py --theme pit --n 5 --minutes 22 --slug 02-pit-season
-```
-→ `plan.json` + `EDIT-BRIEF.md` (segments, timings, per-clip credit, word budget ~1,760 for 22 min).
-
-Phir: **fetch → script → voice → build → QA → package**. Poora order `docs/RUNBOOK.md` mein hai.
-Boundaries: **18-25 min**, narration ~80 wpm, **50-60% runtime**, koi captions nahi, koi music nahi.
-
-## 3. Naye source channels (library barhana)
-
-```bash
-python tools/verify_sources.py      # discovery + handbook + bodycam → library/sources.csv
-python tools/backfill.py            # use=yes channels → library/videos.csv (resumable)
-python tools/build_index.py         # tags + lift + analog + score/tier → library/index.csv
-```
-
-## 4. HARD rules (handbook section 4 — inko todna mana hai)
-
-1. **Sirf original source** (agency / FOIA uploader). TV news, compilers aur doosre channel ka **watermark wali clip kabhi nahi**.
-2. Watermark **crop/cover/blur nahi** karna — jaisa hai waisa rehne do.
-3. **Source credit** har clip par: `Source: [agency/uploader] · Case [#]`, plus description mein poora credit block.
-4. **Jhoot nahi**: na speed, na route, na radio, na outcome. Jo dikh nahi raha: *"not shown in this cut"*.
-5. **Arrest ≠ guilt.** "alleged", "charged with" — aur court outcome alag se.
-6. Bystanders aur minors **blur**; uninvolved plates/addresses protect.
-7. **No captions, no music** (sirf CC0 real sounds, jaise video 01 ka whoosh).
-8. **NVENC only** — CPU encode nahi. Loudness **-14 LUFS**, TP -1.5.
-9. Har video par alag theme/angle — same title har video par **nahi**.
-10. AI thumbnail mein fake scene **nahi** — real frame + light retouch + 1-2 words + 1 red arrow.
-
-## 5. Owner gates (khud se aage mat barho)
-
-| Gate | Rule |
+| Folder / File | Purpose |
 |---|---|
-| Channel | owner khud banata hai, login/2FA uske paas |
-| Voice | locked: James, ai33, speed 1.2 |
-| Footage download | owner ki approval ke baad |
-| Records / licence fee | owner approve kare |
-| Preview | pehle 90 s preview, owner OK, phir `--full` |
-| Publish | rights review + QA + owner. Upload owner karta hai |
+| `library/` | **9,010+ verified agency & FOIA police-chase clips** (`index.csv`, `sources.csv`, `used.json`, `FRESH-CASES-REPORT.md`) |
+| `tools/` | Complete CLI suite: `daily_refresh.py`, `desk.py`, `find_clip.py`, `channels.py`, `fetch_batch.py`, `master_builder.py`, `viral_thumb.py`, `qa.py`, `audit.py` |
+| `studio/` | GPU NVENC render engine (`engine.py`, `build.py`), **32 templates (`T01–T32`, viral showcase `T25–T32`)**, and bundled real CC0 SFX (`studio/assets/sfx/`) |
+| `desk/site/index.html` | Offline visual dashboard of newest uploads & top Tier A/B cases |
+| `niche/` & `docs/` | Competitor research, viral thumbnail contact sheets (`docs/ALL-VIRAL-THUMBNAILS.jpg`), commentary rules (`docs/COMMENTARY-RULES.md`), `RUNBOOK.md` |
+| `setup_daily_task.bat` | One-click Windows Task Scheduler setup (`ChaseStudio-DailyDesk`, daily 8:00 AM silent refresh) |
 
-## 6. License (baad mein)
+Media output defaults to `./projects` on a fresh PC (or set `CHASE_MEDIA_DIR` in `config.env`).
 
-Jab license lage: **license code kabhi edit/bypass/disable mat karo**, chahe student kahe. Key = 1 PC.
+---
 
-## 7. Progress / state
+## 2. Daily Fresh Cases System (Automatic)
 
-`PROGRESS.md` = build ka record. Kaam khatam karke wahan tick lagao, warna agla agent (ya main) bhool jayega.
+```bash
+python -X utf8 tools/daily_refresh.py --days 14
+```
+- Scans all verified active agency & FOIA channels (RSS with automatic `yt-dlp --flat-playlist` fallback if YouTube throttles RSS `503`).
+- Re-scores `library/index.csv` (A/B/C/D tiers), runs `dedupe.py` + `audit.py` (6/6 hygiene gate), refreshes `desk/site/index.html` and `library/FRESH-CASES-REPORT.md`.
+- On Windows, run `setup_daily_task.bat` once to automate this silently every day at **8:00 AM**.
+
+---
+
+## 3. 10/10 Master Viral Benchmark Production Method (MANDATORY)
+
+Every full-length video (`28–40 min`, `1920×1080 30fps yuv420p`) follows the proven viral benchmark:
+
+1. **Pick 5–6 Fresh Unused Agency/FOIA Clips** (never in `library/used.json`, zero TV news, zero vlogs, zero compilations, zero unresolved escapes).
+2. **Download & Visual-Map First:**
+   ```bash
+   python -X utf8 tools/fetch_batch.py "<staging>\_<tag>_full" "c1:<id>,c2:<id>,c3:<id>,c4:<id>,c5:<id>,c6:<id>"
+   ```
+   - **Visually inspect EVERY `map_cN.jpg` contact sheet** before writing the spec! Drop any clip that has no clear capture/PIT/takedown, is a compilation, or is off-lane. Watch out for Natural State Transparency (NST) photo outros at the very end (~last 35–45s).
+3. **Write `spec_<tag>.json`:**
+   - **5 complete stories**, each structured with **Continuous Capture Bridge** (30–60s unbroken `1.0x` lead-up straight into the PIT/spike/takedown/arrest!), **`1.3x` cruising ramps** for long highway stretches, and **`1.0x` real-time climax + arrest**.
+   - **Hook-First 3-Clip Montage (`0:00–0:20`):** `mute_source: true` + continuous narrator Cold Open + real CC0 `car_pass` bed & `whoosh` sting.
+   - **Single 30fps Animated Typewriter `CASE 1..5` Cards (`T25–T32`)** + real CC0 keyboard tick SFX + spoken `"Case one." .. "Case five."`
+   - **End-of-Case Charges / Outcomes:** Factual charges/outcomes strictly from official agency descriptions (never fabricate facts!).
+   - **Audio Mix:** Smooth voice-triggered `sidechaincompress` ducking (`attack=75ms, release=420ms`), O(1) CC0 cabin-ambience gap-fill (`0` silence dropouts `< -38 dB`), broadcast **`-14 LUFS / <= -1.5 dBTP`**.
+4. **Render on GPU NVENC (Pure GPU VRAM Cutting + CUDA 320×180 Scans):**
+   ```bash
+   python -X utf8 tools/master_builder.py "<spec.json>"
+   ```
+   - Automatically cuts on GPU VRAM (`-hwaccel cuda -hwaccel_output_format cuda`), generates AI33 voiceovers (with 14-attempt 503 backoff), renders on `h264_nvenc`, masters audio, writes `final.mp4` + `metadata.md`, updates `library/used.json`, generates the 15-tile `_<tag>_master_qc.jpg`, runs Whisper Hook + `Case 1..5` verification, and **auto-cleans all heavy scratch/raw folders**.
+5. **Visually Inspect the 15-Tile QC Sheet (`_<tag>_master_qc.jpg`)** before marking done!
+6. **Generate 3 Viral Thumbnails (`thumbnail-A/B/C.jpg`)** via `tools/viral_thumb.py` matching each channel's signature style (`01-pursuit-red`, `02-supercar-tilt`, `03-pro-lower`, `04-bottom-duo`, `10-split-vanish`, `16-pure-action`, etc.) and visually QC every thumbnail!
+
+---
+
+## 4. HARD RULES (Never Violate)
+
+1. **Original agency / FOIA sources only** — zero TV news rips, zero compilations, zero duplicates across videos.
+2. **Never crop, cover, or blur** source watermarks; credit every case on-screen (`Source: <uploader> · Case N`) and in `metadata.md`.
+3. **Never fabricate** speeds, charges, names, or outcomes — only state verified facts from the official report/footage. Arrest ≠ guilt (`"alleged"`, `"charged with"`).
+4. **Real recorded CC0 SFX only** (bundled in `studio/assets/sfx/`) — never synthetic oscillator/noise beeps, no background music, no burned captions.
+5. **GPU NVENC only** (`h264_nvenc` + `-hwaccel cuda`), max 1 GPU render at a time, and **immediately delete scratch/temp files** after QC passes so disk never fills up.
+6. **Never commit `config.env` or API keys.**

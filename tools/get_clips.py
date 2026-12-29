@@ -40,12 +40,15 @@ def main():
         if os.path.exists(out) and os.path.getsize(out) > 5_000_000:
             print(f'{i}. case{i}_main.mp4 pehle se ({os.path.getsize(out)/1e6:.0f} MB)', flush=True)
             continue
+        acts = c.get('acts') or []
         w = c.get('window') or []
-        if not w:
-            print(f'{i}. window nahi — plan_hot.py pehle chalao', flush=True)
+        if not acts and not w:
+            print(f'{i}. window/acts nahi — plan_hot.py pehle chalao', flush=True)
             continue
         full = os.path.join(clips_dir, f'_full_case{i}.mp4')
-        print(f'{i}. download {c["video_id"]} ({C.hms(w[0])}-{C.hms(w[1])}) …', flush=True)
+        label = (' + '.join(f'{C.hms(act[0])}-{C.hms(act[1])}' + (f'@{act[2]}x' if len(act) >= 3 else '') for act in acts)
+                 if acts else f'{C.hms(w[0])}-{C.hms(w[1])}')
+        print(f'{i}. download {c["video_id"]} ({label}) …', flush=True)
         fmt = f'bv*[vcodec^=avc1][height<={a.max_height}]+ba/b[height<={a.max_height}]'
         rc, err = run(['yt-dlp', '--no-warnings', '--no-playlist', '-f', fmt,
                        '--extractor-args', 'youtube:player_client=web_embedded',
@@ -57,9 +60,51 @@ def main():
             print(f'   FAIL download: {err}', flush=True)
             continue
         print(f'   full {os.path.getsize(full)/1e6:.0f} MB → cut', flush=True)
-        rc, err = run(['ffmpeg', '-y', '-hwaccel', 'cuda', '-ss', str(w[0]), '-i', full,
-                       '-t', str(max(30, w[1] - w[0])), '-c:v', 'h264_nvenc', '-preset', 'p5',
-                       '-cq', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', out])
+        if len(acts) >= 2:
+            # 3-Act Complete Story cut: smooth 0.35s fade-dip between Setup -> Climax -> Real Ending/Arrest!
+            act_parts = []
+            ok_acts = True
+            for ai, act in enumerate(acts):
+                ax, ay = float(act[0]), float(act[1])
+                spd = float(act[2]) if len(act) >= 3 else 1.0  # optional 1.3x speed ramp for cruising bridges!
+                raw_dur = max(10.0, ay - ax)
+                adur = raw_dur / spd
+                ap_out = os.path.join(clips_dir, f'_act{i}_{ai}.mp4')
+                pts_expr = f'(PTS-STARTPTS)/{spd:.3f}' if abs(spd - 1.0) > 0.01 else 'PTS-STARTPTS'
+                vf = (f'setpts={pts_expr},'
+                      'scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1')
+                af = f'asetpts=PTS-STARTPTS,atempo={spd:.3f}' if abs(spd - 1.0) > 0.01 else 'asetpts=PTS-STARTPTS'
+                if ai > 0:
+                    af += ',afade=t=in:st=0:d=0.15'
+                if ai < len(acts) - 1:
+                    af += f',afade=t=out:st={max(0.5, adur - 0.15):.2f}:d=0.15'
+                rc, err = run(['ffmpeg', '-y', '-hwaccel', 'cuda', '-ss', f'{ax:.2f}', '-i', full,
+                               '-t', f'{raw_dur:.2f}', '-vf', vf, '-af', af,
+                               '-avoid_negative_ts', 'make_zero',
+                               '-c:v', 'h264_nvenc', '-preset', 'p4', '-cq', '20', '-pix_fmt', 'yuv420p',
+                               '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', ap_out])
+                if rc != 0 or not os.path.exists(ap_out):
+                    print(f'   FAIL act {ai}: {err}', flush=True)
+                    ok_acts = False
+                    break
+                act_parts.append(ap_out)
+            if ok_acts:
+                cat = os.path.join(clips_dir, f'_cat{i}.txt')
+                with open(cat, 'w', encoding='utf-8') as cf:
+                    for p in act_parts:
+                        cf.write(f"file '{p.replace(os.sep, '/')}'\n")
+                rc, err = run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', cat, '-c', 'copy', out])
+                for p in act_parts + [cat]:
+                    try: os.remove(p)
+                    except OSError: pass
+        else:
+            s0, s1 = (acts[0][0], acts[0][1]) if acts else (w[0], w[1])
+            rc, err = run(['ffmpeg', '-y', '-hwaccel', 'cuda', '-ss', str(s0), '-i', full,
+                           '-t', str(max(30, s1 - s0)),
+                           '-vf', 'setpts=PTS-STARTPTS,scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1',
+                           '-af', 'asetpts=PTS-STARTPTS', '-avoid_negative_ts', 'make_zero',
+                           '-c:v', 'h264_nvenc', '-preset', 'p4', '-cq', '20', '-pix_fmt', 'yuv420p',
+                           '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', out])
         if rc != 0 or not os.path.exists(out):
             print(f'   FAIL cut: {err}', flush=True)
             continue

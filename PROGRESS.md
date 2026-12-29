@@ -276,6 +276,17 @@
       verified `docs/viral-thumb-split-vanish-demo.jpg`.
       (5) Mapped all **10 channels** in `channels.json` to `T25–T32` + `viral_thumb.py` styles.
       Verification: `audit.py` CLEAN (6/6), `compileall` 0 errors, `channels.py list` OK.
+- 15 Dec 00:50 — **Expanded viral thumbnails to 16 full templates (`tools/viral_thumb.py`)**:
+      Built all **16 proven 2026 viral thumbnail templates** (`01-pursuit-red` .. `16-pure-action`) modeled on
+      our 45-outlier research boards, generated 13 new `gpt-image-2` chase action scenes (17 unique bases total),
+      saved all 16 full-res 1920x1080 showcase jpgs in `docs/viral-thumbs/` + master 4x4 catalog
+      `docs/ALL-VIRAL-THUMBNAILS.jpg` (visually verified & polished `12-target-circle` + `14-inset-zoom`).
+- 15 Dec 12:10 — **All 10 Channels Check & Balance + 60 Viral Thumbnails Upgraded**:
+      Audited all 10 channel folders on disk: **20 completed videos** (10/10 branding OK, 20/20 `final.mp4` +
+      `metadata.md` OK; `38-ch08-r2` in progress with 6 clips + 44 VO). Fixed Ch04 duplicate title folder
+      (`03. Six Stolen Cars, Six Endings` → `03. 160 MPH in a Stolen Hellcat`). Generated **20 bespoke
+      photorealistic `gpt-image-2` chase bases → 60 viral A/B/C thumbnails** placed across all 20 videos;
+      visually verified & polished every tile in `docs/channels-20-viral-thumbs-QC.jpg`.
 
 - 14 Dec 21:40 — **channel 01 video 3 ban gayi**: 22-ch01-r2 -> channels\01-Pursuit-Vector\03. Six PITs That Ended It\
       — 18:02, 6 PIT cases, narration 50%, QA 8/8, speech 100%, **template T14 (GPS Pro)** — naye templates ki
@@ -319,3 +330,59 @@
 - 15 Dec 02:35 — **channel 07 video 2**: 36-ch07-r2 -> channels\07-Wrong-Way\02. Six Wrong-Way Cases, One Lane\
       — 18:06, 6 wrong-way cases (Utah DUI, AR interstate, GA murder suspect (US Marshals), Columbus, AR dirt bike,
       NM night), narration 50%, QA 8/8, speech 96.3%, **T31 Tactical Callout**. Total ab **20 videos**.
+
+- 15 Dec 23:20 — **Hook-First + Action-Case-First Pipeline Lock + ALL 20/20 Channel Videos Upgraded (V4)**:
+      - Locked Hook-First + Action-Opener formula permanently into `tools/hot.py` (late-chase climax/takedown bias + `find_climax_offset`), `tools/plan_compile.py` (`action_opener_score` + `order_action_first` placing hottest takedown/arrest/bodycam/K-9 cases at Case 1 & 2), `tools/project_pack.py` (default 14s 3-clip `COMING UP:` climax montage with `mute_source: true` + Cold Open continuous James VO + CC0 `car_pass`/`whoosh` SFX), and `studio/engine.py` (multi-clip hook montage, `mute_source` silent bed, spanning Cold Open VO, dynamic `case\d+` chapters).
+      - Built `tools/reorder_hook_first.py` (V4: word-level script-to-Whisper alignment, `-t` output timing + `setpts=PTS-STARTPTS` zero bloat, Quadro T2000 GPU NVENC, dedicated continuous `ai33` James Hook VO + real CC0 SFX, blurred viral bumpers, Case-6 outro preservation, mandatory 0:00-0:45 Whisper QC).
+      - Upgraded & verified **ALL 20/20 existing channel videos** across all 10 channels (`final.mp4` + reordered `metadata.md` chapters & credits), cleaned all `C:\chase-work\` temp render dirs, and verified `tools/audit.py` **CLEAN (6/6)** + `compileall` 0 errors.
+
+- 20 Dec 23:55 — **10/10 Master Viral Benchmark Engine Lock + All 5 Rebuilds Verified (20/20 PASS)**:
+      - Permanently upgraded `studio/engine.py`, `tools/project_pack.py`, `tools/patch_silence.py`, and all 8 viral templates (`T25–T32`):
+        1. Replaced 1-frame hard `-12 dB` ducking with voice-waveform **`sidechaincompress`** (`attack=75ms, release=420ms`, smooth `-8 dB` max duck — zero pre-VO volume cliff).
+        2. Added automatic **real recorded CC0 cabin/road ambience gap-fill** (`truck-car_0006_car_idle_01.wav`) inside `master()` + `patch_silence.py` (replaces synthetic `anoisesrc`, guarantees **0 silence dropouts** `< -38 dB` across raw Axon dashcam muted-mic spans).
+        3. Upgraded `master()` to **4x-oversampled true-peak limiting** (`aresample=192000 -> dual alimiter -> aresample=48000`) hitting `-14.1..-14.7 LUFS / TP -1.6..-3.3 dBTP` on Attempt #1.
+        4. Added **30fps transparent RGBA Typewriter `CASE 1..5` cards** (`card_typewriter_mov` + real CC0 keyboard SFX `typewriter_0017_tick_02_keyboard_typing.wav`), removed duplicate `transition` segments, and disabled blind `tactical_callout` across all 32 templates.
+      - Rebuilt & verified all **5 Master Benchmark videos** (Continuous Capture Bridge + `1.3x` cruising ramps + End-of-Case Charges + spoken `"Case 1..5"` + `0` black/freeze + `0` silence dropouts + Whisper + visual QC sheets inspected):
+        - `02-Dust-Diesel / 01` (`21:34`, `T28`, James, `-14.7 LUFS / -1.6 TP`, `0` dropouts, owner approved `"ok ha best"`)
+        - `02-Dust-Diesel / 02` (`23:24`, `T27`, Brian, `-14.1 LUFS / -2.0 TP`, `0` dropouts; dropped copyright-risky KCAL 9 news clip)
+        - `01-Pursuit-Vector / 02` (`22:54`, `T25`, James, `-14.1 LUFS / -2.7 TP`, `0` dropouts)
+        - `01-Pursuit-Vector / 03` (`24:26`, `T25`, James, `-14.2 LUFS / -2.2 TP`, `0` dropouts)
+        - `03-Spike-Response / 02` (`25:37`, `T28`, George, `-14.2 LUFS / -3.3 TP`, `0` dropouts; 0 cross-channel duplicate clips)
+      - Full channel audit: **20/20 PASS** (`1920x1080 yuv420p`, `diff <= 0.12s`, thumbnails + metadata verified), `compileall` CLEAN, `tools/audit.py` **CLEAN (6/6)**, all heavy raw/build temp dirs cleaned. Ready for Phase A new production (`38-ch08-r2`, Ch09 v02, Ch10 v02).
+
+- 21 Dec 21:00 — **ALL 20/20 CHANNEL VIDEOS REBUILT ON 10/10 MASTER VIRAL BENCHMARK METHOD (100% COMPLETE)**:
+      - Rebuilt all remaining **15/15 videos** (total **20/20** across all 10 channels) on the exact owner-approved (`"ok ha best"`) 10/10 Master Viral Benchmark Method:
+        - 5 original agency/FOIA stories per video (dropped TV news rips in `02-v02` KCAL 9, `03-v03` CBS 2, `06-v01` Chopper 8/Sky 10, `06-v02` Local 8/NBC 7/39, plus non-chase ride-alongs).
+        - Continuous Capture Bridge (30–60s unbroken lead-up to every PIT/spike/takedown/arrest) + `1.3x` cruising ramps + `1.0x` climax/arrests.
+        - Hook-first 3-clip montage (`mute_source: true` + continuous VO + CC0 `car_pass`/`whoosh`), single 30fps animated Typewriter `CASE 1..5` cards (`T25–T32`) + CC0 keyboard SFX, spoken `"Case one." .. "Case five."`, end-of-case charges/outcomes, voice-triggered `sidechaincompress` ducking, CC0 cabin/road ambience gap-fill (**`0` silence dropouts across all 20 videos**).
+        - Permanently upgraded `studio/engine.py` mastering to 2-pass broadcast EBU R128 `loudnorm` + `lowpass=15kHz` + `asoftclip=tanh` + `256k AAC` (zero true-peak spikes/overflow) and fixed silent-montage loudness calibration fallback; polished `T31` & `T32` typewriter styling.
+      - Full 20/20 verification (`audit_all20.py`): **20/20 PASS, 0 FAIL** (`1920x1080 yuv420p`, `|diff| <= 0.12s`, `3` viral thumbnails + updated `metadata.md` per video, Whisper Hook + Case 1..5 verified, all 20 15-tile visual QC sheets inspected via `read_file`), `compileall` PASS, `tools/audit.py` **CLEAN (6/6)**, all heavy raw/build dirs cleaned (`C:` 95.6 GB free, `D:` 58.6 GB free).
+
+- 23 Dec 01:05 — **BATCH 2 COMPLETE: 20 BRAND-NEW FRESH VIDEOS (2 PER CHANNEL × 10 CHANNELS -> 40/40 LIBRARY DONE!)**:
+      - Produced, rendered on **Quadro T2000 GPU NVENC**, and visually QC-verified **20 brand-new videos** (2 per channel across all 10 channels — **100 fresh unused agency/FOIA chases**, zero cross-channel duplicates, zero TV news/vlogs/ride-alongs) on the 10/10 Master Viral Benchmark Method:
+        - `01-Pursuit-Vector` (T25, James): `04. 153 MPH Porsche Panamera PIT` (`30:01`), `05. 149 MPH Cadillac & 134 MPH Night PIT` (`30:24`) → **5 total**
+        - `02-Dust-Diesel` (T27, Brian): `03. 140 MPH Lexus Rollover & Sierra Off-Road` (`30:28`), `04. Mustang Pole Crash & Ranch Fence Rollover` (`28:48`) → **4 total**
+        - `03-Spike-Response` (T28, George): `04. Racing Tesla Spiked & Grappler Bumper Takedown` (`30:43`), `05. 140 MPH Cadillac Spiked & Stolen Cruiser Stopped` (`32:03`) → **5 total**
+        - `04-Stolen-Plate` (T26, Liam): `04. 158 MPH Scat Pack & Stolen Altima PIT` (`32:01`), `05. 150 MPH Hellcat & Stolen Box Truck Flipped` (`31:20`) → **5 total**
+        - `05-Two-Wheels-Down` (T32, Chris): `03. 130 MPH Sportbike Bumped & Pinned by State Police` (`31:36`), `04. Harley-Davidson Sent Airborne by State Police Tap` (`27:43`) → **4 total**
+        - `06-Air-Unit-Live` (T29, Roger): `03. Helicopter Tracks Rollover Crash & 160 MPH CBR` (`31:23`), `04. FLIR Tracks Spiked Carjackers & AIR 4 Highway PIT` (`31:21`) → **4 total**
+        - `07-Wrong-Way` (T31, Eric): `03. 100 MPH Wrong-Way Charger PIT & I-85 Altima` (`31:13`), `04. Wrong-Way PIT Off Overpass & Head-On Land Rover` (`34:39`) → **4 total**
+        - `08-County-Lines` (T30, Callum): `02. 35-Mile Florida I-4 Multi-County PIT & Fire Wreck` (`36:16`, NST outro surgically trimmed via lossless MPEG-TS stitch), `03. OK-AR State-Line Rollover & 4-County Murder Chase` (`31:23`) → **3 total**
+        - `09-Bail-Out` (T32, Sarah): `02. Armed Robbery F-150 Rollover & Rifle-Stopped Semi` (`32:27`), `03. Stolen Police Cruiser Chase & Detroit Shooting Bailout` (`37:03`) → **3 total**
+        - `10-Night-Shift` (T29, Adam): `02. Halloween 120 MPH PIT & Nighthawks Sportbike Chase` (`34:03`), `03. 110 MPH Night PIT With AR-15 & Bridge Abyss Takedown` (`34:54`) → **3 total**
+      - Generated & visually verified **60 fresh viral thumbnails (`thumbnail-A/B/C.jpg` × 20)** via `tools/viral_thumb.py` + local `gpt-image-2` proxy (including upgraded true Before/After splits for `05v03`/`05v04`) → QC board `docs/batch2-20-viral-thumbs-QC.jpg`.
+      - Permanently hardened `studio/engine.py` mastering peak limiter (`asoftclip=tanh` + `alimiter` + `lim` floor `0.42`, 6 attempts) so even extreme motorcycle/static transients pass `-14 LUFS / <= -1.5 dBTP` cleanly.
+      - Full 40/40 channel audit: **40/40 PASS** (`1920x1080 yuv420p`, `|diff| <= 0.12s`, `th=3/3` on all 40, **200 unique YouTube IDs / `0` duplicates** across all 40 videos), `library/used.json` synced (`128 -> 229 IDs`), `compileall` PASS, `tools/audit.py` **CLEAN (6/6)**, all heavy raw/build scratch folders cleaned.
+
+- 23 Dec 18:22 — **BATCH 3 COMPLETE: 10 BRAND-NEW FRESH VIDEOS (EVERY SINGLE CHANNEL NOW 5/5 -> 50/50 LIBRARY COMPLETE!)**:
+      - Completed all 7 channels that had 3 or 4 videos up to **exact 5 videos per channel across all 10 channels (50/50 total)** on the 10/10 Master Viral Benchmark Method (Quadro T2000 GPU NVENC, 50 brand-new unused agency/FOIA chases, zero cross-channel duplicates, zero TV news/vlogs/compilations/NST outros):
+        - `02-Dust-Diesel` (T27, Brian): `05. 105 MPH Cornfield PIT & Lifted Silverado Takedown` (`27:46`, `I -15.0 / TP -3.2`) → **5/5**
+        - `05-Two-Wheels-Down` (T32, Chris): `05. 140 MPH Lane-Split Crash & Highway 78 Bike PIT` (`37:00`, `I -14.2 / TP -4.3`) → **5/5**
+        - `06-Air-Unit-Live` (T29, Roger): `05. Bay Bridge FLIR Track & Carondelet Park Takedown` (`37:52`, `I -14.4 / TP -2.5`) → **5/5**
+        - `07-Wrong-Way` (T31, Eric): `05. 118 MPH I-55 Wrong-Way TVI & Rush-Hour Land Rover Pin` (`34:15`, `I -14.2 / TP -3.0`) → **5/5**
+        - `08-County-Lines` (T30, Callum): `04. Georgia-to-Alabama PIT & 141 MPH Oklahoma Line TVI` (`35:59`, `I -14.2 / TP -3.5`), `05. Carjacked Box Truck Rampage & Memphis-to-Arkansas TVI` (`38:58`, `I -15.0 / TP -1.5`) → **5/5**
+        - `09-Bail-Out` (T32, Sarah): `04. I-285 Wall-Climb Bailout & Downtown Foot Sprint` (`36:59`, `I -14.2 / TP -4.1`), `05. 133 MPH Corvette K9 Extraction & Stolen SUV Woods Takedown` (`37:46`, `I -14.2 / TP -4.0`) → **5/5**
+        - `10-Night-Shift` (T29, Adam): `04. 150 MPH Blackout Charger PIT & Midnight Rollover Takedown` (`40:02`, `I -14.3 / TP -2.9`), `05. 130 MPH Blackout Charger RT & 141 MPH I-49 Pickup TVI` (`35:09`, `I -14.2 / TP -3.6`) → **5/5**
+      - Generated & visually verified **30 fresh viral thumbnails (`thumbnail-A/B/C.jpg` × 10)** via `tools/viral_thumb.py` + local `gpt-image-2` proxy (including true Before/After split for `05v05`) → QC board `docs/batch3-10-viral-thumbs-QC.jpg`.
+      - All 10/10 15-tile video QC contact sheets inspected via `read_file`, Whisper Hook + `Case 1..5` verified, `0` audio silence dropouts across all 10 videos, and every single scratch/build directory purged cleanly as each video finished (`C:\chase-work\` & `studio\runs\` 100% empty; `C:` 199.9 GB free, `D:` 422.7 GB free).
+      - Full 50/50 audit (`audit_all50.py`): **50/50 PASS, 0 FAIL** (`5` videos in every one of the 10 channels, `1920x1080 yuv420p`, `th=3/3` on all 50, **250 unique YouTube IDs / `0` duplicates**), `library/used.json` synced cleanly, `compileall` PASS, `tools/audit.py` **CLEAN (6/6)**.

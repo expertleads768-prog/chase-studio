@@ -17,8 +17,12 @@ NARR_LO, NARR_HI = 0.50, 0.60
 ALLOWED_FREEZE = 4.0     # chapter cards 3.6 s static hote hain; is se lamba freeze = fail
 
 
+FFMPEG = r'D:\Tools\ffmpeg-nvenc\bin\ffmpeg.exe' if os.path.exists(r'D:\Tools\ffmpeg-nvenc\bin\ffmpeg.exe') else 'ffmpeg'
+FFPROBE = r'D:\Tools\ffmpeg-nvenc\bin\ffprobe.exe' if os.path.exists(r'D:\Tools\ffmpeg-nvenc\bin\ffprobe.exe') else 'ffprobe'
+
+
 def probe_dur(path):
-    p = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+    p = subprocess.run([FFPROBE, '-v', 'error', '-show_entries', 'format=duration',
                         '-of', 'csv=p=0', path], capture_output=True, text=True)
     try:
         return float((p.stdout or '0').strip())
@@ -27,13 +31,13 @@ def probe_dur(path):
 
 
 def ff(args, timeout=3600):
-    p = subprocess.run(['ffmpeg', '-hide_banner', '-nostats'] + args,
+    p = subprocess.run([FFMPEG, '-hide_banner', '-nostats'] + args,
                        capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=timeout)
     return (p.stderr or '') + (p.stdout or '')
 
 
 def loudness(path):
-    log = ff(['-i', path, '-af', 'ebur128=peak=true', '-f', 'null', '-'])
+    log = ff(['-vn', '-i', path, '-af', 'ebur128=peak=true', '-f', 'null', '-'])
     m = re.findall(r'I:\s*(-?\d+\.?\d*)\s*LUFS', log)
     tp = re.findall(r'True peak:\s*Peak:\s*(-?\d+\.?\d*)\s*dBFS', log)
     lra = re.findall(r'LRA:\s*(-?\d+\.?\d*)\s*LU', log)
@@ -43,9 +47,21 @@ def loudness(path):
 
 
 def detect(path, filt, key, audio=False):
-    flag = '-af' if audio else '-vf'
-    log = ff(['-i', path, flag, filt, '-f', 'null', '-'])
+    if audio:
+        log = ff(['-vn', '-i', path, '-af', filt, '-f', 'null', '-'])
+    else:
+        log = ff(['-hwaccel', 'cuda', '-hwaccel_output_format', 'cuda', '-i', path,
+                  '-vf', f'scale_cuda=320:180:format=nv12,hwdownload,format=nv12,{filt}', '-an', '-f', 'null', '-'])
     return [float(x) for x in re.findall(key + r':\s*(-?\d+\.?\d*)', log)]
+
+
+def detect_black_and_freeze(path):
+    """Single GPU-downscaled pass for both blackdetect and freezedetect (~20x faster than 2x 1080p CPU passes)."""
+    filt = 'scale_cuda=320:180:format=nv12,hwdownload,format=nv12,blackdetect=d=0.1:pic_th=0.98,freezedetect=n=0.003:d=1.0'
+    log = ff(['-hwaccel', 'cuda', '-hwaccel_output_format', 'cuda', '-i', path, '-vf', filt, '-an', '-f', 'null', '-'])
+    blk = [float(x) for x in re.findall(r'black_duration:\s*(-?\d+\.?\d*)', log)]
+    frz = [float(x) for x in re.findall(r'freeze_duration:\s*(-?\d+\.?\d*)', log)]
+    return blk, frz
 
 
 def main():
@@ -87,10 +103,9 @@ def main():
     add('true peak', f'{tp} dBTP' if tp is not None else '?', tp is not None and tp <= -1.0, '≤ -1.5 best')
     add('LRA', f'{lra} LU' if lra is not None else '?', lra is not None and lra <= 11, '')
 
-    blk = detect(a.video, 'blackdetect=d=0.1:pic_th=0.98', 'black_duration')
+    blk, frz = detect_black_and_freeze(a.video)
     add('black frames', f'{len(blk)}', len(blk) == 0, '0 chahiye')
 
-    frz = detect(a.video, 'freezedetect=n=0.003:d=1.0', 'freeze_duration')
     longf = [d for d in frz if d >= ALLOWED_FREEZE]
     add('frozen', f'{len(frz)} (>=1s: {len(longf)})', len(longf) == 0, 'transition bhi moving ho')
 

@@ -32,11 +32,17 @@ def _load_dotenv():
 
 _load_dotenv()
 
-# Prefer GPU NVENC-compatible FFmpeg when available (Windows Quadro rule)
+# Prefer GPU NVENC-compatible FFmpeg when available (Windows Quadro rule), fallback to system PATH
+FFMPEG = 'ffmpeg'
+FFPROBE = 'ffprobe'
 for _ffdir in (os.environ.get('CHASE_FFMPEG_DIR', ''), r'D:\Tools\ffmpeg-nvenc\bin'):
     if _ffdir and os.path.isdir(_ffdir):
         if _ffdir.lower() not in os.environ.get('PATH', '').lower():
             os.environ['PATH'] = _ffdir + os.pathsep + os.environ.get('PATH', '')
+        if os.path.exists(os.path.join(_ffdir, 'ffmpeg.exe')):
+            FFMPEG = os.path.join(_ffdir, 'ffmpeg.exe')
+        if os.path.exists(os.path.join(_ffdir, 'ffprobe.exe')):
+            FFPROBE = os.path.join(_ffdir, 'ffprobe.exe')
         break
 
 _LEGACY_MEDIA = r'D:\YT videos\Police Chase'
@@ -49,9 +55,22 @@ STAGING_DIR = os.environ.get('CHASE_STAGING_DIR') or (
     r'C:\chase-work' if os.name == 'nt' and os.path.isdir('C:\\')
     else os.path.join(tempfile.gettempdir(), 'chase-work')
 )
-_LEGACY_SFX = r'D:\SFX Library\sounds\whoosh\whoosh_0004_whoosh_04_swoosh_06.mp3'
-SFX_DEFAULT = os.environ.get('CHASE_SFX_FILE') or (
-    _LEGACY_SFX if os.path.exists(_LEGACY_SFX) else os.path.join(STUDIO, 'assets', 'whoosh.mp3')
+SFX_DIR = os.path.join(STUDIO, 'assets', 'sfx')
+
+
+def sfx_path(filename, legacy=''):
+    """Resolve real CC0 SFX: bundled studio/assets/sfx first, then optional legacy path."""
+    bundled = os.path.join(SFX_DIR, filename)
+    if os.path.exists(bundled):
+        return bundled
+    if legacy and os.path.exists(legacy):
+        return legacy
+    return bundled
+
+
+SFX_DEFAULT = os.environ.get('CHASE_SFX_FILE') or sfx_path(
+    'whoosh_0004_whoosh_04_swoosh_06.mp3',
+    r'D:\SFX Library\sounds\whoosh\whoosh_0004_whoosh_04_swoosh_06.mp3',
 )
 
 
