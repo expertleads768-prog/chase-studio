@@ -187,11 +187,35 @@ def write_fresh_report(days: int, scan_out: str, audit_rc: int, ch_out: str) -> 
     return report_path
 
 
+def git_auto_push():
+    """Commit & push updated library/desk files to GitHub when --git-push is set."""
+    paths = [
+        "library/videos.csv", "library/index.csv", "library/coverage-report.csv",
+        "library/desk-log.json", "library/.files.json", "library/FRESH-CASES-REPORT.md",
+        "desk/site/index.html", "desk/site/clips.json",
+    ]
+    existing = [p for p in paths if (ROOT / p).exists()]
+    if not existing:
+        return
+    subprocess.run(["git", "add"] + existing, cwd=str(ROOT), check=False)
+    diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=str(ROOT))
+    if diff.returncode == 0:
+        print("\n=== [GitHub Auto-Sync] No new library changes to push ===", flush=True)
+        return
+    msg = f"Auto daily fresh cases refresh ({datetime.date.today().isoformat()})"
+    c = subprocess.run(["git", "commit", "-m", msg], cwd=str(ROOT), capture_output=True, text=True)
+    p = subprocess.run(["git", "push", "origin", "main"], cwd=str(ROOT), capture_output=True, text=True)
+    print(f"\n=== [GitHub Auto-Sync] commit={c.returncode} push={p.returncode} ===", flush=True)
+    if p.stderr:
+        print("  " + p.stderr.strip().splitlines()[-1], flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=14, help="Look back N days on RSS feeds (default 14)")
     ap.add_argument("--no-scan", action="store_true", help="Skip RSS scan, rebuild index/site/report only")
     ap.add_argument("--workers", type=int, default=6, help="Parallel channel scan workers (default 6)")
+    ap.add_argument("--git-push", action="store_true", help="Auto-commit & push refreshed library/report to GitHub")
     a = ap.parse_args()
 
     t0 = time.time()
@@ -211,6 +235,8 @@ def main():
 
     _, ch_out = run_step("Channel Supply Check", [str(HERE / "channels.py"), "list"])
     report_path = write_fresh_report(a.days, scan_out, audit_rc, ch_out)
+    if a.git_push and audit_rc == 0:
+        git_auto_push()
     print(f"\nDAILY REFRESH COMPLETE in {time.time() - t0:.1f}s -> {report_path}", flush=True)
     return 0 if audit_rc == 0 else 1
 
