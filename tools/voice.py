@@ -26,7 +26,6 @@ ENV_FILES = [
     os.path.join(C.ROOT, 'config.env'),
     os.path.join(C.STUDIO, 'config.env'),
     os.path.join(C.ROOT, '.env'),
-    r'D:\Main Pipeline\Claude\Avatar Automation\faceless-studio\.env',
 ]
 DEFAULT_VOICE = 'EkK5I93UQWFDigLMpZcX'
 DEFAULT_SPEED = '1.2'
@@ -37,7 +36,7 @@ def cfg():
     for p in ENV_FILES:
         if not os.path.exists(p):
             continue
-        for line in open(p, encoding='utf-8', errors='replace'):
+        for line in open(p, encoding='utf-8-sig', errors='replace'):
             line = line.strip()
             if not line or line.startswith('#') or '=' not in line:
                 continue
@@ -51,7 +50,7 @@ def key():
     c = cfg()
     k = c.get('AI33_KEY') or c.get('AI33_API_KEY')
     if not k:
-        raise SystemExit('AI33_KEY nahi mila — studio/config.env mein daalo, ya --edge chalao')
+        raise SystemExit('AI33_KEY nahi mila — repo root config.env mein AI33_KEY=... daalo, ya --edge chalao')
     return k
 
 

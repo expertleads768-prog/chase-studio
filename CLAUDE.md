@@ -10,7 +10,7 @@
 | Folder / File | Purpose |
 |---|---|
 | `library/` | **9,010+ verified agency & FOIA police-chase clips** (`index.csv`, `sources.csv`, `used.json`, `FRESH-CASES-REPORT.md`) |
-| `tools/` | Complete CLI suite: `daily_refresh.py`, `desk.py`, `find_clip.py`, `channels.py`, `fetch_batch.py`, `master_builder.py`, `viral_thumb.py`, `qa.py`, `audit.py` |
+| `tools/` | Complete CLI suite: `doctor.py`, `sync.py`, `daily_refresh.py`, `desk.py`, `find_clip.py`, `channels.py`, `fetch_batch.py`, `master_builder.py`, `viral_thumb.py`, `qa.py`, `audit.py` |
 | `studio/` | GPU NVENC render engine (`engine.py`, `build.py`), **32 templates (`T01–T32`, viral showcase `T25–T32`)**, and bundled real CC0 SFX (`studio/assets/sfx/`) |
 | `desk/site/index.html` | Offline visual dashboard of newest uploads & top Tier A/B cases |
 | `niche/` & `docs/` | Competitor research, viral thumbnail contact sheets (`docs/ALL-VIRAL-THUMBNAILS.jpg`), commentary rules (`docs/COMMENTARY-RULES.md`), `RUNBOOK.md` |
@@ -41,7 +41,7 @@ Every full-length video (`28–40 min`, `1920×1080 30fps yuv420p`) follows the 
    python -X utf8 tools/fetch_batch.py "<staging>\_<tag>_full" "c1:<id>,c2:<id>,c3:<id>,c4:<id>,c5:<id>,c6:<id>"
    ```
    - **Visually inspect EVERY `map_cN.jpg` contact sheet** before writing the spec! Drop any clip that has no clear capture/PIT/takedown, is a compilation, or is off-lane. Watch out for Natural State Transparency (NST) photo outros at the very end (~last 35–45s).
-3. **Write `spec_<tag>.json`:**
+3. **Write `spec_<tag>.json`** (follow exact schema in **`docs/SPEC-SCHEMA.md`** & **`docs/spec.example.json`**):
    - **5 complete stories**, each structured with **Continuous Capture Bridge** (30–60s unbroken `1.0x` lead-up straight into the PIT/spike/takedown/arrest!), **`1.3x` cruising ramps** for long highway stretches, and **`1.0x` real-time climax + arrest**.
    - **Hook-First 3-Clip Montage (`0:00–0:20`):** `mute_source: true` + continuous narrator Cold Open + real CC0 `car_pass` bed & `whoosh` sting.
    - **Single 30fps Animated Typewriter `CASE 1..5` Cards (`T25–T32`)** + real CC0 keyboard tick SFX + spoken `"Case one." .. "Case five."`

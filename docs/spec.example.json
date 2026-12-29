@@ -1,0 +1,63 @@
+{
+  "tag": "ch01_ep06",
+  "channel_name": "Pursuit Vector",
+  "lane": "pit+highway",
+  "template": "T25",
+  "voice_id": "EkK5I93UQWFDigLMpZcX",
+  "voice_name": "James",
+  "voice_speed": "1.2",
+  "full_dir": "C:/chase-work/_ch01_ep06_full",
+  "dest_dir": "./projects/channels/01-Pursuit-Vector/06. Example Five PIT Pursuits",
+  "end_text": "PURSUIT VECTOR DEBRIEF",
+  "meta_header": "CH01 EP06 — Five Highway PIT Pursuits",
+  "titles": [
+    "5 High-Speed Drivers Who Thought They Could Outrun a State Trooper PIT",
+    "When a 130 MPH Highway Run Meets a Textbook Trooper PIT (5 Cases)",
+    "Five Highway Pursuits That Ended the Second Troopers Closed the Gap"
+  ],
+  "description": "Five real American dashcam pursuits analyzed from initial traffic stop to final PIT maneuver and arrest. Every clip is sourced directly from official agency and FOIA releases, credited below.",
+  "hooks": [
+    [1, 225],
+    [3, 195],
+    [5, 240]
+  ],
+  "cases": [
+    {
+      "num": 1,
+      "card": "I-40 ARKANSAS · 134 MPH PIT",
+      "credit": "Natural State Transparency",
+      "agency": "Arkansas State Police",
+      "date": "2026-10-12",
+      "url": "https://www.youtube.com/watch?v=REPLACE_ID1",
+      "desc": "I-40 Arkansas: 134 MPH Sedan Stopped With Highway PIT",
+      "climax_off": 230,
+      "acts": [
+        ["c1.mp4", 10, 75, 1.0],
+        ["c1.mp4", 75, 210, 1.3],
+        ["c1.mp4", 210, 355, 1.0]
+      ]
+    },
+    {
+      "num": 2,
+      "card": "I-75 GEORGIA · GSP TAKEDOWN",
+      "credit": "Georgia State Patrol Dashcam",
+      "agency": "Georgia State Patrol",
+      "date": "2026-10-18",
+      "url": "https://www.youtube.com/watch?v=REPLACE_ID2",
+      "desc": "I-75 Georgia: Trooper Closes Gap for Clean PIT",
+      "climax_off": 215,
+      "acts": [
+        ["c2.mp4", 15, 80, 1.0],
+        ["c2.mp4", 80, 200, 1.3],
+        ["c2.mp4", 200, 340, 1.0]
+      ]
+    }
+  ],
+  "script_blocks": [
+    ["Cold Open", 1, "0:00", "A sedan pushes past one hundred thirty miles an hour on Interstate 40 until a trooper lines up his front bumper. Minutes later, another fleeing driver spins across three lanes of Georgia traffic. Coming up, five real highway pursuits stopped by precision PIT maneuvers."],
+    ["Case 1", 1, "0:01", "Case one. Arkansas State Police clock a dark sedan accelerating away from a routine stop on Interstate 40."],
+    ["Case 1", 1, "1:10", "The driver weaves through commercial traffic, but the trooper holds a disciplined lane position while waiting for an open stretch."],
+    ["Case 1", 1, "2:55", "With the shoulder clear, the cruiser taps the rear quarter panel and rotates the vehicle cleanly off the travel lanes."],
+    ["Case 1", 1, "4:20", "Troopers take the driver into custody without injury. According to the agency release, the suspect was charged with felony fleeing and reckless driving."]
+  ]
+}

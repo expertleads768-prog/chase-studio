@@ -1,36 +1,47 @@
-# UPDATES — library taaza rakhne ke 3 tareeqe
+# UPDATES — Automatic Daily Fresh Cases & GitHub Sync
 
-Library do hisson mein hai:
-1. **Code + tools** (git) — `tools/`, `studio/`, `docs/`, `niche/`
-2. **Data** (`library/`) — sources.csv, videos.csv, index.csv, competitor_videos.csv
+Chase Studio keeps your clip library fresh automatically — **no license server required**.
 
-## Mode A — kuch nahi (default)
-Repo jaisa hai waisa. Library purani rahegi, magar sab chalta rahega.
+---
 
-## Mode B — khud update karo (recommended)
+## 1. Fastest Way for Friends / Collaborators (`tools/sync.py`)
+
+If the main PC pushes daily fresh cases to GitHub (`origin/main`), run **1 command** (or ask your AI agent *"sync fresh cases"*):
+
 ```bash
-python tools/update.py            # naye channels + naye uploads + index + coverage
-python tools/update.py --index-only
+python -X utf8 tools/sync.py
 ```
-Resumable hai: `library/raw/<handle>.json` cache ki wajah se sirf naye channels fetch hote hain.
-20-30 min (250+ channels) — pehli dafa; baad mein 5-10 min.
 
-## Mode C — schedule par (roz)
-Windows Task Scheduler (owner apni marzi se):
+- Pulls the latest `library/index.csv`, `library/videos.csv`, `library/FRESH-CASES-REPORT.md`, `desk/site/index.html`, and any engine/template upgrades.
+- **Zero merge conflicts:** automatically preserves your local `library/used.json` so your used-clip ledger is never overwritten.
+
+---
+
+## 2. Independent Automatic Daily Refresh on Your Own PC (Windows)
+
+Double-click **`setup_daily_task.bat`** once.
+
+- Registers a silent Windows Scheduled Task (**`ChaseStudio-DailyDesk`**) running every day at **8:00 AM** (with `StartWhenAvailable`, so if the PC was asleep/off at 8 AM, it catches up automatically when turned on).
+- Scans all **267+ active verified agency & FOIA channels** using your home internet (YouTube RSS + automatic `yt-dlp --flat-playlist` fallback if RSS returns `503`), rebuilds `library/index.csv`, runs `dedupe.py` + `audit.py` (6/6 hygiene gate), updates `desk/site/index.html`, and writes `library/FRESH-CASES-REPORT.md`.
+
+To run a manual refresh anytime (Windows / Mac / Linux):
+```bash
+python -X utf8 tools/daily_refresh.py --days 14
 ```
-schtasks /create /tn "chase-studio update" /sc daily /st 05:00 ^
-  /tr "cmd /c cd /d \"D:\Main Pipeline\Claude\chase-studio\" && python tools\update.py >> library\update.log 2>&1"
+
+---
+
+## 3. Maintainer Mode (Auto-Push Daily Cases to GitHub)
+
+On the maintainer's PC (with SSH push access to `origin/main`), add `--git-push`:
+```bash
+python -X utf8 tools/daily_refresh.py --days 14 --git-push
 ```
-(AGENTS.md rule: desktop `.bat` banao hi nahi — schedule seedha command chalawe.)
+Every morning after passing the 6/6 hygiene audit, updated `library/` and `desk/site/` files are committed and pushed to GitHub automatically (`library/used.json` and `config.env` are never touched).
 
-## Kya update hota hai
-| File | Kaise |
-|---|---|
-| `library/sources.csv` | naye discovery/snowball channels (verify_sources) |
-| `library/videos.csv` | naye uploads (backfill, dedupe by video_id) |
-| `library/index.csv` | score/tier/analog dobara (build_index) |
-| `library/coverage-report.csv` | kaun kitna de raha hai (update.py) |
+---
 
-## Kya NAHI hota
-- `library/used.json` (tumhara ledger) — chhua nahi jata.
-- Template/edited files — git pull se overwrite nahi (student ke S-templates gitignored).
+## What Never Gets Overwritten
+- `config.env` (gitignored — your API keys & paths stay private)
+- `library/used.json` (protected by `tools/sync.py`)
+- Your rendered videos and custom templates

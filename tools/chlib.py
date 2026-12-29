@@ -18,7 +18,7 @@ def _load_dotenv():
         if not os.path.exists(p):
             continue
         try:
-            for line in open(p, encoding='utf-8', errors='replace'):
+            for line in open(p, encoding='utf-8-sig', errors='replace'):
                 line = line.strip()
                 if not line or line.startswith('#') or '=' not in line:
                     continue

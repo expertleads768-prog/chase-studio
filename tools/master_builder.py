@@ -7,7 +7,6 @@ Usage:
 import hashlib, json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 from PIL import Image, ImageDraw
-from faster_whisper import WhisperModel
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -16,7 +15,6 @@ sys.path.insert(0, str(ROOT / 'studio'))
 import chlib as C
 import voice as V
 import engine as E
-import reorder_hook_first as R
 
 FFMPEG = C.FFMPEG
 FFPROBE = C.FFPROBE
@@ -26,7 +24,27 @@ HOOK_STING_SFX = C.sfx_path('whoosh_0004_whoosh_04_swoosh_06.mp3', r'D:\SFX Libr
 NVENC = ['-c:v', 'h264_nvenc', '-preset', 'p4', '-rc', 'vbr', '-cq', '20',
          '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709',
          '-color_trc', 'bt709', '-color_range', 'tv', '-r', '30']
+CPU_ENC = ['-c:v', 'libx264', '-preset', 'fast', '-crf', '20',
+           '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709',
+           '-color_trc', 'bt709', '-color_range', 'tv', '-r', '30']
 AAC = ['-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2']
+
+
+def fmt_ts(sec):
+    s = max(0, int(float(sec)))
+    return f'{s // 60}:{s % 60:02d}'
+
+
+_HAS_NVENC = None
+def has_nvenc():
+    global _HAS_NVENC
+    if _HAS_NVENC is None:
+        try:
+            r = subprocess.run([FFMPEG, '-hide_banner', '-encoders'], capture_output=True, text=True, timeout=10)
+            _HAS_NVENC = ('h264_nvenc' in (r.stdout or ''))
+        except Exception:
+            _HAS_NVENC = False
+    return _HAS_NVENC
 
 
 def probe_dur(p):
@@ -68,8 +86,9 @@ def build_story_clip(full_dir, acts, out_mp4, work_dir, case_num):
         if ai < len(acts) - 1:
             af += f',afade=t=out:st={max(0.5, adur - 0.15):.2f}:d=0.15'
         is_16_9 = (sh > 0 and abs((sw / sh) - (16.0 / 9.0)) < 0.03)
-        if sw == 1920 and sh == 1080:
-            vf_gpu = f'setpts={pts_expr},scale_cuda=format=nv12'
+        cmd_gpu = None
+        if has_nvenc() and is_16_9:
+            vf_gpu = f'setpts={pts_expr},scale_cuda=format=nv12' if (sw == 1920 and sh == 1080) else f'setpts={pts_expr},scale_cuda=1920:1080:format=nv12'
             nv_gpu = ['-c:v', 'h264_nvenc', '-preset', 'p4', '-rc', 'vbr', '-cq', '20',
                       '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-r', '30']
             cmd_gpu = [FFMPEG, '-hide_banner', '-loglevel', 'warning', '-y',
@@ -77,28 +96,23 @@ def build_story_clip(full_dir, acts, out_mp4, work_dir, case_num):
                        '-ss', f'{ax:.2f}', '-i', str(raw_mp4), '-t', f'{raw_d:.2f}',
                        '-vf', vf_gpu, '-af', af, '-avoid_negative_ts', 'make_zero',
                        *nv_gpu, *AAC, str(ap)]
-        elif is_16_9:
-            vf_gpu = f'setpts={pts_expr},scale_cuda=1920:1080:format=nv12'
-            nv_gpu = ['-c:v', 'h264_nvenc', '-preset', 'p4', '-rc', 'vbr', '-cq', '20',
-                      '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-r', '30']
-            cmd_gpu = [FFMPEG, '-hide_banner', '-loglevel', 'warning', '-y',
-                       '-hwaccel', 'cuda', '-hwaccel_output_format', 'cuda',
-                       '-ss', f'{ax:.2f}', '-i', str(raw_mp4), '-t', f'{raw_d:.2f}',
-                       '-vf', vf_gpu, '-af', af, '-avoid_negative_ts', 'make_zero',
-                       *nv_gpu, *AAC, str(ap)]
-        else:
-            cmd_gpu = None
         try:
             if cmd_gpu is None:
-                raise RuntimeError('non-16:9')
+                raise RuntimeError('fallback')
             run_ff(cmd_gpu)
         except Exception:
             vf = (f'setpts={pts_expr},'
                   'scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1')
-            run_ff([FFMPEG, '-hide_banner', '-loglevel', 'warning', '-y', '-hwaccel', 'cuda',
-                    '-ss', f'{ax:.2f}', '-i', str(raw_mp4), '-t', f'{raw_d:.2f}',
-                    '-vf', vf, '-af', af, '-avoid_negative_ts', 'make_zero',
-                    *NVENC, *AAC, str(ap)])
+            if has_nvenc():
+                run_ff([FFMPEG, '-hide_banner', '-loglevel', 'warning', '-y', '-hwaccel', 'cuda',
+                        '-ss', f'{ax:.2f}', '-i', str(raw_mp4), '-t', f'{raw_d:.2f}',
+                        '-vf', vf, '-af', af, '-avoid_negative_ts', 'make_zero',
+                        *NVENC, *AAC, str(ap)])
+            else:
+                run_ff([FFMPEG, '-hide_banner', '-loglevel', 'warning', '-y',
+                        '-ss', f'{ax:.2f}', '-i', str(raw_mp4), '-t', f'{raw_d:.2f}',
+                        '-vf', vf, '-af', af, '-avoid_negative_ts', 'make_zero',
+                        *CPU_ENC, *AAC, str(ap)])
         parts.append(ap)
     cat = work_dir / f'c{case_num}_cat.txt'
     cat.write_text('\n'.join(f"file '{p.as_posix()}'" for p in parts) + '\n', encoding='utf-8')
@@ -110,13 +124,16 @@ def build_story_clip(full_dir, acts, out_mp4, work_dir, case_num):
 
 
 def detect_cuts(clip_path):
-    r = subprocess.run([FFMPEG, '-hide_banner', '-nostats', '-hwaccel', 'cuda', '-hwaccel_output_format', 'cuda',
-                        '-i', str(clip_path),
-                        '-vf', 'scale_cuda=320:180:format=nv12,hwdownload,format=nv12,blackdetect=d=0.09:pix_th=0.11,freezedetect=n=0.006:d=1.5',
-                        '-an', '-f', 'null', '-'],
-                       capture_output=True, text=True, encoding='utf-8', errors='replace')
-    if r.returncode != 0:
-        r = subprocess.run([FFMPEG, '-hide_banner', '-nostats', '-hwaccel', 'cuda', '-i', str(clip_path),
+    r = None
+    if has_nvenc():
+        r = subprocess.run([FFMPEG, '-hide_banner', '-nostats', '-hwaccel', 'cuda', '-hwaccel_output_format', 'cuda',
+                            '-i', str(clip_path),
+                            '-vf', 'scale_cuda=320:180:format=nv12,hwdownload,format=nv12,blackdetect=d=0.09:pix_th=0.11,freezedetect=n=0.006:d=1.5',
+                            '-an', '-f', 'null', '-'],
+                           capture_output=True, text=True, encoding='utf-8', errors='replace')
+    if r is None or r.returncode != 0:
+        hw = ['-hwaccel', 'cuda'] if has_nvenc() else []
+        r = subprocess.run([FFMPEG, '-hide_banner', '-nostats', *hw, '-i', str(clip_path),
                             '-vf', 'scale=320:180,blackdetect=d=0.09:pix_th=0.11,freezedetect=n=0.006:d=1.5', '-an', '-f', 'null', '-'],
                            capture_output=True, text=True, encoding='utf-8', errors='replace')
     cuts, f_st = [], None
@@ -185,12 +202,16 @@ def main():
             auto_cuts[f'case{cnum}_main'] = c_list
             print(f'    auto-snipped source black/freeze in case{cnum}_main: {c_list}', flush=True)
 
-    print(f'=== STEP 2 [{tag}]: Generating {voice_name} VOs ({len(script_blocks)} blocks) ===', flush=True)
+    vcfg = V.cfg()
+    has_ai33 = bool(vcfg.get('AI33_KEY') or vcfg.get('AI33_API_KEY'))
+    use_edge = (spec.get('voice_provider', '').lower() == 'edge') or (not has_ai33)
+    provider_label = 'edge-tts (free)' if use_edge else f'ai33 ({voice_speed})'
+    print(f'=== STEP 2 [{tag}]: Generating {voice_name} VOs ({len(script_blocks)} blocks, {provider_label}) ===', flush=True)
     manifest = []
     for idx, blk in enumerate(script_blocks):
         sec_t, case_n, cue_s, text = blk[0], int(blk[1]), blk[2], blk[3]
         mp3 = rb / 'audio' / 'vo' / f'{idx:02d}.mp3'
-        thash = hashlib.md5((voice_id + '|' + text).encode('utf-8')).hexdigest()[:8]
+        thash = hashlib.md5((('edge' if use_edge else voice_id) + '|' + text).encode('utf-8')).hexdigest()[:8]
         cached = vo_cache / f'{idx:02d}_{thash}.mp3'
         if cached.exists() and cached.stat().st_size > 8_000:
             shutil.copy2(cached, mp3)
@@ -199,13 +220,17 @@ def main():
         else:
             for att in range(14):
                 try:
-                    V.ai33_tts(text, str(mp3), voice_id, voice_speed)
+                    if use_edge:
+                        V.edge_tts(text, str(mp3))
+                    else:
+                        V.ai33_tts(text, str(mp3), voice_id, voice_speed)
                     if mp3.stat().st_size < 6_000:
                         raise RuntimeError('tiny mp3')
                     shutil.copy2(mp3, cached)
                     dur = probe_dur(mp3)
-                    print(f'  [AI33 ] {idx:02d}.mp3 ({dur:.2f}s) | {text[:60]}', flush=True)
-                    time.sleep(1.5)
+                    print(f'  [{"EDGE " if use_edge else "AI33 "}] {idx:02d}.mp3 ({dur:.2f}s) | {text[:60]}', flush=True)
+                    if not use_edge:
+                        time.sleep(1.5)
                     break
                 except Exception as ex:
                     wait_s = min(30, 5 + att * 4)
@@ -369,7 +394,7 @@ def main():
     credit_blocks = []
     for c in cases:
         cnum = int(c['num'])
-        chap_lines.append(f"{R.fmt_ts(tl_ch[f'Case {cnum}']):<5} Case {cnum} - {c['desc']}")
+        chap_lines.append(f"{fmt_ts(tl_ch[f'Case {cnum}']):<5} Case {cnum} - {c['desc']}")
         credit_blocks.append(
             f"**CASE {cnum} — {c['desc'].split(':')[0]}**\n"
             f"Agency: {c['agency']}\n"
@@ -377,7 +402,7 @@ def main():
             f"Source channel: {c['credit']}\n"
             f"Original footage: {c['url']}\n"
         )
-    chap_lines.append(f"{R.fmt_ts(outro_ts):<5} Final Recap")
+    chap_lines.append(f"{fmt_ts(outro_ts):<5} Final Recap")
 
     title_lines = '\n'.join(
         f"{i}. **{t}** ← #1" if i == 1 else f"{i}. {t}"
@@ -385,8 +410,8 @@ def main():
     )
     meta_md = f"""# METADATA — {spec['meta_header']} (Master Viral Benchmark Edition)
 
-**Final:** {R.fmt_ts(vd)} · 1080p30 · {len(cases)} Complete Continuous-Capture Stories (1.3x cruising ramps + Typewriter Case Cards + Smooth Sidechain Audio + End Charges Beat) · {tpl_id} · -14 LUFS
-**Lane:** {spec['lane']} · **Voice:** {voice_name} (ai33, {voice_speed})
+**Final:** {fmt_ts(vd)} · 1080p30 · {len(cases)} Complete Continuous-Capture Stories (1.3x cruising ramps + Typewriter Case Cards + Smooth Sidechain Audio + End Charges Beat) · {tpl_id} · -14 LUFS
+**Lane:** {spec['lane']} · **Voice:** {voice_name} ({provider_label})
 
 ---
 
@@ -447,16 +472,20 @@ Original narration, analysis and editing by {spec['channel_name']}.
         sheet.paste(im, ((i % 3) * 480, (i // 3) * 270))
     sheet.save(qc_out, quality=88)
 
-    m = WhisperModel('tiny.en', device='cpu', compute_type='int8', cpu_threads=4)
-    w_checks = [('HOOK+C1', 0.0, 27.0)] + [(f'C{i}_INTRO', tl_ch[f'Case {i}'], 10.0) for i in range(2, len(cases) + 1)]
-    for wtag, st, dur in w_checks:
-        wav = qc_tmp / f'{wtag}.wav'
-        run_ff([FFMPEG, '-hide_banner', '-loglevel', 'error', '-y', '-ss', f'{st:.2f}',
-                '-i', str(dest), '-t', f'{dur:.1f}', '-vn', '-ar', '16000', '-ac', '1', str(wav)])
-        segs, _ = m.transcribe(str(wav), beam_size=1, vad_filter=True)
-        print(f'\n=== [{tag}] WHISPER {wtag} ===', flush=True)
-        for s in segs:
-            print(f'  {st+s.start:6.1f}-{st+s.end:6.1f} | {s.text.strip()}', flush=True)
+    try:
+        from faster_whisper import WhisperModel
+        m = WhisperModel('tiny.en', device='cpu', compute_type='int8', cpu_threads=4)
+        w_checks = [('HOOK+C1', 0.0, 27.0)] + [(f'C{i}_INTRO', tl_ch[f'Case {i}'], 10.0) for i in range(2, len(cases) + 1)]
+        for wtag, st, dur in w_checks:
+            wav = qc_tmp / f'{wtag}.wav'
+            run_ff([FFMPEG, '-hide_banner', '-loglevel', 'error', '-y', '-ss', f'{st:.2f}',
+                    '-i', str(dest), '-t', f'{dur:.1f}', '-vn', '-ar', '16000', '-ac', '1', str(wav)])
+            segs, _ = m.transcribe(str(wav), beam_size=1, vad_filter=True)
+            print(f'\n=== [{tag}] WHISPER {wtag} ===', flush=True)
+            for s in segs:
+                print(f'  {st+s.start:6.1f}-{st+s.end:6.1f} | {s.text.strip()}', flush=True)
+    except ImportError:
+        print('\n  [INFO] faster-whisper not installed — skipping Whisper check (pip install faster-whisper to enable).', flush=True)
 
     # Clean up heavy build artifacts + raw downloads automatically
     shutil.rmtree(built_mp4.parent.parent, ignore_errors=True)

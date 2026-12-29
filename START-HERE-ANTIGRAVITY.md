@@ -15,13 +15,17 @@
   - **16 viral 2026 thumbnail templates** (`tools/viral_thumb.py`, showcase in `docs/ALL-VIRAL-THUMBNAILS.jpg`).
 
 ## 2. First-Time Setup on a New PC (3 Minutes)
-1. Install **Python 3.10+**, **FFmpeg** (with NVIDIA NVENC support on GPU PCs), and **yt-dlp**:
+1. Install **Python 3.10+**, **FFmpeg** (with NVIDIA NVENC support on GPU PCs), and Python dependencies:
    ```bash
-   pip install pillow faster-whisper yt-dlp edge-tts
+   pip install -r requirements.txt
    ```
-2. Copy `config.env.example` → `config.env` and add your `AI33_KEY` (or leave blank to use free `edge-tts`). Optionally set `CHASE_MEDIA_DIR` and `CHASE_STAGING_DIR`.
-3. *(Windows)* Double-click **`setup_daily_task.bat`** to turn on automatic daily 8:00 AM fresh-cases updates (or run `python -X utf8 tools/daily_refresh.py --days 14` anytime).
-4. Open this folder in **Antigravity / Claude Code / Cursor** and simply tell the agent: *"Make a new video for Channel 01"* — the agent reads `CLAUDE.md` and runs the entire pipeline automatically!
+2. Copy `config.env.example` → `config.env` and add your `AI33_KEY` (or leave blank to use free `edge-tts` automatically). Optionally set `CHASE_MEDIA_DIR` and `CHASE_STAGING_DIR`.
+3. Run the 1-command readiness check:
+   ```bash
+   python -X utf8 tools/doctor.py
+   ```
+4. *(Windows)* Double-click **`setup_daily_task.bat`** to turn on automatic daily 8:00 AM fresh-cases updates on your own PC — **OR** run `python -X utf8 tools/sync.py` anytime to pull daily fresh cases directly from GitHub with zero `used.json` conflicts.
+5. Open this folder in **Antigravity / Claude Code / Cursor** and simply tell the agent: *"Make a new video for Channel 01"* — the agent reads `CLAUDE.md` + `docs/SPEC-SCHEMA.md` and runs the entire pipeline automatically!
 
 ## 3. 10-Channel Blueprint (`niche/channels/channels.json`)
 
@@ -54,4 +58,4 @@ python -X utf8 tools/master_builder.py spec_ep01.json
 python -X utf8 tools/audit.py
 ```
 
-See `CLAUDE.md` for all hard rules, `docs/COMMENTARY-RULES.md` for script rules, and `docs/RUNBOOK.md` for individual tool flags.
+See `CLAUDE.md` for all hard rules, `docs/SPEC-SCHEMA.md` + `docs/spec.example.json` for exact `spec.json` syntax, `docs/COMMENTARY-RULES.md` for script rules, and `docs/RUNBOOK.md` for individual tool flags.
