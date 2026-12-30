@@ -47,5 +47,16 @@
   "new": 16,
   "chase": 16,
   "secs": 261.1
+ },
+ {
+  "at": "2026-12-30 08:02",
+  "mode": "ytdlp",
+  "channels": 267,
+  "responded": 267,
+  "entries": 2249,
+  "fresh": 155,
+  "new": 6,
+  "chase": 6,
+  "secs": 164.7
  }
 ]

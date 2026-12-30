@@ -1,17 +1,20 @@
 # Chase Studio — Fresh Cases Daily Report
 
-**Last Updated:** 2026-12-29 08:06 · **Audit Gate:** CLEAN (6/6)
-**Latest RSS Scan:** `2026-12-29 08:04` — `267` channels scanned → **`+16` new chase cases** (`261s`)
+**Last Updated:** 2026-12-30 08:04 · **Audit Gate:** CLEAN (6/6)
+**Latest RSS Scan:** `2026-12-30 08:02` — `267` channels scanned → **`+6` new chase cases** (`165s`)
 
 ## Library Snapshot
-- **Total Usable Clips (`index.csv`):** `9,023` (Tiers: `A:96` · `B:546` · `C:2097` · `D:6284`)
-- **Used Clips (`used.json`):** `279` · **Fresh Unused Clips Ready:** `8,744` (`A+B unused: 446`)
+- **Total Usable Clips (`index.csv`):** `9,026` (Tiers: `A:96` · `B:546` · `C:2097` · `D:6287`)
+- **Used Clips (`used.json`):** `279` · **Fresh Unused Clips Ready:** `8,747` (`A+B unused: 446`)
 - **Offline Visual Dashboard:** `desk/site/index.html`
 
-## Newest Unused Cases (Last 30 Days — Showing Top 30 of 257)
+## Newest Unused Cases (Last 30 Days — Showing Top 30 of 237)
 
 | Date | Tier | Score | Dur | Channel | Themes | Title |
 |---|---|---|---|---|---|---|
+| 2026-12-30 | **D** | 47 | 53:49 | 911 Police Chase |  | [Most Dangerous High-Speed Police Chases Caught on Dashcam — That Feel Like an ](https://www.youtube.com/watch?v=FANJA9bqAO8) |
+| 2026-12-30 | **D** | 40 | 11:28 | LRHNCash | stolen, truck | [The Truth Behind the Stolen Semi-Truck Chase](https://www.youtube.com/watch?v=9D9ZNQp9Q38) |
+| 2026-12-30 | **D** | 31 | 25:13 | Dashcam Pursuit X |  | [Most Dangerous High Speed Police Chases Caught on Dashcam – You Won't Believe ](https://www.youtube.com/watch?v=EIvAVeWJTR0) |
 | 2026-12-29 | **D** | 45 | 16:21 | Police Transparency | highway, wrongway | [CHP Sergeant Struck by Prius Before Wild Wrong Way Chase on Icy Highway](https://www.youtube.com/watch?v=WzGGzhq1tGQ) |
 | 2026-12-28 | **A** | 78 | 17:47 | Bodycam Raw Wisconsin | crash, stolen | [Stolen Truck, 116 MPH Chase, Total Wreckage](https://www.youtube.com/watch?v=OEkEDfTFCtY) |
 | 2026-12-28 | **C** | 69 | 21:26 | MO Chases | crash, stolen | [Stolen Jeep pursuit ends in double rollover crash - MSHP Troop A - Kansas City](https://www.youtube.com/watch?v=-C0jN_AQ9nc) |
@@ -27,7 +30,7 @@
 | 2026-12-28 | **D** | 50 | 53:31 | 911 Police Chase |  | [Most Dangerous High-Speed Police Chases Caught on Dashcam — That Feel Like an ](https://www.youtube.com/watch?v=sGwlEaVbCwo) |
 | 2026-12-28 | **D** | 48 | 10:45 | Bodycam Raw Wisconsin |  | [They Fled Police… But What Happened in Court?](https://www.youtube.com/watch?v=oNUuHYYo7CY) |
 | 2026-12-28 | **D** | 46 | 2:28 | Pierce County Sheriff's Office |  | [Shortest Pursuit Ever](https://www.youtube.com/watch?v=-OxkGp9OAc0) |
-| 2026-12-28 | **D** | 45 | 3:42 | New York State Police |  | [Troopers, Niagara County Sheriff's Deputies rescue woman from sinking vehicle](https://www.youtube.com/watch?v=bAAsUxu0_ag) |
+| 2026-12-28 | **D** | 46 | 3:42 | New York State Police |  | [Troopers, Niagara County Sheriff's Deputies rescue woman from sinking vehicle](https://www.youtube.com/watch?v=bAAsUxu0_ag) |
 | 2026-12-28 | **D** | 44 | 53:47 | 911 Police Chase |  | [Most Dangerous High-Speed Police Chases Caught on Dashcam — That Feel Like an ](https://www.youtube.com/watch?v=BJOnmpSeCdU) |
 | 2026-12-28 | **D** | 44 | 55:52 | 911 Police Chase |  | [Most Dangerous High-Speed Police Chases Caught on Dashcam — That Feel Like an ](https://www.youtube.com/watch?v=DFw1h2kCmUE) |
 | 2026-12-28 | **D** | 43 | 51:32 | 911 Police Chase |  | [Most Dangerous High-Speed Police Chases Caught on Dashcam — That Feel Like an ](https://www.youtube.com/watch?v=o0WBXrb7fGo) |
@@ -39,9 +42,6 @@
 | 2026-12-28 | **D** | 39 | 15:35 | Hot Pursuits | night | [Hyundai Equus Flees Arkansas Trooper After Siren Fails During Late-Night Littl](https://www.youtube.com/watch?v=Nqhez0BtXVQ) |
 | 2026-12-28 | **D** | 39 | 9:42 | Hot Pursuits |  | [170+ MPH Dodge Challenger Flees Arkansas State Police With Its Taillights Turn](https://www.youtube.com/watch?v=HWSWdFe7H8o) |
 | 2026-12-28 | **D** | 39 | 16:50 | burnoutchase |  | [Cocky Driver Acts Clueless After Hour-Long Police Chase](https://www.youtube.com/watch?v=P-_NTnBG-Jk) |
-| 2026-12-28 | **D** | 39 | 27:24 | Dashcam Pursuit X | pit | [10 Chases, 1 Legend Arkansas Trooper Jacob Byrd's Most Brutal PIT Maneuvers](https://www.youtube.com/watch?v=c0HAE1Cgvv8) |
-| 2026-12-28 | **D** | 38 | 22:52 | Dashcam Pursuit X | pit | [10 Florida and Georgia Police Chases That Ended in PIT Maneuvers](https://www.youtube.com/watch?v=Hi6x73LrUGE) |
-| 2026-12-28 | **D** | 38 | 20:18 | Dashcam Pursuit X | pit | [10 PIT Maneuvers That Were on Another Level](https://www.youtube.com/watch?v=cObMdnq5pl0) |
 
 ## Hottest Tier A/B Unused Cases (Last 60 Days — Top 15)
 

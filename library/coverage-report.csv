@@ -1,11 +1,11 @@
 channel,type,state,videos,chase_videos,chase_pct,with_date,total_views,avg_views
 Natural State Transparency,foia,,2255,1790,79,2255,73465900,32579
 Police Pursuits,foia,,1551,1456,94,1550,197233600,127165
-LRHNCash,foia,AR,1361,1001,74,1361,70148167,51541
+LRHNCash,foia,AR,1362,1002,74,1362,70148167,51503
 Hot Pursuits,foia,,625,571,91,625,3467908,5548
 Police Сhase,unknown,,1696,491,29,1696,275045,162
-Police Chases HQ,foia,,433,421,97,433,15439561,35657
-911 Police Chase,foia,,478,407,85,478,19123554,40007
+Police Chases HQ,foia,,434,422,97,434,15440861,35578
+911 Police Chase,foia,,479,408,85,479,19138554,39955
 Police Chase Clips,foia,,337,325,96,337,143051,424
 Car Chase,foia,,610,322,53,610,7298504,11964
 State Boyzzz,foia,GA,371,317,85,371,111719000,301129
@@ -49,11 +49,11 @@ SpokaneSheriff,agency,,266,43,16,265,685112,2575
 Sheriff Lamb,agency,,422,43,10,422,260039300,616206
 Atlanta Police Department,agency,,956,38,4,955,7190478,7521
 Crescent City California Police Videos,foia,CA,78,34,44,78,394500,5057
-Dashcam Pursuit X,foia,,33,33,100,33,44307,1342
+Dashcam Pursuit X,foia,,34,34,100,34,44318,1303
 Pierce County Sheriff's Office,agency,,814,32,4,813,24461798,30051
 Blue Enforcer,foia,,96,32,33,96,12804900,133384
+End of Pursuit,foia,,38,31,82,38,8406,221
 Utah Department of Public Safety,agency,UT,427,30,7,426,23854051,55864
-End of Pursuit,foia,,37,30,81,37,8406,227
 Police Chases,foia,,36,29,81,36,17532,487
 Kentucky State Police,agency,KY,115,28,24,115,82198,714
 Uff Da! Wisconsin Dashcam Channel,foia,WI,43,27,63,43,39907,928
@@ -83,9 +83,9 @@ Police Chase Footage,foia,,23,17,74,23,25437,1105
 Police US - Dashcam,foia,,28,17,61,28,7335,261
 Helicopter High speed pursuits,foia,,23,16,70,23,1791,77
 Police Car Chase,foia,,16,16,100,16,3850,240
+Police Chase Action,foia,,16,16,100,16,57,3
 Oklahoma Highway Patrol,agency,OK,60,15,25,60,205810,3430
 Motorcycle Police Chases,foia,,18,15,83,18,3163,175
-Police Chase Action,foia,,15,15,100,15,54,3
 Washington State Bodycam,foia,WA,327,14,4,327,6776708,20723
 CopChase,foia,,16,14,88,16,55,3
 World Dash Cam,foia,,16,14,88,16,6273,392
