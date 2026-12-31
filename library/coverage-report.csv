@@ -1,7 +1,7 @@
 channel,type,state,videos,chase_videos,chase_pct,with_date,total_views,avg_views
 Natural State Transparency,foia,,2255,1790,79,2255,73465900,32579
 Police Pursuits,foia,,1551,1456,94,1550,197233600,127165
-LRHNCash,foia,AR,1362,1002,74,1362,70148167,51503
+LRHNCash,foia,AR,1363,1003,74,1363,70148167,51466
 Hot Pursuits,foia,,625,571,91,625,3467908,5548
 Police Сhase,unknown,,1696,491,29,1696,275045,162
 Police Chases HQ,foia,,434,422,97,434,15440861,35578
@@ -81,9 +81,9 @@ SC Department of Public Safety,agency,,263,17,6,263,27400791,104185
 Police Chase Archive,compiler,,21,17,81,21,208,9
 Police Chase Footage,foia,,23,17,74,23,25437,1105
 Police US - Dashcam,foia,,28,17,61,28,7335,261
+Police Chase Action,foia,,17,17,100,17,61,3
 Helicopter High speed pursuits,foia,,23,16,70,23,1791,77
 Police Car Chase,foia,,16,16,100,16,3850,240
-Police Chase Action,foia,,16,16,100,16,57,3
 Oklahoma Highway Patrol,agency,OK,60,15,25,60,205810,3430
 Motorcycle Police Chases,foia,,18,15,83,18,3163,175
 Washington State Bodycam,foia,WA,327,14,4,327,6776708,20723
