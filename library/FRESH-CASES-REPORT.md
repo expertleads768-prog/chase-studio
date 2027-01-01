@@ -1,14 +1,14 @@
 # Chase Studio — Fresh Cases Daily Report
 
-**Last Updated:** 2026-12-31 08:03 · **Audit Gate:** CLEAN (6/6)
-**Latest RSS Scan:** `2026-12-31 08:02` — `267` channels scanned → **`+2` new chase cases** (`147s`)
+**Last Updated:** 2027-01-01 08:03 · **Audit Gate:** CLEAN (6/6)
+**Latest RSS Scan:** `2027-01-01 08:01` — `267` channels scanned → **`+0` new chase cases** (`111s`)
 
 ## Library Snapshot
 - **Total Usable Clips (`index.csv`):** `9,027` (Tiers: `A:96` · `B:546` · `C:2097` · `D:6288`)
 - **Used Clips (`used.json`):** `279` · **Fresh Unused Clips Ready:** `8,748` (`A+B unused: 446`)
 - **Offline Visual Dashboard:** `desk/site/index.html`
 
-## Newest Unused Cases (Last 30 Days — Showing Top 30 of 206)
+## Newest Unused Cases (Last 30 Days — Showing Top 30 of 196)
 
 | Date | Tier | Score | Dur | Channel | Themes | Title |
 |---|---|---|---|---|---|---|

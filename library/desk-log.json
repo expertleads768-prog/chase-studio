@@ -69,5 +69,16 @@
   "new": 2,
   "chase": 2,
   "secs": 146.8
+ },
+ {
+  "at": "2027-01-01 08:01",
+  "mode": "rss",
+  "channels": 267,
+  "responded": 251,
+  "entries": 3155,
+  "fresh": 293,
+  "new": 0,
+  "chase": 0,
+  "secs": 111.1
  }
 ]
