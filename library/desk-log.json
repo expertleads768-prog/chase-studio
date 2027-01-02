@@ -80,5 +80,16 @@
   "new": 0,
   "chase": 0,
   "secs": 111.1
+ },
+ {
+  "at": "2027-01-02 08:03",
+  "mode": "ytdlp",
+  "channels": 267,
+  "responded": 267,
+  "entries": 2250,
+  "fresh": 188,
+  "new": 28,
+  "chase": 28,
+  "secs": 222.3
  }
 ]

@@ -1,11 +1,11 @@
 channel,type,state,videos,chase_videos,chase_pct,with_date,total_views,avg_views
 Natural State Transparency,foia,,2255,1790,79,2255,73465900,32579
 Police Pursuits,foia,,1551,1456,94,1550,197233600,127165
-LRHNCash,foia,AR,1363,1003,74,1363,70148167,51466
-Hot Pursuits,foia,,625,571,91,625,3467908,5548
+LRHNCash,foia,AR,1371,1011,74,1371,70148167,51165
+Hot Pursuits,foia,,634,580,91,634,3492787,5509
 Police Сhase,unknown,,1696,491,29,1696,275045,162
 Police Chases HQ,foia,,434,422,97,434,15440861,35578
-911 Police Chase,foia,,479,408,85,479,19138554,39955
+911 Police Chase,foia,,480,409,85,480,19140954,39876
 Police Chase Clips,foia,,337,325,96,337,143051,424
 Car Chase,foia,,610,322,53,610,7298504,11964
 State Boyzzz,foia,GA,371,317,85,371,111719000,301129
@@ -19,7 +19,7 @@ Police Chase Videos (Police Pursuits),foia,,140,138,99,140,186397,1331
 Pursuit 101,foia,,117,115,98,117,8351200,71377
 Northwest Georgia Scanner,foia,GA,332,99,30,332,1097181,3304
 Pursuit Cam,compiler,,138,97,70,138,29219700,211736
-Dashcam Russia,foia,,158,88,56,158,653361,4135
+Dashcam Russia,foia,,159,89,56,159,653600,4110
 Police Pursuit,foia,,93,84,90,93,12137,130
 Nevada State Police,agency,NV,163,80,49,163,539831,3311
 Columbus Police Body Camera,foia,,820,80,10,819,106083700,129370
@@ -29,7 +29,7 @@ Florida Cop Cam,unknown,FL,1051,67,6,1051,54443300,51801
 NM Bodycam,foia,,199,67,34,198,57427000,288577
 Police Bodycam RAW,foia,,261,65,25,261,86259,330
 Police Chase Dashcam,foia,,67,65,97,67,1251618,18680
-MO Chases,foia,MO,79,60,76,79,8045100,101836
+MO Chases,foia,MO,80,61,76,80,8086100,101076
 Arkansas State Police Videos,agency,AR,73,60,82,73,392359,5374
 California Pursuits,foia,CA,62,60,97,62,319448,5152
 Mass State Police,agency,,238,59,25,237,2613970,10983
@@ -45,8 +45,8 @@ Georgia Department of Public Safety,agency,GA,169,50,30,169,1516922,8975
 King County Sheriff Air Support,agency,,253,49,19,253,2938578,11614
 Redline Chases,foia,,56,47,84,56,45789,817
 Dashcam Drivers US,foia,,758,46,6,758,15667300,20669
+Sheriff Lamb,agency,,423,44,10,423,260593300,616059
 SpokaneSheriff,agency,,266,43,16,265,685112,2575
-Sheriff Lamb,agency,,422,43,10,422,260039300,616206
 Atlanta Police Department,agency,,956,38,4,955,7190478,7521
 Crescent City California Police Videos,foia,CA,78,34,44,78,394500,5057
 Dashcam Pursuit X,foia,,34,34,100,34,44318,1303
@@ -56,10 +56,10 @@ End of Pursuit,foia,,38,31,82,38,8406,221
 Utah Department of Public Safety,agency,UT,427,30,7,426,23854051,55864
 Police Chases,foia,,36,29,81,36,17532,487
 Kentucky State Police,agency,KY,115,28,24,115,82198,714
+High Speed Police Chases,foia,,27,27,100,27,200,7
 Uff Da! Wisconsin Dashcam Channel,foia,WI,43,27,63,43,39907,928
 Florida Body Cam Arrest Videos,foia,FL,303,26,9,303,5231696,17266
 Chase Masters,foia,,634,26,4,634,21174585,33398
-High Speed Police Chases,foia,,24,24,100,24,198,8
 High Speed Pursuit,foia,,24,24,100,24,258884,10786
 SanDiegoPolicePursuits,foia,,36,24,67,36,3038749,84409
 Illinois State Police,agency,IL,183,23,13,182,3099620,16937
@@ -74,6 +74,7 @@ Alaska State Troopers - Official,agency,AK,300,19,6,300,985816,3286
 Arizona Department of Public Safety,agency,AZ,115,19,17,115,8386149,72923
 Colorado State Patrol,agency,CO,220,19,9,219,8609999,39136
 Maryland OAG Independent Investigations Division,unknown,MD,83,19,23,83,8400700,101213
+Police Chase Action,foia,,19,19,100,19,67,3
 Raw Police Pursuits,foia,,55,18,33,55,208751,3795
 Massachusetts State Police Museum & Learning Ctr,agency,MA,68,17,25,68,74534,1096
 New Hampshire State Police,agency,NH,57,17,30,57,229459,4025
@@ -81,7 +82,6 @@ SC Department of Public Safety,agency,,263,17,6,263,27400791,104185
 Police Chase Archive,compiler,,21,17,81,21,208,9
 Police Chase Footage,foia,,23,17,74,23,25437,1105
 Police US - Dashcam,foia,,28,17,61,28,7335,261
-Police Chase Action,foia,,17,17,100,17,61,3
 Helicopter High speed pursuits,foia,,23,16,70,23,1791,77
 Police Car Chase,foia,,16,16,100,16,3850,240
 Oklahoma Highway Patrol,agency,OK,60,15,25,60,205810,3430
@@ -92,6 +92,7 @@ World Dash Cam,foia,,16,14,88,16,6273,392
 Pursuit Diaries,foia,,19,14,74,19,464,24
 Connecticut State Police,agency,CT,82,13,16,82,1174922,14328
 Utah Highway Patrol,agency,UT,72,13,18,72,1133473,15742
+RAW Police Pursuits,foia,,22,13,59,22,321810,14627
 Michigan State Police,agency,MI,141,12,9,141,3337831,23672
 South Dakota Highway Patrol,agency,SD,25,12,48,25,189457,7578
 Indiana state bodycam,foia,IN,52,12,23,52,9254,177
@@ -99,12 +100,11 @@ Iowa Dashcam Diaries,foia,IA,30,12,40,30,7176,239
 Utah Bodycam,foia,UT,44,12,27,44,9322,211
 Bodycam Pursuit,foia,,23,12,52,23,237878,10342
 Raw Cop Cams,foia,,44,12,27,44,404960,9203
-RAW Police Pursuits,foia,,21,12,57,21,321800,15323
 Asphalt Pursuit Unit,foia,,19,12,63,19,78990,4157
+burnoutchase,foia,,24,12,50,24,34688,1445
 Arkansas State Police,agency,AR,54,11,20,54,210031,3889
 Pinal County Sheriff's Office,agency,,450,11,2,449,166079949,369066
 Behind The Pursuit,foia,,13,11,85,13,481,37
-burnoutchase,foia,,23,11,48,23,34521,1500
 channel_UC52cNxoLB79SUz0fZMoSfqA,,,10,10,100,10,0,0
 Dashcam Police Chases,compiler,,10,10,100,10,17,1
 Police Chase footage,foia,,15,10,67,15,1868,124
